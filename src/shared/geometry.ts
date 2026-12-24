@@ -68,7 +68,9 @@ export const ROUNDED_BOARD_OUTLINE: readonly Point2D[] = (() => {
 
 export const DESIGN_RULES = {
   minTraceWidth: 0.15, // mm (6 mil)
-  powerTraceWidth: 0.28, // mm
+  powerTraceWidth: 0.28, // mm (button-board)
+  vbusTraceWidth: 0.6, // mm (main-board 5 V: up to ~1.1 A with every LED on; outer layers only)
+  v3v3TraceWidth: 0.4, // mm (main-board 3.3 V: up to ~0.4 A during Wi-Fi TX; outer layers only)
   signalTraceWidth: 0.18, // mm
   matrixTraceWidth: 0.16, // mm
   minClearance: 0.15, // mm (6 mil)

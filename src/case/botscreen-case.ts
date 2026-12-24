@@ -10,14 +10,16 @@ import {
 const { primitives, booleans, transforms, extrusions, hulls, measurements } = jscad
 const { roundedRectangle, cuboid, cylinder, sphere } = primitives
 const { subtract, union } = booleans
-const { translate, rotateX, rotateY } = transforms
+const { translate, rotateX, rotateY, rotateZ } = transforms
 const { extrudeLinear } = extrusions
 const { hull } = hulls
 
 /**
  * Shared enclosure constants (mm). Right-handed: +X right, +Y up, +Z front screen.
  * Thick 5.4 mm rounded-cube body (92 x 92 x 74 mm overall with clip-over front bezel).
- * Front acrylic sits clamped tightly behind the 65 x 65 mm chamfered CRT bezel aperture.
+ * Stack from the posts forward: main board, baffle grid, acrylic, 0.5 mm foam ring, bezel. Four
+ * M2.5x8 cap screws hold both PCBs to the posts; their heads sit in holes in the acrylic, hidden
+ * by the bezel. The rear cover carries an open cable bay, so a USB-C plug reaches J1 directly.
  */
 export const CASE = {
   outerWidth: 92,
@@ -30,8 +32,10 @@ export const CASE = {
   zFront: 8.35,
   zBack: -65.65,
   zSeam: 3.55,
-  zAcrylicFront: 5.75,
-  zAcrylicBack: 2.95,
+  zCollar: 5.75, // body collar end = inside face of the bezel
+  zAcrylicFront: 5.45, // 0.3 mm behind the bezel, filled by a compressed 0.5 mm foam ring
+  zAcrylicBack: 2.65, // rests on the baffle grid
+  zPostTop: -0.55, // main-board back face
   clipCollarW: 86.4,
   clipCollarH: 86.4,
   clipCollarR: 9.0,
@@ -41,10 +45,10 @@ export const CASE = {
   crtCenterY: 1.5,
   crtInnerW: 65.0,
   crtInnerH: 65.0,
-  crtInnerR: 6.5,
+  crtInnerR: 9.5, // hides the top two screw heads, still clears the corner LEDs
   crtOuterW: 69.2,
   crtOuterH: 69.2,
-  crtOuterR: 8.2,
+  crtOuterR: 11.2,
   screenRecessW: 80.4,
   screenRecessH: 80.4,
   screenRecessR: 8.2,
@@ -64,12 +68,53 @@ export const CASE = {
   topBtnChamferD: 19.4,
   topBtnCapD: 17.2,
   topBtnSkirtD: 19.2,
+  postR: 3.1,
+  insertR: 1.8, // M2.5 x 4 mm heat-set insert
+  screwHeadHoleD: 5.2, // acrylic clearance for an M2.5 cap screw head (4.5 mm)
+} as const
+
+/** Rear cable bay: inner opening, open to the back, with its floor just short of J1's mouth. */
+export const USB_BAY = {
+  xHalf: 27,
+  yMin: -38.2,
+  yMax: -11.5,
+  wall: 2,
+  zFloorBack: -9.6, // J1's mouth is at -10.55, so the plug seats before touching the floor
+  zFloorFront: -7.6,
+  connectorW: 10.4,
+  connectorH: 6.0,
+  pinholeR: 0.8,
+} as const
+
+/** Top button stack, as heights on +Y (mm). The bracket goes in after the cap and traps it. */
+export const TOP_BUTTON = {
+  capTop: 47.0, // 1 mm proud of the case
+  skirtTop: 40.3, // 0.3 mm below the ceiling
+  skirtBottom: 38.9,
+  plungerBottom: 33.2, // 0.1 mm above the switch
+  bracketTop: 36.6,
+  bracketBottom: 31.6, // button-board top face
+  bracketHalfX: 20,
+  bracketHalfZ: 5.5,
+  roofScrewX: 16,
+  roofBossR: 3.4,
+  switchHoleR: 4.4,
 } as const
 
 function roundedSlabZ(w: number, h: number, r: number, z0: number, z1: number, segments = 24) {
   const safeR = Math.max(0.5, Math.min(r, w / 2 - 0.1, h / 2 - 0.1))
   const shape = roundedRectangle({ size: [w, h], roundRadius: safeR, segments })
   return translate([0, 0, z0], extrudeLinear({ height: z1 - z0 }, shape))
+}
+
+/** Cylinder along Y between y0 and y1. */
+function cylY(x: number, z: number, y0: number, y1: number, radius: number) {
+  return translate([x, (y0 + y1) / 2, z], rotateX(Math.PI / 2, cylinder({ radius, height: y1 - y0, segments: 32 })))
+}
+
+/** Rounded box between two corners, rounded in the XY plane. */
+function slab(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, r: number) {
+  return translate([(x0 + x1) / 2, (y0 + y1) / 2, 0], roundedSlabZ(x1 - x0, y1 - y0, r, z0, z1, 24))
 }
 
 /**
@@ -105,7 +150,7 @@ export function buildCaseBody() {
     CASE.clipCollarH,
     CASE.clipCollarR,
     CASE.zSeam - 0.1,
-    CASE.zAcrylicFront,
+    CASE.zCollar,
     24
   )
 
@@ -121,13 +166,13 @@ export function buildCaseBody() {
     24
   )
 
-  // Recessed front acrylic seat pocket (80.4 x 80.4 mm, R=8.2, z in [2.95, 5.75])
+  // Recessed front acrylic seat pocket (80.4 x 80.4 mm, R=8.2, z in [2.65, 5.75])
   const acrylicPocket = roundedSlabZ(
     CASE.screenRecessW,
     CASE.screenRecessH,
     CASE.screenRecessR,
     CASE.zAcrylicBack,
-    CASE.zAcrylicFront + 0.75,
+    CASE.zCollar + 0.75,
     24
   )
 
@@ -197,40 +242,36 @@ export function buildCaseBody() {
     ...footPockets
   )
 
-  // 4x internal M2.5 heat-set insert corner bosses aligned with MOUNTING_HOLES
+  // 4x corner posts aligned with MOUNTING_HOLES, each webbed into its corner wall along its
+  // full length, with a blind M2.5 insert pocket at both ends (PCBs in front, cover behind)
   const bosses: any[] = []
   const bossPilots: any[] = []
   const bossZ0 = CASE.zBack + CASE.rearRabbetDepth
-  const bossZ1 = -0.8
+  const bossZ1 = CASE.zPostTop
+  const pocket = 8
   for (const mh of MOUNTING_HOLES) {
+    const zMid = (bossZ0 + bossZ1) / 2
+    const h = bossZ1 - bossZ0
+    bosses.push(translate([mh.x, mh.y, zMid], cylinder({ radius: CASE.postR, height: h, segments: 24 })))
+    const webL = 9.5
     bosses.push(
       translate(
-        [mh.x, mh.y, (bossZ0 + bossZ1) / 2],
-        cylinder({ radius: 3.1, height: bossZ1 - bossZ0, segments: 20 })
+        [mh.x, mh.y, zMid],
+        rotateZ(Math.atan2(mh.y, mh.x), cuboid({ size: [webL, 4, h], center: [webL / 2, 0, 0] }))
       )
     )
-    bossPilots.push(
-      translate(
-        [mh.x, mh.y, (bossZ0 + bossZ1) / 2],
-        cylinder({ radius: 1.8, height: bossZ1 - bossZ0 + 0.8, segments: 18 })
+    for (const z of [bossZ0 + pocket / 2 - 0.5, bossZ1 - pocket / 2 + 0.5]) {
+      bossPilots.push(
+        translate([mh.x, mh.y, z], cylinder({ radius: CASE.insertR, height: pocket + 1, segments: 24 }))
       )
-    )
+    }
   }
 
-  // 2x internal M2.5 mounting bosses under top plane for button-board (±8.5 mm)
-  for (const mh of BUTTON_BOARD.mountingHoles) {
-    bosses.push(
-      translate(
-        [mh.x, CASE.outerHeight / 2 - 5.8, CASE.topBtnZ],
-        rotateX(Math.PI / 2, cylinder({ radius: 2.6, height: 4.0, segments: 18 }))
-      )
-    )
-    bossPilots.push(
-      translate(
-        [mh.x, CASE.outerHeight / 2 - 5.8, CASE.topBtnZ],
-        rotateX(Math.PI / 2, cylinder({ radius: 1.35, height: 4.2, segments: 16 }))
-      )
-    )
+  // 2x ceiling bosses for the button bracket, outside the cap's path
+  const roofY = CASE.cavityH / 2
+  for (const x of [-TOP_BUTTON.roofScrewX, TOP_BUTTON.roofScrewX]) {
+    bosses.push(cylY(x, CASE.topBtnZ, TOP_BUTTON.bracketTop, roofY + 0.5, TOP_BUTTON.roofBossR))
+    bossPilots.push(cylY(x, CASE.topBtnZ, TOP_BUTTON.bracketTop - 0.1, TOP_BUTTON.bracketTop + 5.5, CASE.insertR))
   }
 
   body = subtract(union(body, ...bosses), ...bossPilots)
@@ -239,7 +280,7 @@ export function buildCaseBody() {
 
 /**
  * Separate clip-over front bezel panel (92 x 92 x 4.8 mm) that snaps onto the body's
- * 86.4 mm collar and clamps tightly over the 80 x 80 mm front acrylic with zero gap.
+ * 86.4 mm collar and holds the 80 x 80 mm front acrylic against the baffle through a foam ring.
  * Features a 45° chamfered CRT viewport (65 x 65 mm inner -> 69.2 x 69.2 mm outer)
  * centered at (0, +1.5) over the 16x16 LED matrix (58.2 x 58.2 mm).
  */
@@ -272,7 +313,7 @@ export function buildFrontBezel() {
     CASE.bezelBoreH,
     CASE.bezelBoreR,
     CASE.zSeam - 0.55,
-    CASE.zAcrylicFront,
+    CASE.zCollar,
     24
   )
 
@@ -300,7 +341,8 @@ export function buildFrontBezel() {
 }
 
 /**
- * Flush rear cover plate (81.2 x 81.2 x 2.5 mm, R=8.2 mm) fitting into rear rabbet.
+ * Flush rear cover plate (81.2 x 81.2 x 2.5 mm, R=8.2 mm) fitting into rear rabbet,
+ * with an open cable bay reaching forward to J1 and the RST/BOOT switches.
  */
 export function buildCaseRear() {
   let rear = roundedSlabZ(
@@ -314,26 +356,28 @@ export function buildCaseRear() {
 
   const cuts: any[] = []
 
-  // Rear USB-C through-slot + pill-shaped plug overmold recess at (0, -33.5)
-  cuts.push(
-    translate(
-      [USBC_PLACEMENT.x, USBC_PLACEMENT.y, CASE.zBack + CASE.rearCoverT / 2],
-      roundedSlabZ(9.8, 4.0, 1.5, -CASE.rearCoverT, CASE.rearCoverT, 16)
+  const bay = USB_BAY
+  rear = union(
+    rear,
+    slab(
+      -bay.xHalf - bay.wall, bay.xHalf + bay.wall, bay.yMin - bay.wall, bay.yMax + bay.wall,
+      CASE.zBack + 1, bay.zFloorFront, 4
     )
   )
+  cuts.push(slab(-bay.xHalf, bay.xHalf, bay.yMin, bay.yMax, CASE.zBack - 1, bay.zFloorBack, 2.5))
   cuts.push(
     translate(
-      [USBC_PLACEMENT.x, USBC_PLACEMENT.y, CASE.zBack + 0.6],
-      roundedSlabZ(12.6, 7.2, 2.4, -1.2, 1.2, 16)
+      [USBC_PLACEMENT.x, USBC_PLACEMENT.y, 0],
+      roundedSlabZ(bay.connectorW, bay.connectorH, 1.5, bay.zFloorBack - 1, bay.zFloorFront + 1, 16)
     )
   )
 
-  // 2x recessed paperclip pinholes over SW_RST & SW_BOOT
+  // 2x paperclip pinholes in the bay floor over SW_RST & SW_BOOT
   for (const sw of [SERVICE_SWITCHES.RST, SERVICE_SWITCHES.BOOT]) {
     cuts.push(
       translate(
-        [sw.x, sw.y, CASE.zBack + CASE.rearCoverT / 2],
-        cylinder({ radius: 0.8, height: CASE.rearCoverT + 2, segments: 16 })
+        [sw.x, sw.y, (bay.zFloorBack + bay.zFloorFront) / 2],
+        cylinder({ radius: bay.pinholeR, height: 4, segments: 16 })
       )
     )
   }
@@ -369,22 +413,51 @@ export function buildCaseRear() {
 }
 
 /**
- * Sculpted top-plane tactile button keycap (Ø17.2 mm, concave dish, captive skirt, Ø4.2 mm plunger).
+ * Sculpted top-plane tactile button keycap (Ø17.2 mm, concave dish, captive skirt, Ø4.2 mm plunger),
+ * in its assembled position. Goes in from inside the case, before the bracket.
  */
 export function buildTopButtonCap() {
-  const cap = cylinder({ radius: CASE.topBtnCapD / 2, height: 4.8, segments: 32 })
-  const skirt = translate([0, 0, -2.5], cylinder({ radius: CASE.topBtnSkirtD / 2, height: 1.4, segments: 32 }))
-  const plunger = translate([0, 0, -4.6], cylinder({ radius: 2.1, height: 3.4, segments: 24 }))
+  const b = TOP_BUTTON
+  const z = CASE.topBtnZ
+  const cap = cylY(0, z, b.skirtBottom, b.capTop, CASE.topBtnCapD / 2)
+  const skirt = cylY(0, z, b.skirtBottom, b.skirtTop, CASE.topBtnSkirtD / 2)
+  const plunger = cylY(0, z, b.plungerBottom, b.skirtBottom + 0.5, 2.1)
   // Subtle concave spherical finger dish on top surface
-  const dish = translate([0, 0, 14.8], sphere({ radius: 13.0, segments: 28 }))
-  return rotateX(-Math.PI / 2, subtract(union(cap, skirt, plunger), dish))
+  const dish = translate([0, b.capTop + 12.4, z], sphere({ radius: 13.0, segments: 28 }))
+  return subtract(union(cap, skirt, plunger), dish)
 }
 
 /**
- * Exact 80.0 x 80.0 x 2.8 mm (R=8.0 mm) laser-cut blacked-out acrylic reference panel.
+ * Bracket that hangs the button-board under the cap: two M2.5x8 screws into the ceiling bosses,
+ * two M2.5x6 screws up through the button-board into inserts at its own mounting holes.
+ */
+export function buildButtonBracket() {
+  const b = TOP_BUTTON
+  const z = CASE.topBtnZ
+  const bar = cuboid({
+    size: [2 * b.bracketHalfX, b.bracketTop - b.bracketBottom, 2 * b.bracketHalfZ],
+    center: [0, (b.bracketTop + b.bracketBottom) / 2, z],
+  })
+  const y0 = b.bracketBottom - 1
+  const y1 = b.bracketTop + 1
+  const cuts: any[] = [cylY(0, z, y0, y1, b.switchHoleR)]
+  for (const mh of BUTTON_BOARD.mountingHoles) cuts.push(cylY(mh.x, z, y0, y1, CASE.insertR))
+  for (const x of [-b.roofScrewX, b.roofScrewX]) {
+    cuts.push(cylY(x, z, y0, y1, 1.45), cylY(x, z, y0, b.bracketBottom + 2, 2.6))
+  }
+  return subtract(bar, ...cuts)
+}
+
+/**
+ * Exact 80.0 x 80.0 x 2.8 mm (R=8.0 mm) laser-cut blacked-out acrylic reference panel,
+ * with four Ø5.2 mm corner holes for the PCB screw heads (hidden behind the bezel).
  */
 export function buildAcrylicPanel() {
-  return roundedSlabZ(BOARD.width, BOARD.height, BOARD.borderRadius, CASE.zAcrylicBack, CASE.zAcrylicFront, 24)
+  const panel = roundedSlabZ(BOARD.width, BOARD.height, BOARD.borderRadius, CASE.zAcrylicBack, CASE.zAcrylicFront, 24)
+  const holes = MOUNTING_HOLES.map((mh) =>
+    translate([mh.x, mh.y, 4], cylinder({ radius: CASE.screwHeadHoleD / 2, height: 6, segments: 32 }))
+  )
+  return subtract(panel, ...holes)
 }
 
 export function getCaseBounds(geom: any) {

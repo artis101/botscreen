@@ -4,6 +4,7 @@ import { Is31fl3731Sals2 } from "../components/Is31fl3731Sals2"
 import { JstSh2p } from "../components/JstSh2p"
 import { Ts1088Switch } from "../components/Ts1088Switch"
 import { TypeC16pVert } from "../components/TypeC16pVert"
+import { createPlaneRouter } from "../routing/plane-router"
 import { LCSC_PARTS } from "../shared/bom"
 import {
   ANTENNA_KEEPOUT,
@@ -26,6 +27,7 @@ export interface MainBoardProps {
  * Botscreen CRT-16 Main Board (80 x 80 mm, R=8 mm, 4-layer, 1.6 mm matte-black).
  *
  * Top side:    256x 0603 amber LEDs (590 nm, C965802) ONLY — zero silkscreen.
+ * Inner 1:     solid GND plane (never routed; see src/routing/plane-router.ts).
  * Bottom side: ESP32-C3-MINI-1-N4, 2x IS31FL3731-SALS2-TR (0x74 + 0x77),
  *              AP2112K-3.3, USB-C 16P, single top-edge TS24CA button (IO0),
  *              recessed RST/BOOT service switches, passives, and 8 test points.
@@ -44,6 +46,7 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
     defaultViaTenting="both_sides"
     routeRemaining={true}
     routingDisabled={routingDisabled}
+    autorouter={{ local: true, groupMode: "subcircuit", algorithmFn: createPlaneRouter }}
   >
     {/* ==================================================================== */}
     {/* MECHANICALS: 4x M2.5 mounting holes (2.7 mm drill, 5.0 mm keepout)   */}
@@ -70,11 +73,13 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
     {/* ==================================================================== */}
     {/* POWER RAILS & NAMED NETS                                             */}
     {/* ==================================================================== */}
-    <net name="GND" />
-    <net name="VBUS" />
-    <net name="V3V3" />
+    <net name="GND" isGroundNet />
+    <net name="VBUS" isPowerNet nominalTraceWidth={`${DESIGN_RULES.vbusTraceWidth}mm`} />
+    <net name="V3V3" isPowerNet nominalTraceWidth={`${DESIGN_RULES.v3v3TraceWidth}mm`} />
     <net name="USB_CC1" />
     <net name="USB_CC2" />
+    <net name="ADC_CC1" />
+    <net name="ADC_CC2" />
     <net name="USB_DP" />
     <net name="USB_DN" />
     <net name="I2C_SDA" />
@@ -98,6 +103,10 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       )
     )}
 
+    {/* Solid GND plane on inner1 (kept free of signal traces) + GND fill on the back */}
+    <copperpour name="GND_PLANE" layer="inner1" connectsTo="net.GND" unbroken clearance="0.2mm" boardEdgeMargin="0.4mm" />
+    <copperpour name="GND_FILL" layer="bottom" connectsTo="net.GND" useThermalReliefs clearance="0.2mm" boardEdgeMargin="0.4mm" />
+
     {/* ==================================================================== */}
     {/* FRONT / TOP SIDE: 256x 0603 Amber LEDs ONLY (no other parts/text!)   */}
     {/* ==================================================================== */}
@@ -111,10 +120,12 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
         color="yellow"
         manufacturerPartNumber={LCSC_PARTS.LED_0603_AMBER.mfr}
         supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.LED_0603_AMBER.lcsc] }}
+        // Cathode on -X, matching C965802's library footprint (pad 1 = K at -X), so that
+        // CPL rotation 0 places the part the right way round.
         footprint={
           <footprint>
-            <smtpad portHints={["pin1", "anode"]} pcbX="-0.825mm" pcbY="0mm" width="0.8mm" height="0.95mm" shape="rect" />
-            <smtpad portHints={["pin2", "cathode"]} pcbX="0.825mm" pcbY="0mm" width="0.8mm" height="0.95mm" shape="rect" />
+            <smtpad portHints={["pin1", "anode"]} pcbX="0.825mm" pcbY="0mm" width="0.8mm" height="0.95mm" shape="rect" />
+            <smtpad portHints={["pin2", "cathode"]} pcbX="-0.825mm" pcbY="0mm" width="0.8mm" height="0.95mm" shape="rect" />
           </footprint>
         }
         connections={{
@@ -169,7 +180,9 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
         V3V3: "net.V3V3",
         EN: "net.MCU_EN",
         IO0: "net.NET_BTN",
+        IO1: "net.ADC_CC1",
         IO2: "net.MCU_IO2",
+        IO3: "net.ADC_CC2",
         IO4: "net.I2C_SDA",
         IO5: "net.I2C_SCL",
         IO6: "net.LED_SDB",
@@ -421,8 +434,9 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       capacitance="22uF"
       footprint="0805"
       layer="bottom"
-      pcbX={-12.5}
-      pcbY={11.0}
+      pcbX={3.6}
+      pcbY={7.6}
+      pcbRotation={180}
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_22UF_0805.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.C_22UF_0805.mfr}
       connections={{ pin1: "net.VBUS", pin2: "net.GND" }}
@@ -432,8 +446,8 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       capacitance="10uF"
       footprint="0603"
       layer="bottom"
-      pcbX={-12.5}
-      pcbY={14.0}
+      pcbX={-1.4}
+      pcbY={5.7}
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_10UF_0603.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.C_10UF_0603.mfr}
       connections={{ pin1: "net.VBUS", pin2: "net.GND" }}
@@ -443,8 +457,8 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       capacitance="100nF"
       footprint="0603"
       layer="bottom"
-      pcbX={-12.5}
-      pcbY={17.0}
+      pcbX={-1.4}
+      pcbY={7.6}
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_100NF_0603.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.C_100NF_0603.mfr}
       connections={{ pin1: "net.VBUS", pin2: "net.GND" }}
@@ -478,8 +492,9 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       capacitance="22uF"
       footprint="0805"
       layer="bottom"
-      pcbX={-12.5}
-      pcbY={-11.0}
+      pcbX={3.6}
+      pcbY={-20.4}
+      pcbRotation={180}
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_22UF_0805.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.C_22UF_0805.mfr}
       connections={{ pin1: "net.VBUS", pin2: "net.GND" }}
@@ -489,8 +504,8 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       capacitance="10uF"
       footprint="0603"
       layer="bottom"
-      pcbX={-12.5}
-      pcbY={-14.0}
+      pcbX={-1.4}
+      pcbY={-22.3}
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_10UF_0603.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.C_10UF_0603.mfr}
       connections={{ pin1: "net.VBUS", pin2: "net.GND" }}
@@ -500,8 +515,8 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       capacitance="100nF"
       footprint="0603"
       layer="bottom"
-      pcbX={-12.5}
-      pcbY={-17.0}
+      pcbX={-1.4}
+      pcbY={-20.4}
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_100NF_0603.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.C_100NF_0603.mfr}
       connections={{ pin1: "net.VBUS", pin2: "net.GND" }}
@@ -581,7 +596,7 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       capacitance="22uF"
       footprint="0805"
       layer="bottom"
-      pcbX={23.5}
+      pcbX={27.6}
       pcbY={-13.0}
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_22UF_0805.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.C_22UF_0805.mfr}
@@ -592,8 +607,9 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       capacitance="10uF"
       footprint="0603"
       layer="bottom"
-      pcbX={28.0}
-      pcbY={-13.0}
+      pcbX={31.7}
+      pcbY={-9.8}
+      pcbRotation={180}
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_10UF_0603.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.C_10UF_0603.mfr}
       connections={{ pin1: "net.V3V3", pin2: "net.GND" }}
@@ -603,8 +619,9 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       capacitance="100nF"
       footprint="0603"
       layer="bottom"
-      pcbX={32.0}
-      pcbY={-13.0}
+      pcbX={31.7}
+      pcbY={-7.9}
+      pcbRotation={180}
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_100NF_0603.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.C_100NF_0603.mfr}
       connections={{ pin1: "net.V3V3", pin2: "net.GND" }}
@@ -637,7 +654,7 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       footprint="0603"
       layer="bottom"
       pcbX={32.0}
-      pcbY={-9.8}
+      pcbY={-13.0}
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.R_10K_0603.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.R_10K_0603.mfr}
       connections={{ pin1: "net.V3V3", pin2: "net.MCU_IO2" }}
@@ -663,6 +680,53 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.R_10K_0603.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.R_10K_0603.mfr}
       connections={{ pin1: "net.V3V3", pin2: "net.MCU_BOOT" }}
+    />
+
+    {/* USB-C source current sensing: CC1 -> IO1, CC2 -> IO3 (ADC1). The 10k in series matters: without it,
+        the unpowered ESP32's input diodes pull CC low enough that a 3 A source may never turn VBUS on. */}
+    <resistor
+      name="R_ADC1"
+      resistance="10k"
+      footprint="0603"
+      layer="bottom"
+      pcbX={18.0}
+      pcbY={-5.2}
+      supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.R_10K_0603.lcsc] }}
+      manufacturerPartNumber={LCSC_PARTS.R_10K_0603.mfr}
+      connections={{ pin1: "net.ADC_CC1", pin2: "net.USB_CC1" }}
+    />
+    <capacitor
+      name="C_ADC1"
+      capacitance="100nF"
+      footprint="0603"
+      layer="bottom"
+      pcbX={18.0}
+      pcbY={-3.6}
+      supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_100NF_0603.lcsc] }}
+      manufacturerPartNumber={LCSC_PARTS.C_100NF_0603.mfr}
+      connections={{ pin1: "net.ADC_CC1", pin2: "net.GND" }}
+    />
+    <resistor
+      name="R_ADC2"
+      resistance="10k"
+      footprint="0603"
+      layer="bottom"
+      pcbX={19.6}
+      pcbY={-7.4}
+      supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.R_10K_0603.lcsc] }}
+      manufacturerPartNumber={LCSC_PARTS.R_10K_0603.mfr}
+      connections={{ pin1: "net.ADC_CC2", pin2: "net.USB_CC2" }}
+    />
+    <capacitor
+      name="C_ADC2"
+      capacitance="100nF"
+      footprint="0603"
+      layer="bottom"
+      pcbX={19.6}
+      pcbY={-9.0}
+      supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_100NF_0603.lcsc] }}
+      manufacturerPartNumber={LCSC_PARTS.C_100NF_0603.mfr}
+      connections={{ pin1: "net.ADC_CC2", pin2: "net.GND" }}
     />
 
     {/* Recessed Reset & Boot Service Switches (accessed via backplate pinholes) */}

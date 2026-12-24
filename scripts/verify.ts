@@ -5,6 +5,7 @@ import * as checks from "@tscircuit/checks"
 import {
   ANTENNA_KEEPOUT,
   BOARD,
+  DESIGN_RULES,
   LED_MATRIX,
   MOUNTING_HOLES,
   SERVICE_SWITCHES,
@@ -150,6 +151,19 @@ async function main() {
     return netById.get(netIds[0])?.name
   }
 
+  function padOf(compName: string, portHint: string): { x: number; y: number } {
+    const comp = compByName.get(compName)
+    const port = srcPorts.find(
+      (p: any) =>
+        p.source_component_id === comp?.source_component_id &&
+        (p.name === portHint || (p.port_hints || []).includes(portHint))
+    )
+    const pcbPort = mainCj.find((e: any) => e.type === "pcb_port" && e.source_port_id === port?.source_port_id)
+    const pad = mainCj.find((e: any) => e.type === "pcb_smtpad" && e.pcb_port_id === pcbPort?.pcb_port_id)
+    assert.ok(pad, `Pad ${compName}.${portHint} not found`)
+    return pad
+  }
+
   await check("CC1 & CC2 have independent 5.1 kΩ pull-downs to GND", () => {
     const cc1Net = netOfPort("J1", "CC1")
     const cc2Net = netOfPort("J1", "CC2")
@@ -160,6 +174,26 @@ async function main() {
     assert.equal(netOfPort("R_CC1", "pin2"), "GND")
     assert.equal(netOfPort("R_CC2", "pin1"), cc2Net)
     assert.equal(netOfPort("R_CC2", "pin2"), "GND")
+  })
+
+  await check("CC1/CC2 current sensing reaches IO1/IO3 through 10 kΩ and cannot block a dead-board start", () => {
+    for (const [n, io] of [[1, "IO1"], [2, "IO3"]] as const) {
+      const cc = netOfPort("J1", `CC${n}`)
+      const adc = netOfPort("U1", io)
+      assert.ok(adc && adc !== cc, `${io} must not sit directly on CC${n}`)
+      assert.equal(compByName.get(`R_ADC${n}`)?.resistance, 10000)
+      assert.equal(netOfPort(`R_ADC${n}`, "pin1"), adc)
+      assert.equal(netOfPort(`R_ADC${n}`, "pin2"), cc)
+      assert.equal(netOfPort(`C_ADC${n}`, "pin1"), adc)
+      assert.equal(netOfPort(`C_ADC${n}`, "pin2"), "GND")
+      const pin = padOf("U1", io), cap = padOf(`C_ADC${n}`, "pin1")
+      assert.ok(Math.hypot(pin.x - cap.x, pin.y - cap.y) < 10, `C_ADC${n} is far from ${io}`)
+      // Unpowered ESP32: input diode (0.3 V worst case) in series with R_ADC, against 5.1 kΩ and a 3 A source
+      // (330 uA - 8 %). CC must stay above 0.85 V, or the source sees an accessory instead of a sink.
+      const r = compByName.get(`R_ADC${n}`).resistance
+      const v = (330e-6 * 0.92 + 0.3 / r) / (1 / 5100 + 1 / r)
+      assert.ok(v > 0.85, `CC${n} is only ${v.toFixed(2)} V with the board off`)
+    }
   })
 
   await check("U3 AD->GND (0x74) and U4 AD->VBUS (0x77) on shared I2C bus", () => {
@@ -200,6 +234,78 @@ async function main() {
       pairs.add(key)
     }
     assert.equal(pairs.size, 256)
+  })
+
+  await check("LED cathode/anode pads match C965802 library footprint at the exported CPL rotation", () => {
+    const lib = JSON.parse(fs.readFileSync("src/components/raw-easyeda/C965802.json", "utf8")).result
+    const pinName = new Map<string, string>()
+    for (const s of lib.dataStr.shape as string[]) {
+      if (!s.startsWith("P~")) continue
+      pinName.set(s.split("~")[3], s.split("^^")[3].split("~")[4])
+    }
+    const libX = new Map<string, number>()
+    for (const s of lib.packageDetail.dataStr.shape as string[]) {
+      const f = s.split("~")
+      if (f[0] === "PAD") libX.set(pinName.get(f[8])!, Number(f[2]))
+    }
+    assert.ok(libX.has("K") && libX.has("A"), "library footprint has no K/A pins")
+    const libDir = Math.sign(libX.get("A")! - libX.get("K")!)
+
+    const rot = new Map<string, number>()
+    for (const l of fs.readFileSync(path.join(MAIN_DIR, "main-board-cpl.csv"), "utf8").trim().split("\n").slice(1)) {
+      const f = l.split(",")
+      rot.set(f[0], Number(f[4]))
+    }
+    for (const led of LED_MATRIX) {
+      const a = padOf(led.name, "anode")
+      const k = padOf(led.name, "cathode")
+      const r = (rot.get(led.name)! * Math.PI) / 180
+      const dot = ((a.x - k.x) * Math.cos(r) + (a.y - k.y) * Math.sin(r)) * libDir
+      assert.ok(dot > 1, `${led.name} would be assembled reversed`)
+    }
+  })
+
+  console.log("\n=== 4b. Power Integrity (ground plane, supply widths, decoupling) ===")
+  await check("inner1 is a solid GND plane with no traces; back has a GND fill", () => {
+    const gnd = srcNets.find((n: any) => n.name === "GND").source_net_id
+    const pours = mainCj.filter((e: any) => e.type === "pcb_copper_pour")
+    for (const layer of ["inner1", "bottom"])
+      assert.ok(pours.some((p: any) => p.layer === layer && p.source_net_id === gnd), `no GND pour on ${layer}`)
+    assert.equal(pours.filter((p: any) => p.layer === "inner1").length, 1, "GND plane is split")
+    for (const tr of traces)
+      for (const s of tr.route) assert.ok(s.route_type !== "wire" || s.layer !== "inner1", "trace cuts the GND plane")
+  })
+
+  await check("VBUS / V3V3 use full supply width on outer layers (necks >= 0.3 mm wide, <= 3 mm long)", () => {
+    const stById = new Map<string, any>(srcTraces.map((t: any) => [t.source_trace_id, t]))
+    for (const [net, w] of [["VBUS", DESIGN_RULES.vbusTraceWidth], ["V3V3", DESIGN_RULES.v3v3TraceWidth]] as const) {
+      let count = 0
+      for (const tr of traces) {
+        const nets = (stById.get(tr.source_trace_id)?.connected_source_net_ids ?? []).map((id: string) => netById.get(id)?.name)
+        if (!nets.includes(net)) continue
+        count++
+        let neck = 0
+        for (let i = 0; i < tr.route.length - 1; i++) {
+          const a = tr.route[i], b = tr.route[i + 1]
+          if (a.route_type !== "wire" || b.route_type !== "wire" || a.layer !== b.layer) { neck = 0; continue }
+          assert.ok(a.layer === "top" || a.layer === "bottom", `${net} on ${a.layer}`)
+          const len = Math.hypot(a.x - b.x, a.y - b.y) // drawn at a.width, as in circuit-json-to-gerber
+          neck = a.width < w - 0.001 ? neck + len : len > 0 ? 0 : neck
+          // 0.3 mm of 1 oz outer copper carries ~1 A at a 10 C rise, so short necks at fine-pitch pads are fine
+          assert.ok(a.width >= 0.299, `${net} narrower than 0.3 mm near (${a.x}, ${a.y})`)
+          assert.ok(neck <= 3, `${net} is only ${a.width} mm wide for ${neck.toFixed(1)} mm near (${a.x}, ${a.y})`)
+        }
+      }
+      assert.ok(count > 0, `no ${net} traces found`)
+    }
+  })
+
+  await check("100 nF decoupling caps sit within 4 mm of their IC supply pins", () => {
+    for (const [ic, pin, cap] of [["U3", "VCC", "C_LED1_2"], ["U4", "VCC", "C_LED2_2"], ["U1", "V3V3", "C_MCU_2"]]) {
+      const p = padOf(ic, pin), c = padOf(cap, "pin1")
+      const d = Math.hypot(p.x - c.x, p.y - c.y)
+      assert.ok(d <= 4, `${cap} is ${d.toFixed(1)} mm from ${ic}.${pin}`)
+    }
   })
 
   console.log("\n=== 5. Front-Face Flatness & Stealth Silkscreen ===")
@@ -352,11 +458,11 @@ async function main() {
     for (const line of bomLines) assert.match(line.split(",").pop()?.replace(/"/g, "").trim() || "", /^C\d+$/)
   })
 
-  await check("BOM & CPL CSVs contain all 294 assembled parts with valid LCSC IDs", () => {
+  await check("BOM & CPL CSVs contain all 298 assembled parts with valid LCSC IDs", () => {
     // 256 LEDs + U1 + U2 + U3 + U4 + J1 + SW_ACT + SW_RST + SW_BOOT
     // + R_BTN + C_BTN + R_CC1/2 (2) + C_LDO (4) + C_LED1 (3) + R_EXT1 + C_FILT1
     // + C_LED2 (3) + R_EXT2 + C_FILT2 + R_I2C/CTRL (4) + C_MCU (3) + R_EN + C_EN + R_STRP2/8 + R_BOOT (3)
-    // = 256 + 8 + 30 = 294
+    // = 256 + 8 + 30 + R_ADC1/2 + C_ADC1/2 (4) = 298
     const bomText = fs.readFileSync(path.join(MAIN_DIR, "main-board-bom.csv"), "utf8").trim()
     const bomLines = bomText.split("\n").slice(1)
     let bomQty = 0
@@ -367,12 +473,12 @@ async function main() {
       const desList = (m?.[1] || "").replace(/"/g, "").split(",").filter(Boolean)
       bomQty += desList.length
     }
-    assert.equal(bomQty, 294, `Expected 294 BOM parts, got ${bomQty}`)
+    assert.equal(bomQty, 298, `Expected 298 BOM parts, got ${bomQty}`)
 
     const cplLines = fs.readFileSync(path.join(MAIN_DIR, "main-board-cpl.csv"), "utf8").trim().split("\n").slice(1)
-    assert.equal(cplLines.length, 294, `Expected 294 CPL rows, got ${cplLines.length}`)
+    assert.equal(cplLines.length, 298, `Expected 298 CPL rows, got ${cplLines.length}`)
     assert.equal(cplLines.filter((l) => l.includes(",Top,")).length, 256)
-    assert.equal(cplLines.filter((l) => l.includes(",Bottom,")).length, 38)
+    assert.equal(cplLines.filter((l) => l.includes(",Bottom,")).length, 42)
   })
 
   console.log(`\n=== SUMMARY: ${passed} passed, ${failed} failed ===`)

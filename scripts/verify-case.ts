@@ -1,0 +1,160 @@
+import assert from "node:assert/strict"
+import fs from "node:fs"
+import jscad from "@jscad/modeling"
+import * as C from "../src/case/botscreen-case"
+import { BOARD, BUTTON_BOARD, LED_MATRIX, MOUNTING_HOLES, SERVICE_SWITCHES, USBC_PLACEMENT } from "../src/shared/geometry"
+
+/** Assembles the exported case parts with the PCBs, components, screws and a USB-C plug, and checks the fit. */
+const { primitives, booleans, transforms, measurements } = jscad as any
+const { cuboid, cylinder } = primitives
+const { translate, rotateX } = transforms
+const { CASE, TOP_BUTTON, USB_BAY } = C
+
+let failed = 0
+function check(name: string, fn: () => void) {
+  try {
+    fn()
+    console.log(`  PASS  ${name}`)
+  } catch (e: any) {
+    failed++
+    console.log(`  FAIL  ${name}: ${e.message}`)
+  }
+}
+const overlap = (a: any, b: any): number => {
+  const [p, q] = [measurements.measureBoundingBox(a), measurements.measureBoundingBox(b)]
+  if ([0, 1, 2].some((i) => p[1][i] <= q[0][i] || q[1][i] <= p[0][i])) return 0
+  return Math.abs(measurements.measureVolume(booleans.intersect(a, b)))
+}
+const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) =>
+  cuboid({ size: [x1 - x0, y1 - y0, z1 - z0], center: [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2] })
+const rodZ = (x: number, y: number, z0: number, z1: number, radius: number) =>
+  translate([x, y, (z0 + z1) / 2], cylinder({ radius, height: z1 - z0, segments: 32 }))
+const rodY = (x: number, z: number, y0: number, y1: number, radius: number) =>
+  translate([x, (y0 + y1) / 2, z], rotateX(Math.PI / 2, cylinder({ radius, height: y1 - y0, segments: 32 })))
+const clear = (what: string, g: any, others: Record<string, any>) => {
+  for (const [n, o] of Object.entries(others)) {
+    const v = overlap(g, o)
+    assert.ok(v < 0.01, `${what} overlaps ${n} by ${v.toFixed(2)} mm3`)
+  }
+}
+
+const printed: Record<string, any> = {
+  body: C.buildCaseBody(),
+  bezel: C.buildFrontBezel(),
+  rear: C.buildCaseRear(),
+  cap: C.buildTopButtonCap(),
+  bracket: C.buildButtonBracket(),
+  acrylic: C.buildAcrylicPanel(),
+}
+
+// --- PCBs and component envelopes in case coordinates ---------------------------------------
+const slabBoard = (z0: number, z1: number) =>
+  translate(
+    [0, 0, z0],
+    (jscad as any).extrusions.extrudeLinear(
+      { height: z1 - z0 },
+      primitives.roundedRectangle({ size: [BOARD.width, BOARD.height], roundRadius: BOARD.borderRadius, segments: 32 })
+    )
+  )
+const zMain = CASE.zPostTop
+const zBaffle = zMain + BOARD.thickness
+const zStack = zBaffle + BOARD.thickness
+const boards: Record<string, any> = { mainBoard: slabBoard(zMain, zBaffle), baffle: slabBoard(zBaffle, zStack) }
+
+// Heights above the PCB: J1 and switches from their part names (H10.0, H2.0), the rest rounded up
+const HEIGHT: Record<string, number> = { J1: 10, SW_RST: 2, SW_BOOT: 2, U1: 2.6, U3: 2.2, U4: 2.2, U2: 1.5, J_BTN: 4 }
+function components(file: string) {
+  const cj: any[] = JSON.parse(fs.readFileSync(file, "utf8"))
+  const names = new Map(cj.filter((e) => e.type === "source_component").map((e) => [e.source_component_id, e.name]))
+  return cj
+    .filter((e) => e.type === "pcb_component" && names.get(e.source_component_id))
+    .map((e) => ({ name: names.get(e.source_component_id) as string, layer: e.layer, x: e.center.x, y: e.center.y, w: e.width, h: e.height }))
+}
+for (const c of components("dist/main-board/main-board.circuit.json")) {
+  if (c.layer !== "bottom") continue
+  const w = c.name === "J1" ? 8.94 : c.w // J1's shell is wider than its pads
+  boards[c.name] = box(c.x - w / 2, c.x + w / 2, c.y - c.h / 2, c.y + c.h / 2, zMain - (HEIGHT[c.name] ?? 1.5), zMain)
+}
+const bz = CASE.topBtnZ
+const yBtn = TOP_BUTTON.bracketBottom
+boards.buttonBoard = box(-BUTTON_BOARD.width / 2, BUTTON_BOARD.width / 2, yBtn - BUTTON_BOARD.thickness, yBtn, bz - 12, bz + 12)
+boards.buttonSwitch = box(-3.5, 3.5, yBtn, yBtn + 1.5, bz - 2.55, bz + 2.55)
+boards.buttonHeader = box(-2.5, 2.5, yBtn - BUTTON_BOARD.thickness - 4, yBtn - BUTTON_BOARD.thickness, bz - 10, bz + 10)
+
+console.log("=== Case fit ===")
+check("Every part is one connected solid (no floating posts)", () => {
+  for (const [name, g] of Object.entries(printed)) {
+    const parent = new Map<string, string>()
+    const find = (a: string): string => {
+      while (parent.get(a) !== a) a = parent.get(a)!
+      return a
+    }
+    for (const poly of (jscad as any).geometries.geom3.toPolygons(g)) {
+      const k = poly.vertices.map((v: number[]) => v.map((c) => (Math.round(c * 1000) + 0).toString()).join(","))
+      for (const q of k) if (!parent.has(q)) parent.set(q, q)
+      for (const q of k.slice(1)) parent.set(find(q), find(k[0]))
+    }
+    const n = new Set([...parent.keys()].map(find)).size
+    assert.equal(n, 1, `${name} has ${n} separate pieces`)
+  }
+})
+check("Printed parts do not overlap each other", () => {
+  const e = Object.entries(printed)
+  for (let i = 0; i < e.length; i++) clear(e[i][0], e[i][1], Object.fromEntries(e.slice(i + 1)))
+})
+check("PCBs and components clear every printed part", () => {
+  for (const [n, g] of Object.entries(boards)) clear(n, g, printed)
+})
+check("Boards rest on the posts and the acrylic rests on the baffle", () => {
+  const touch = overlap(translate([0, 0, -0.1], boards.mainBoard), printed.body)
+  assert.ok(touch > 4 * 0.1 * 10, `posts support only ${(touch / 0.1).toFixed(1)} mm2`)
+  assert.ok(Math.abs(zStack - CASE.zAcrylicBack) < 1e-6, "gap between baffle and acrylic")
+  const foam = CASE.zCollar - CASE.zAcrylicFront
+  assert.ok(foam >= 0.2 && foam <= 0.4, `foam gap ${foam}`)
+})
+check("PCB screws fit, bite into the inserts, and stay hidden behind the bezel", () => {
+  for (const mh of MOUNTING_HOLES) {
+    clear("screw head", rodZ(mh.x, mh.y, zStack, zStack + 2.5, 2.25), printed)
+    clear("screw", rodZ(mh.x, mh.y, zStack - 8, zStack, 1.25), printed)
+    clear("bezel opening", rodZ(mh.x, mh.y, CASE.zCollar - 0.3, CASE.zFront + 1, CASE.screwHeadHoleD / 2), {
+      viewport: viewport(),
+    })
+  }
+})
+check("Bezel opening leaves every LED cell visible", () => {
+  for (const l of LED_MATRIX) clear(l.name, box(l.x - 1.35, l.x + 1.35, l.y - 1.35, l.y + 1.35, 5.6, 9), { bezel: printed.bezel })
+})
+check("A full-size USB-C plug reaches J1 from outside the case", () => {
+  const mouth = zMain - 10
+  const { x, y } = USBC_PLACEMENT
+  // USB-C spec maximum overmold 12.35 x 6.5 mm, swept from the connector mouth out of the back
+  clear("plug", box(x - 6.18, x + 6.18, y - 3.25, y + 3.25, CASE.zBack - 40, mouth), printed)
+  assert.ok(USB_BAY.zFloorBack - mouth >= 0.5, "bay floor stops the plug before it seats")
+  // Finger and thumb (18 mm each) either side of the plug, to 25 mm from its tip
+  clear("fingers", box(x - 24, x + 24, y - 3.25, y + 18, CASE.zBack - 40, mouth - 25), printed)
+})
+check("RST and BOOT can be pressed with a 1 mm paperclip", () => {
+  for (const sw of [SERVICE_SWITCHES.RST, SERVICE_SWITCHES.BOOT])
+    clear(sw.name, rodZ(sw.x, sw.y, CASE.zBack - 20, zMain - 2, 0.5), printed)
+})
+check("Button cap goes in from inside, is captive, and presses the switch", () => {
+  const { body, cap, bracket } = printed
+  for (let d = 0; d <= 24; d += 2) clear(`cap ${d} mm below its seat`, translate([0, -d, 0], cap), { body })
+  assert.ok(overlap(translate([0, 0.6, 0], cap), body) > 0.5, "cap can fall out of the top")
+  clear("pressed cap", translate([0, -0.4, 0], cap), { body, bracket, buttonBoard: boards.buttonBoard })
+  const gap = TOP_BUTTON.plungerBottom - (yBtn + 1.5)
+  assert.ok(gap >= 0 && gap <= 0.2, `plunger is ${gap.toFixed(2)} mm from the switch`)
+  assert.ok(overlap(translate([0, -0.3, 0], cap), boards.buttonSwitch) > 0, "cap does not reach the switch")
+})
+check("Button bracket and board screws line up", () => {
+  for (const s of [-1, 1]) {
+    clear("roof screw", rodY(s * TOP_BUTTON.roofScrewX, bz, yBtn + 2, yBtn + 10, 1.25), printed)
+    clear("board screw", rodY(s * 8.5, bz, yBtn - 1.6, yBtn + 4.4, 1.25), printed)
+  }
+})
+function viewport() {
+  return booleans.subtract(box(-40, 40, -40, 40, CASE.zCollar + 0.01, CASE.zCollar + 0.05) /* narrowest section */, printed.bezel)
+}
+
+console.log(`=== SUMMARY: ${failed} failed ===`)
+if (failed) process.exit(1)

@@ -9,6 +9,7 @@
     "export": "tsx scripts/export.ts",
     "export:3d": "tsx scripts/export-3d.ts",
     "export:case": "tsx scripts/export-case.ts",
+    "verify:case": "tsx scripts/verify-case.ts",
     "dev": "tsci dev"
   },
   "dependencies": {
