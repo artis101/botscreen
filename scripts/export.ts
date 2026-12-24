@@ -20,6 +20,7 @@ function csvEscape(v: string): string {
 }
 
 async function writeZip(dir: string, files: Record<string, string>, zipPath: string) {
+  fs.rmSync(dir, { recursive: true, force: true })
   fs.mkdirSync(dir, { recursive: true })
   const zip = new JSZip()
   for (const [name, content] of Object.entries(files)) {
@@ -50,6 +51,7 @@ function buildJlcpcbBomCsv(bomRows: any[]): { csv: string; totalQty: number; uni
     else if (lcsc === "C720477") footprint = "SW-SMD_L3.9-W3.0-P4.45"
     else if (lcsc === "C7430444") footprint = "CONN-SMD_2P-P1.00"
     else if (lcsc === "C318884") footprint = "SW-SMD_4P-5.1x5.1"
+    else if (lcsc === "C41430893") footprint = "SMD_KEYBOARD-SW"
     else if (lcsc === "C7519") footprint = "SOT-23-6"
     else if (lcsc === "C55136") footprint = "SOT-23-5"
 

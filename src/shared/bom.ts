@@ -47,6 +47,12 @@ export const LCSC_PARTS = {
     footprint: "SW-SMD_4P-5.1x5.1",
     jlcpcbClass: "Basic",
   },
+  KAILH_MX_HOTSWAP: {
+    lcsc: "C41430893",
+    mfr: "CPG151101S11-16",
+    footprint: "SMD_KEYBOARD-SW",
+    jlcpcbClass: "Extended",
+  },
   USBLC6_2SC6: {
     lcsc: "C7519",
     mfr: "USBLC6-2SC6",

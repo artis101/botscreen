@@ -77,9 +77,25 @@ for (const c of components("dist/main-board/main-board.circuit.json")) {
 }
 const bz = CASE.topBtnZ
 const yBtn = TOP_BUTTON.bracketBottom
-boards.buttonBoard = box(-BUTTON_BOARD.width / 2, BUTTON_BOARD.width / 2, yBtn - BUTTON_BOARD.thickness, yBtn, bz - 12, bz + 12)
-boards.buttonSwitch = box(-3.5, 3.5, yBtn, yBtn + 1.5, bz - 2.55, bz + 2.55)
-boards.buttonHeader = box(-2.5, 2.5, yBtn - BUTTON_BOARD.thickness - 4, yBtn - BUTTON_BOARD.thickness, bz - 10, bz + 10)
+const btnBoardShape = primitives.roundedRectangle({
+  size: [BUTTON_BOARD.width, BUTTON_BOARD.height],
+  roundRadius: BUTTON_BOARD.borderRadius,
+  segments: 24,
+})
+boards.buttonBoard = translate(
+  [0, yBtn - BUTTON_BOARD.thickness, bz],
+  rotateX(-Math.PI / 2, (jscad as any).extrusions.extrudeLinear({ height: BUTTON_BOARD.thickness }, btnBoardShape))
+)
+boards.buttonHotswap = box(-8.0, 8.0, yBtn - BUTTON_BOARD.thickness - 2.2, yBtn - BUTTON_BOARD.thickness, bz + 0.8, bz + 6.8)
+boards.buttonHeader = box(-2.5, 2.5, yBtn - BUTTON_BOARD.thickness - 4, yBtn - BUTTON_BOARD.thickness, bz - 10, bz - 4)
+// Cherry MX Green switch envelopes seated in the 14 x 14 x 1.5 mm bracket plate (yBtn = 23.8)
+boards.mxSwitchLower = box(-6.95, 6.95, yBtn, yBtn + 5.0, bz - 6.95, bz + 6.95)
+boards.mxSwitchFlange = box(-7.8, 7.8, yBtn + 5.0, yBtn + 6.8, bz - 7.8, bz + 7.8)
+// Hollow upper housing clearing the MX sliding stem & cap post aperture (5.80 x 7.32 mm)
+boards.mxSwitchUpper = booleans.subtract(
+  box(-5.2, 5.2, yBtn + 6.8, yBtn + 11.2, bz - 5.2, bz + 5.2),
+  box(-2.9, 2.9, yBtn + 6.7, yBtn + 11.3, bz - 3.66, bz + 3.66)
+)
 
 console.log("=== Case fit ===")
 check("Every part is one connected solid (no floating posts)", () => {
@@ -146,19 +162,33 @@ check("RST and BOOT can be pressed with a 1 mm paperclip", () => {
   const guideGap = zMain - 2 - USB_BAY.guideZFront
   assert.ok(guideGap >= 0 && guideGap <= 0.8, `paperclip guide stops ${guideGap.toFixed(2)} mm from switches`)
 })
-check("Button cap goes in from inside, is captive, and presses the switch", () => {
+check("Button cap goes in from inside, is captive, mates MX cross-stem, and clears full 4 mm stroke", () => {
   const { body, cap, bracket } = printed
   for (let d = 0; d <= 24; d += 2) clear(`cap ${d} mm below its seat`, translate([0, -d, 0], cap), { body })
   assert.ok(overlap(translate([0, 0.6, 0], cap), body) > 0.5, "cap can fall out of the top")
-  clear("pressed cap", translate([0, -0.4, 0], cap), { body, bracket, buttonBoard: boards.buttonBoard })
-  const gap = TOP_BUTTON.plungerBottom - (yBtn + 1.5)
-  assert.ok(gap >= 0 && gap <= 0.2, `plunger is ${gap.toFixed(2)} mm from the switch`)
-  assert.ok(overlap(translate([0, -0.3, 0], cap), boards.buttonSwitch) > 0, "cap does not reach the switch")
+  // Standard Cherry MX '+' cross-stem (4.10 x 4.00 x 1.17 mm) at y = [35.5, 39.5]
+  const mxStem = booleans.union(
+    box(-2.05, 2.05, 35.5, 39.5, bz - 0.585, bz + 0.585),
+    box(-0.585, 0.585, 35.5, 39.5, bz - 2.05, bz + 2.05)
+  )
+  assert.ok(overlap(cap, mxStem) < 0.01, "MX cross-stem interferes with cap socket at rest")
+  assert.ok(overlap(translate([0, -0.2, 0], cap), mxStem) > 0.5, "cap does not seat on MX cross-stem roof")
+  // Full 4.0 mm Cherry MX keystroke must clear body, bracket, PCB, and stationary switch housing
+  clear("fully pressed cap (-4 mm)", translate([0, -4.0, 0], cap), {
+    body,
+    bracket,
+    buttonBoard: boards.buttonBoard,
+    mxSwitchLower: boards.mxSwitchLower,
+    mxSwitchFlange: boards.mxSwitchFlange,
+    mxSwitchUpper: boards.mxSwitchUpper,
+  })
 })
 check("Button bracket and board screws line up", () => {
   for (const s of [-1, 1]) {
-    clear("roof screw", rodY(s * TOP_BUTTON.roofScrewX, bz, yBtn + 2, yBtn + 10, 1.25), printed)
-    clear("board screw", rodY(s * 8.5, bz, yBtn - 1.6, yBtn + 4.4, 1.25), printed)
+    clear("roof screw", rodY(s * TOP_BUTTON.roofScrewX, bz, yBtn + 2.2, yBtn + 10.2, 1.25), printed)
+  }
+  for (const mh of BUTTON_BOARD.mountingHoles) {
+    clear("board screw", rodY(mh.x, bz, yBtn - 1.6, yBtn + 4.4, 1.25), printed)
   }
 })
 function viewport() {

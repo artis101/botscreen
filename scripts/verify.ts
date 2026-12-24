@@ -556,14 +556,37 @@ async function main() {
     }
   })
 
-  await check("button-board has 0 errors, 2 assembled parts, valid LCSC IDs & routing", async () => {
+  await check("button-board has 0 errors, 2 bottom parts (Kailh MX hotswap + JST-SH), 7 exact NPTH holes & routing", async () => {
     assert.equal(buttonCj.filter((e: any) => e.type.endsWith("_error")).length, 0)
-    assert.equal(buttonCj.filter((e: any) => e.type === "pcb_component").length, 2)
+    const pcbComps = buttonCj.filter((e: any) => e.type === "pcb_component")
+    assert.equal(pcbComps.length, 2)
+    for (const pc of pcbComps) assert.equal(pc.layer, "bottom", `button-board part on ${pc.layer} instead of bottom`)
+    const b = buttonCj.find((e: any) => e.type === "pcb_board")
+    assert.ok(Math.abs(b.width - 32) < 0.01 && Math.abs(b.height - 24) < 0.01, `button-board size ${b.width}x${b.height}`)
+    const holes = buttonCj.filter((e: any) => e.type === "pcb_hole")
+    assert.equal(holes.length, 7, `Expected 7 NPTH holes on button-board, got ${holes.length}`)
+    const expectedHoles = [
+      [-12, 0, 2.7],
+      [12, 0, 2.7],
+      [0, 0, 4.05],
+      [-5.08, 0, 1.75],
+      [5.08, 0, 1.75],
+      [-3.81, 2.54, 3.0],
+      [2.54, 5.08, 3.0],
+    ]
+    for (const [hx, hy, hd] of expectedHoles) {
+      const m = holes.find((h: any) => Math.hypot(h.x - hx, h.y - hy) < 0.01 && Math.abs(h.hole_diameter - hd) < 0.01)
+      assert.ok(m, `Missing button-board hole (${hx}, ${hy}) D=${hd} mm`)
+    }
     const unrouted = await (checks as any).checkEachPcbPortConnectedToPcbTraces(buttonCj)
     assert.equal(Array.isArray(unrouted) ? unrouted.length : 0, 0)
-    const bomLines = fs.readFileSync(path.join(BUTTON_DIR, "button-board-bom.csv"), "utf8").trim().split("\n").slice(1)
+    const bomText = fs.readFileSync(path.join(BUTTON_DIR, "button-board-bom.csv"), "utf8").trim()
+    const bomLines = bomText.split("\n").slice(1)
     assert.equal(bomLines.length, 2)
-    for (const line of bomLines) assert.match(line.split(",").pop()?.replace(/"/g, "").trim() || "", /^C\d+$/)
+    const lcscs = bomLines.map((line) => line.split(",").pop()?.replace(/"/g, "").trim() || "")
+    for (const l of lcscs) assert.match(l, /^C\d+$/)
+    assert.ok(lcscs.includes("C41430893"), "button-board BOM missing Kailh MX hotswap C41430893")
+    assert.ok(lcscs.includes("C7430444"), "button-board BOM missing JST-SH C7430444")
   })
 
   await check("BOM & CPL CSVs contain all 303 assembled parts with valid LCSC IDs", () => {

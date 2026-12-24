@@ -206,17 +206,51 @@ export const BTN_HEADER_PLACEMENT = {
 
 /**
  * Horizontal top-plane button PCB mounted directly beneath the cube's top face (+Y).
+ * Holds a JLCPCB-assembled Kailh CPG151101S11-16 (C41430893) SMD hot-swap socket on
+ * the bottom so a 5-pin or 3-pin Cherry MX Green switch plugs straight in from above.
  */
 export const BUTTON_BOARD = {
-  width: 24,
+  width: 32,
   height: 24,
   thickness: 1.6,
   borderRadius: 4,
   mountingHoles: [
-    { name: "BMH1", x: -8.5, y: 0, drillDiameter: 2.7, keepoutDiameter: 5.0 },
-    { name: "BMH2", x: 8.5, y: 0, drillDiameter: 2.7, keepoutDiameter: 5.0 },
+    { name: "BMH1", x: -12.0, y: 0, drillDiameter: 2.7, keepoutDiameter: 5.0 },
+    { name: "BMH2", x: 12.0, y: 0, drillDiameter: 2.7, keepoutDiameter: 5.0 },
+  ],
+  mxSwitchHoles: [
+    { name: "MX_CENTER", x: 0, y: 0, diameter: 4.05 },
+    { name: "MX_PIN_L", x: -5.08, y: 0, diameter: 1.75 },
+    { name: "MX_PIN_R", x: 5.08, y: 0, diameter: 1.75 },
   ],
 } as const
+
+/**
+ * Shared 36-vertex rounded-rectangle outline (32 x 24 mm, R = 4 mm) for button-board.
+ */
+export const ROUNDED_BUTTON_BOARD_OUTLINE: readonly Point2D[] = (() => {
+  const hw = BUTTON_BOARD.width / 2
+  const hh = BUTTON_BOARD.height / 2
+  const r = BUTTON_BOARD.borderRadius
+  const segs = 8
+  const corners = [
+    { cx: hw - r, cy: -hh + r, a0: -Math.PI / 2, a1: 0 },
+    { cx: hw - r, cy: hh - r, a0: 0, a1: Math.PI / 2 },
+    { cx: -hw + r, cy: hh - r, a0: Math.PI / 2, a1: Math.PI },
+    { cx: -hw + r, cy: -hh + r, a0: Math.PI, a1: (3 * Math.PI) / 2 },
+  ]
+  const pts: Point2D[] = []
+  for (const c of corners) {
+    for (let i = 0; i <= segs; i++) {
+      const a = c.a0 + ((c.a1 - c.a0) * i) / segs
+      pts.push({
+        x: Number((c.cx + Math.cos(a) * r).toFixed(4)),
+        y: Number((c.cy + Math.sin(a) * r).toFixed(4)),
+      })
+    }
+  }
+  return pts
+})()
 
 /**
  * Recessed back-side Reset & Boot switches (accessible through backplate pinholes).

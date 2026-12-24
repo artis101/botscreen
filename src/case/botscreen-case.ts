@@ -88,19 +88,30 @@ export const USB_BAY = {
   guideOuterR: 2.0,
 } as const
 
-/** Top button stack, as heights on +Y (mm). The bracket goes in after the cap and traps it. */
+/**
+ * Top button stack, as heights on +Y (mm), sized for a Cherry MX Green switch
+ * (80 cN clicky, 4.0 mm travel, built-in steel return spring).
+ * y_pcb_top = 23.80 -> 1.5 mm MX switch plate at [27.3, 28.8] -> MX housing top 35.0 ->
+ * MX cross-stem [35.5, 39.5]. The cap press-fits directly onto the '+' stem (zero rattle).
+ */
 export const TOP_BUTTON = {
-  capTop: 47.0, // 1 mm proud of the case
-  skirtTop: 40.3, // 0.3 mm below the ceiling
-  skirtBottom: 38.9,
-  plungerBottom: 33.2, // 0.1 mm above the switch
-  bracketTop: 36.6,
-  bracketBottom: 31.6, // button-board top face
-  bracketHalfX: 20,
-  bracketHalfZ: 5.5,
-  roofScrewX: 16,
-  roofBossR: 3.4,
-  switchHoleR: 4.4,
+  capTop: 47.0, // 1.0 mm proud of the case (+46.0) at rest
+  skirtTop: 40.25, // 0.35 mm below the ceiling (+40.6) at rest, captive against pull-out
+  skirtBottom: 39.25, // 0.25 mm above the stationary MX upper housing (+35.0) at full -4 mm stroke
+  stemPostR: 2.7, // Ø5.40 mm post enters the MX housing's 5.80 x 7.32 mm top aperture
+  stemPostBottom: 35.7, // 0.20 mm above the MX sliding stem shoulder (+35.5)
+  stemSlotTop: 39.5, // 3.80 mm deep cruciform '+' socket mating the [35.5, 39.5] MX cross-stem
+  stemCrossSpan: 4.2, // press-fit onto 4.10 mm standard MX cross-stem
+  stemCrossThick: 1.3, // press-fit onto 1.17 mm standard MX cross-stem
+  bracketTop: 28.8, // +5.0 mm above button-board top (top surface of 1.5 mm MX plate)
+  plateBottom: 27.3, // +3.5 mm above button-board top (underside of 1.5 mm MX plate)
+  bracketBottom: 23.8, // button-board top face
+  bracketHalfX: 25.0, // 50 mm wide rounded bar (clears ±29.4 corner posts by 4.4 mm)
+  bracketHalfZ: 9.0, // 18 mm deep rounded bar
+  bracketR: 4.0,
+  mxPlateCut: 14.0, // standard 14.0 x 14.0 mm Cherry MX snap-in plate cutout
+  roofScrewX: 20.5,
+  roofBossR: 3.6,
 } as const
 
 function roundedSlabZ(w: number, h: number, r: number, z0: number, z1: number, segments = 24) {
@@ -269,11 +280,11 @@ export function buildCaseBody() {
     }
   }
 
-  // 2x ceiling bosses for the button bracket, outside the cap's path
+  // 2x ceiling bosses for the MX switch bracket, outside the cap's path
   const roofY = CASE.cavityH / 2
   for (const x of [-TOP_BUTTON.roofScrewX, TOP_BUTTON.roofScrewX]) {
     bosses.push(cylY(x, CASE.topBtnZ, TOP_BUTTON.bracketTop, roofY + 0.5, TOP_BUTTON.roofBossR))
-    bossPilots.push(cylY(x, CASE.topBtnZ, TOP_BUTTON.bracketTop - 0.1, TOP_BUTTON.bracketTop + 5.5, CASE.insertR))
+    bossPilots.push(cylY(x, CASE.topBtnZ, TOP_BUTTON.bracketTop - 0.1, TOP_BUTTON.bracketTop + 6.0, CASE.insertR))
   }
 
   body = subtract(union(body, ...bosses), ...bossPilots)
@@ -426,37 +437,63 @@ export function buildCaseRear() {
 }
 
 /**
- * Sculpted top-plane tactile button keycap (Ø17.2 mm, concave dish, captive skirt, Ø4.2 mm plunger),
- * in its assembled position. Goes in from inside the case, before the bracket.
+ * Sculpted top-plane keycap (Ø17.2 mm, concave dish, captive Ø19.2 mm skirt, Ø5.4 mm MX post
+ * with cruciform '+' cross-stem socket), in its assembled position. Goes in from inside the case
+ * and press-fits directly onto the Cherry MX Green switch's cross-stem (zero rattle, 4 mm travel).
  */
 export function buildTopButtonCap() {
   const b = TOP_BUTTON
   const z = CASE.topBtnZ
   const cap = cylY(0, z, b.skirtBottom, b.capTop, CASE.topBtnCapD / 2)
   const skirt = cylY(0, z, b.skirtBottom, b.skirtTop, CASE.topBtnSkirtD / 2)
-  const plunger = cylY(0, z, b.plungerBottom, b.skirtBottom + 0.5, 2.1)
+  const post = cylY(0, z, b.stemPostBottom, b.skirtBottom + 0.5, b.stemPostR)
   // Subtle concave spherical finger dish on top surface
   const dish = translate([0, b.capTop + 12.4, z], sphere({ radius: 13.0, segments: 28 }))
-  return subtract(union(cap, skirt, plunger), dish)
+  // Cruciform '+' press-fit socket for the standard 4.10 x 1.17 mm Cherry MX stem
+  const slotY0 = b.stemPostBottom - 0.1
+  const slotY1 = b.stemSlotTop
+  const slotH = slotY1 - slotY0
+  const slotYMid = (slotY0 + slotY1) / 2
+  const slotX = cuboid({ size: [b.stemCrossSpan, slotH, b.stemCrossThick], center: [0, slotYMid, z] })
+  const slotZ = cuboid({ size: [b.stemCrossThick, slotH, b.stemCrossSpan], center: [0, slotYMid, z] })
+  return subtract(union(cap, skirt, post), dish, slotX, slotZ)
 }
 
 /**
- * Bracket that hangs the button-board under the cap: two M2.5x8 screws into the ceiling bosses,
- * two M2.5x6 screws up through the button-board into inserts at its own mounting holes.
+ * Rounded-corner switch-plate bracket (50 x 5 x 18 mm, R=4 mm) with an integral 14 x 14 x 1.5 mm
+ * Cherry MX snap-in cutout, underside clearance pocket for the lower switch housing, two M2.5x8
+ * counterbored holes into the ceiling bosses (±20.5 mm), and two M2.5x4 brass insert pockets
+ * (±12.0 mm) holding the 32 x 24 mm button-board underneath.
  */
 export function buildButtonBracket() {
   const b = TOP_BUTTON
   const z = CASE.topBtnZ
-  const bar = cuboid({
-    size: [2 * b.bracketHalfX, b.bracketTop - b.bracketBottom, 2 * b.bracketHalfZ],
-    center: [0, (b.bracketTop + b.bracketBottom) / 2, z],
+  const shape = roundedRectangle({
+    size: [2 * b.bracketHalfX, 2 * b.bracketHalfZ],
+    roundRadius: b.bracketR,
+    segments: 24,
   })
+  const bar = translate(
+    [0, b.bracketBottom, z],
+    rotateX(-Math.PI / 2, extrudeLinear({ height: b.bracketTop - b.bracketBottom }, shape))
+  )
   const y0 = b.bracketBottom - 1
   const y1 = b.bracketTop + 1
-  const cuts: any[] = [cylY(0, z, y0, y1, b.switchHoleR)]
+  const cuts: any[] = [
+    // Underside clearance pocket leaving the 1.5 mm MX plate deck [27.3, 28.8] and ±12 mm pillars
+    cuboid({
+      size: [17.2, b.plateBottom - (b.bracketBottom - 0.5), 2 * b.bracketHalfZ + 1.0],
+      center: [0, (b.plateBottom + (b.bracketBottom - 0.5)) / 2, z],
+    }),
+    // Standard 14.0 x 14.0 mm Cherry MX snap-in square cutout through the 1.5 mm plate deck
+    cuboid({
+      size: [b.mxPlateCut, b.bracketTop - b.plateBottom + 1.0, b.mxPlateCut],
+      center: [0, (b.plateBottom + b.bracketTop) / 2, z],
+    }),
+  ]
   for (const mh of BUTTON_BOARD.mountingHoles) cuts.push(cylY(mh.x, z, y0, y1, CASE.insertR))
   for (const x of [-b.roofScrewX, b.roofScrewX]) {
-    cuts.push(cylY(x, z, y0, y1, 1.45), cylY(x, z, y0, b.bracketBottom + 2, 2.6))
+    cuts.push(cylY(x, z, y0, y1, 1.45), cylY(x, z, y0, b.bracketBottom + 2.2, 2.6))
   }
   return subtract(bar, ...cuts)
 }

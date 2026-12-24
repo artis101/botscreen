@@ -36,10 +36,10 @@
   {
     "type": "source_port",
     "source_port_id": "source_port_0",
-    "name": "A1",
+    "name": "A",
     "pin_number": 1,
     "port_hints": [
-      "A1",
+      "A",
       "pin1",
       "1"
     ],
@@ -50,59 +50,33 @@
   {
     "type": "source_port",
     "source_port_id": "source_port_1",
-    "name": "A2",
+    "name": "B",
     "pin_number": 2,
     "port_hints": [
-      "A2",
+      "B",
       "pin2",
       "2"
-    ],
-    "source_component_id": "source_component_0",
-    "subcircuit_id": "subcircuit_source_group_0"
-  },
-  {
-    "type": "source_port",
-    "source_port_id": "source_port_2",
-    "name": "B1",
-    "pin_number": 3,
-    "port_hints": [
-      "B1",
-      "pin3",
-      "3"
     ],
     "source_component_id": "source_component_0",
     "subcircuit_id": "subcircuit_source_group_0",
     "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net1"
   },
   {
-    "type": "source_port",
-    "source_port_id": "source_port_3",
-    "name": "B2",
-    "pin_number": 4,
-    "port_hints": [
-      "B2",
-      "pin4",
-      "4"
-    ],
-    "source_component_id": "source_component_0",
-    "subcircuit_id": "subcircuit_source_group_0"
-  },
-  {
     "type": "source_component",
     "source_component_id": "source_component_0",
     "ftype": "simple_chip",
-    "name": "SW_ACT",
-    "manufacturer_part_number": "TS-1187A-B-A-B",
+    "name": "HS_SW1",
+    "manufacturer_part_number": "CPG151101S11-16",
     "supplier_part_numbers": {
       "jlcpcb": [
-        "C318884"
+        "C41430893"
       ]
     },
     "source_group_id": "source_group_0"
   },
   {
     "type": "source_port",
-    "source_port_id": "source_port_4",
+    "source_port_id": "source_port_2",
     "name": "SIG",
     "pin_number": 1,
     "port_hints": [
@@ -116,7 +90,7 @@
   },
   {
     "type": "source_port",
-    "source_port_id": "source_port_5",
+    "source_port_id": "source_port_3",
     "name": "GND",
     "pin_number": 2,
     "port_hints": [
@@ -130,7 +104,7 @@
   },
   {
     "type": "source_port",
-    "source_port_id": "source_port_6",
+    "source_port_id": "source_port_4",
     "name": "SHIELD1",
     "pin_number": 3,
     "port_hints": [
@@ -143,7 +117,7 @@
   },
   {
     "type": "source_port",
-    "source_port_id": "source_port_7",
+    "source_port_id": "source_port_5",
     "name": "SHIELD2",
     "pin_number": 4,
     "port_hints": [
@@ -176,20 +150,6 @@
     "type": "source_refdes_convention_warning",
     "source_refdes_convention_warning_id": "source_refdes_convention_warning_0",
     "warning_type": "source_refdes_convention_warning",
-    "message": "The \"S\" prefix is being used with a <chip />, try using it with a <switch /> or <pushbutton />",
-    "source_component_id": "source_component_0",
-    "refdes": "SW_ACT",
-    "source_component_ftype": "simple_chip",
-    "expected_prefixes": [
-      "U",
-      "IC"
-    ],
-    "actual_prefix": "SW"
-  },
-  {
-    "type": "source_refdes_convention_warning",
-    "source_refdes_convention_warning_id": "source_refdes_convention_warning_1",
-    "warning_type": "source_refdes_convention_warning",
     "message": "The \"J\" prefix is being used with a <chip />, try using it with a <connector /> or <jumper />",
     "source_component_id": "source_component_1",
     "refdes": "J_BTN",
@@ -210,27 +170,27 @@
       "source_net_0"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
-    "display_name": ".SW_ACT > .A1 to net.NET_BTN",
+    "display_name": ".HS_SW1 > .A to net.NET_BTN",
     "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net0"
   },
   {
     "type": "source_trace",
     "source_trace_id": "source_trace_1",
     "connected_source_port_ids": [
-      "source_port_2"
+      "source_port_1"
     ],
     "connected_source_net_ids": [
       "source_net_1"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
-    "display_name": ".SW_ACT > .B1 to net.GND",
+    "display_name": ".HS_SW1 > .B to net.GND",
     "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net1"
   },
   {
     "type": "source_trace",
     "source_trace_id": "source_trace_2",
     "connected_source_port_ids": [
-      "source_port_4"
+      "source_port_2"
     ],
     "connected_source_net_ids": [
       "source_net_0"
@@ -243,7 +203,7 @@
     "type": "source_trace",
     "source_trace_id": "source_trace_3",
     "connected_source_port_ids": [
-      "source_port_5"
+      "source_port_3"
     ],
     "connected_source_net_ids": [
       "source_net_1"
@@ -256,13 +216,11 @@
     "type": "source_no_power_pin_defined_warning",
     "source_no_power_pin_defined_warning_id": "source_no_power_pin_defined_warning_0",
     "warning_type": "source_no_power_pin_defined_warning",
-    "message": "SW_ACT has no pin with requires_power=true",
+    "message": "HS_SW1 has no pin with requires_power=true",
     "source_component_id": "source_component_0",
     "source_port_ids": [
       "source_port_0",
-      "source_port_1",
-      "source_port_2",
-      "source_port_3"
+      "source_port_1"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
@@ -270,13 +228,11 @@
     "type": "source_no_ground_pin_defined_warning",
     "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_0",
     "warning_type": "source_no_ground_pin_defined_warning",
-    "message": "SW_ACT has no pin with requires_ground=true",
+    "message": "HS_SW1 has no pin with requires_ground=true",
     "source_component_id": "source_component_0",
     "source_port_ids": [
       "source_port_0",
-      "source_port_1",
-      "source_port_2",
-      "source_port_3"
+      "source_port_1"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
@@ -286,13 +242,11 @@
     "source_component_id": "source_component_0",
     "source_port_ids": [
       "source_port_0",
-      "source_port_1",
-      "source_port_2",
-      "source_port_3"
+      "source_port_1"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
     "warning_type": "source_component_pins_underspecified_warning",
-    "message": "All pins on SW_ACT are underspecified (no pinAttributes set)"
+    "message": "All pins on HS_SW1 are underspecified (no pinAttributes set)"
   },
   {
     "type": "source_no_power_pin_defined_warning",
@@ -301,10 +255,10 @@
     "message": "J_BTN has no pin with requires_power=true",
     "source_component_id": "source_component_1",
     "source_port_ids": [
+      "source_port_2",
+      "source_port_3",
       "source_port_4",
-      "source_port_5",
-      "source_port_6",
-      "source_port_7"
+      "source_port_5"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
@@ -315,10 +269,10 @@
     "message": "J_BTN has no pin with requires_ground=true",
     "source_component_id": "source_component_1",
     "source_port_ids": [
+      "source_port_2",
+      "source_port_3",
       "source_port_4",
-      "source_port_5",
-      "source_port_6",
-      "source_port_7"
+      "source_port_5"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
@@ -327,10 +281,10 @@
     "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_1",
     "source_component_id": "source_component_1",
     "source_port_ids": [
+      "source_port_2",
+      "source_port_3",
       "source_port_4",
-      "source_port_5",
-      "source_port_6",
-      "source_port_7"
+      "source_port_5"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
     "warning_type": "source_component_pins_underspecified_warning",
@@ -340,20 +294,18 @@
     "type": "schematic_component",
     "schematic_component_id": "schematic_component_0",
     "center": {
-      "x": 0,
+      "x": -3.51,
       "y": 0
     },
     "rotation": 0,
     "size": {
-      "width": 1.3,
-      "height": 0.6000000000000001
+      "width": 1.2000000000000002,
+      "height": 0.4
     },
     "pin_spacing": 0.2,
     "port_labels": {
-      "pin1": "A1",
-      "pin2": "A2",
-      "pin3": "B1",
-      "pin4": "B2"
+      "pin1": "A",
+      "pin2": "B"
     },
     "source_component_id": "source_component_0",
     "schematic_group_id": "schematic_group_0"
@@ -361,13 +313,13 @@
   {
     "type": "schematic_text",
     "schematic_text_id": "schematic_text_0",
-    "text": "TS-1187A-B-A-B",
+    "text": "CPG151101S11-16",
     "schematic_component_id": "schematic_component_0",
     "anchor": "left",
     "rotation": 0,
     "position": {
-      "x": -0.65,
-      "y": -0.43000000000000005
+      "x": -4.109999999999999,
+      "y": -0.33
     },
     "color": "#006464",
     "font_size": 0.18
@@ -375,13 +327,13 @@
   {
     "type": "schematic_text",
     "schematic_text_id": "schematic_text_1",
-    "text": "SW_ACT",
+    "text": "HS_SW1",
     "schematic_component_id": "schematic_component_0",
     "anchor": "left",
     "rotation": 0,
     "position": {
-      "x": -0.65,
-      "y": 0.43000000000000005
+      "x": -4.109999999999999,
+      "y": 0.33
     },
     "color": "#006464",
     "font_size": 0.18
@@ -390,7 +342,7 @@
     "type": "schematic_component",
     "schematic_component_id": "schematic_component_1",
     "center": {
-      "x": 3.56,
+      "x": 0,
       "y": 0
     },
     "rotation": 0,
@@ -416,7 +368,7 @@
     "anchor": "left",
     "rotation": 0,
     "position": {
-      "x": 2.66,
+      "x": -0.9000000000000001,
       "y": -0.43000000000000005
     },
     "color": "#006464",
@@ -430,7 +382,7 @@
     "anchor": "left",
     "rotation": 0,
     "position": {
-      "x": 2.66,
+      "x": -0.9000000000000001,
       "y": 0.43000000000000005
     },
     "color": "#006464",
@@ -457,8 +409,8 @@
     "schematic_port_id": "schematic_port_0",
     "schematic_component_id": "schematic_component_0",
     "center": {
-      "x": -1.05,
-      "y": 0.1
+      "x": -4.51,
+      "y": 0
     },
     "source_port_id": "source_port_0",
     "facing_direction": "left",
@@ -466,7 +418,7 @@
     "side_of_component": "left",
     "pin_number": 1,
     "true_ccw_index": 0,
-    "display_pin_label": "A1",
+    "display_pin_label": "A",
     "is_connected": true
   },
   {
@@ -474,61 +426,27 @@
     "schematic_port_id": "schematic_port_1",
     "schematic_component_id": "schematic_component_0",
     "center": {
-      "x": -1.05,
-      "y": -0.1
+      "x": -2.51,
+      "y": 0
     },
     "source_port_id": "source_port_1",
-    "facing_direction": "left",
-    "distance_from_component_edge": 0.4,
-    "side_of_component": "left",
-    "pin_number": 2,
-    "true_ccw_index": 1,
-    "display_pin_label": "A2",
-    "is_connected": false
-  },
-  {
-    "type": "schematic_port",
-    "schematic_port_id": "schematic_port_2",
-    "schematic_component_id": "schematic_component_0",
-    "center": {
-      "x": 1.05,
-      "y": -0.1
-    },
-    "source_port_id": "source_port_2",
     "facing_direction": "right",
     "distance_from_component_edge": 0.4,
     "side_of_component": "right",
-    "pin_number": 3,
-    "true_ccw_index": 2,
-    "display_pin_label": "B1",
+    "pin_number": 2,
+    "true_ccw_index": 1,
+    "display_pin_label": "B",
     "is_connected": true
   },
   {
     "type": "schematic_port",
-    "schematic_port_id": "schematic_port_3",
-    "schematic_component_id": "schematic_component_0",
-    "center": {
-      "x": 1.05,
-      "y": 0.1
-    },
-    "source_port_id": "source_port_3",
-    "facing_direction": "right",
-    "distance_from_component_edge": 0.4,
-    "side_of_component": "right",
-    "pin_number": 4,
-    "true_ccw_index": 3,
-    "display_pin_label": "B2",
-    "is_connected": false
-  },
-  {
-    "type": "schematic_port",
-    "schematic_port_id": "schematic_port_4",
+    "schematic_port_id": "schematic_port_2",
     "schematic_component_id": "schematic_component_1",
     "center": {
-      "x": 2.26,
+      "x": -1.3000000000000003,
       "y": 0.1
     },
-    "source_port_id": "source_port_4",
+    "source_port_id": "source_port_2",
     "facing_direction": "left",
     "distance_from_component_edge": 0.4,
     "side_of_component": "left",
@@ -539,13 +457,13 @@
   },
   {
     "type": "schematic_port",
-    "schematic_port_id": "schematic_port_5",
+    "schematic_port_id": "schematic_port_3",
     "schematic_component_id": "schematic_component_1",
     "center": {
-      "x": 2.26,
+      "x": -1.3000000000000003,
       "y": -0.1
     },
-    "source_port_id": "source_port_5",
+    "source_port_id": "source_port_3",
     "facing_direction": "left",
     "distance_from_component_edge": 0.4,
     "side_of_component": "left",
@@ -556,13 +474,13 @@
   },
   {
     "type": "schematic_port",
-    "schematic_port_id": "schematic_port_6",
+    "schematic_port_id": "schematic_port_4",
     "schematic_component_id": "schematic_component_1",
     "center": {
-      "x": 4.86,
+      "x": 1.3000000000000003,
       "y": -0.1
     },
-    "source_port_id": "source_port_6",
+    "source_port_id": "source_port_4",
     "facing_direction": "right",
     "distance_from_component_edge": 0.4,
     "side_of_component": "right",
@@ -573,13 +491,13 @@
   },
   {
     "type": "schematic_port",
-    "schematic_port_id": "schematic_port_7",
+    "schematic_port_id": "schematic_port_5",
     "schematic_component_id": "schematic_component_1",
     "center": {
-      "x": 4.86,
+      "x": 1.3000000000000003,
       "y": 0.1
     },
-    "source_port_id": "source_port_7",
+    "source_port_id": "source_port_5",
     "facing_direction": "right",
     "distance_from_component_edge": 0.4,
     "side_of_component": "right",
@@ -591,16 +509,55 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_0",
-    "source_trace_id": "schematic_port_2-schematic_port_5",
+    "source_trace_id": "available-net-orientation-2-GND",
     "edges": [
       {
         "from": {
-          "x": 1.05,
+          "x": -2.51,
+          "y": 0
+        },
+        "to": {
+          "x": -2.2689999999999997,
+          "y": 0
+        }
+      },
+      {
+        "from": {
+          "x": -2.2689999999999997,
+          "y": 0
+        },
+        "to": {
+          "x": -2.2689999999999997,
+          "y": -0.201
+        }
+      }
+    ],
+    "junctions": [],
+    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net1"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_1",
+    "source_trace_id": "available-net-orientation-3-GND",
+    "edges": [
+      {
+        "from": {
+          "x": -1.3000000000000003,
           "y": -0.1
         },
         "to": {
-          "x": 2.26,
+          "x": -1.5410000000000001,
           "y": -0.1
+        }
+      },
+      {
+        "from": {
+          "x": -1.5410000000000001,
+          "y": -0.1
+        },
+        "to": {
+          "x": -1.5410000000000001,
+          "y": -0.30100000000000005
         }
       }
     ],
@@ -613,29 +570,45 @@
     "text": "GND",
     "source_net_id": "source_net_1",
     "anchor_position": {
-      "x": 1.6549999999999998,
-      "y": -0.1
+      "x": -2.2689999999999997,
+      "y": -0.201
     },
     "center": {
-      "x": 1.6549999999999998,
-      "y": -0.19
+      "x": -2.2689999999999997,
+      "y": -0.29100000000000004
+    },
+    "anchor_side": "top",
+    "symbol_name": "rail_down"
+  },
+  {
+    "type": "schematic_net_label",
+    "schematic_net_label_id": "schematic_net_label_1",
+    "text": "GND",
+    "source_net_id": "source_net_1",
+    "anchor_position": {
+      "x": -1.5410000000000001,
+      "y": -0.30100000000000005
+    },
+    "center": {
+      "x": -1.5410000000000001,
+      "y": -0.391
     },
     "anchor_side": "top",
     "symbol_name": "rail_down"
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_1",
+    "schematic_trace_id": "schematic_trace_2",
     "source_trace_id": "source_trace_0",
     "edges": [
       {
         "from": {
-          "x": -1.05,
-          "y": 0.1
+          "x": -4.51,
+          "y": 0
         },
         "to": {
-          "x": -1.8900000000000001,
-          "y": 0.1
+          "x": -5.35,
+          "y": 0
         }
       }
     ],
@@ -649,8 +622,8 @@
     "source_trace_id": "source_trace_0",
     "anchor": "bottom_right",
     "position": {
-      "x": -1.1500000000000001,
-      "y": 0.1
+      "x": -4.609999999999999,
+      "y": 0
     },
     "rotation": 0,
     "font_size": 0.12,
@@ -658,16 +631,16 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_2",
+    "schematic_trace_id": "schematic_trace_3",
     "source_trace_id": "source_trace_2",
     "edges": [
       {
         "from": {
-          "x": 2.26,
+          "x": -1.3000000000000003,
           "y": 0.1
         },
         "to": {
-          "x": 1.4199999999999997,
+          "x": -2.1400000000000006,
           "y": 0.1
         }
       }
@@ -682,7 +655,7 @@
     "source_trace_id": "source_trace_2",
     "anchor": "bottom_right",
     "position": {
-      "x": 2.1599999999999997,
+      "x": -1.4000000000000004,
       "y": 0.1
     },
     "rotation": 0,
@@ -699,16 +672,16 @@
     "type": "pcb_component",
     "pcb_component_id": "pcb_component_0",
     "footprint_origin": {
-      "x": 0,
-      "y": 0
+      "x": -0.635,
+      "y": 3.81
     },
     "center": {
-      "x": 0,
-      "y": 0
+      "x": -0.6349999999999998,
+      "y": 3.81
     },
-    "width": 7,
-    "height": 4.4498,
-    "layer": "top",
+    "width": 15.9498,
+    "height": 5.54,
+    "layer": "bottom",
     "rotation": 0,
     "source_component_id": "source_component_0",
     "subcircuit_id": "subcircuit_source_group_0",
@@ -717,9 +690,8 @@
     "is_allowed_to_be_off_board": false,
     "position_mode": "relative_to_group_anchor",
     "positioned_relative_to_pcb_board_id": "pcb_board_0",
-    "display_offset_x": "0mm",
-    "display_offset_y": "0mm",
-    "pin1_location": "topside_left"
+    "display_offset_x": "-0.635mm",
+    "display_offset_y": "3.81mm"
   },
   {
     "type": "pcb_component",
@@ -761,1035 +733,151 @@
     "default_via_tented_on_bottom": true,
     "thickness": 1.6,
     "num_layers": 2,
-    "width": 24,
+    "width": 32,
     "height": 24,
     "outline": [
       {
-        "x": -8,
+        "x": 12,
         "y": -12
       },
       {
-        "x": 8,
-        "y": -12
+        "x": 12.7804,
+        "y": -11.9231
       },
       {
-        "x": 8.099722766952292,
-        "y": -11.998756728003265
+        "x": 13.5307,
+        "y": -11.6955
       },
       {
-        "x": 8.199383542642789,
-        "y": -11.995027684875689
+        "x": 14.2223,
+        "y": -11.3259
       },
       {
-        "x": 8.298920374345698,
-        "y": -11.98881518872472
+        "x": 14.8284,
+        "y": -10.8284
       },
       {
-        "x": 8.398271386383266,
-        "y": -11.980123101461606
+        "x": 15.3259,
+        "y": -10.2223
       },
       {
-        "x": 8.497374818589941,
-        "y": -11.968956826400689
+        "x": 15.6955,
+        "y": -9.5307
       },
       {
-        "x": 8.596169064704698,
-        "y": -11.955323304900514
+        "x": 15.9231,
+        "y": -8.7804
       },
       {
-        "x": 8.694592710667722,
-        "y": -11.939231012048833
-      },
-      {
-        "x": 8.79258457279759,
-        "y": -11.920689951394175
-      },
-      {
-        "x": 8.890083735825257,
-        "y": -11.899711648727294
-      },
-      {
-        "x": 8.987029590761175,
-        "y": -11.876309144916313
-      },
-      {
-        "x": 9.08336187257202,
-        "y": -11.850496987800048
-      },
-      {
-        "x": 9.179020697643617,
-        "y": -11.822291223144562
-      },
-      {
-        "x": 9.273946601006738,
-        "y": -11.791709384668527
-      },
-      {
-        "x": 9.368080573302676,
-        "y": -11.758770483143634
-      },
-      {
-        "x": 9.46136409746558,
-        "y": -11.723494994576816
-      },
-      {
-        "x": 9.55373918509878,
-        "y": -11.68590484748163
-      },
-      {
-        "x": 9.645148412522445,
-        "y": -11.646023409246693
-      },
-      {
-        "x": 9.735534956470232,
-        "y": -11.603875471609676
-      },
-      {
-        "x": 9.824842629412652,
-        "y": -11.559487235245875
-      },
-      {
-        "x": 9.913015914485273,
-        "y": -11.512886293480914
-      },
-      {
-        "x": 10,
-        "y": -11.464101615137753
-      },
-      {
-        "x": 10.085740813517992,
-        "y": -11.413163526528622
-      },
-      {
-        "x": 10.170185055463037,
-        "y": -11.360103692603087
-      },
-      {
-        "x": 10.253280232254488,
-        "y": -11.30495509726398
-      },
-      {
-        "x": 10.334974688939159,
-        "y": -11.247752022863427
-      },
-      {
-        "x": 10.41521764130191,
-        "y": -11.18853002889169
-      },
-      {
-        "x": 10.493959207434933,
-        "y": -11.12732592987212
-      },
-      {
-        "x": 10.571150438746159,
-        "y": -11.064177772475912
-      },
-      {
-        "x": 10.646743350387439,
-        "y": -10.999124811870937
-      },
-      {
-        "x": 10.720690951083679,
-        "y": -10.932207487319305
-      },
-      {
-        "x": 10.792947272344291,
-        "y": -10.863467397038875
-      },
-      {
-        "x": 10.863467397038875,
-        "y": -10.792947272344291
-      },
-      {
-        "x": 10.932207487319305,
-        "y": -10.720690951083677
-      },
-      {
-        "x": 10.999124811870937,
-        "y": -10.646743350387437
-      },
-      {
-        "x": 11.064177772475912,
-        "y": -10.571150438746157
-      },
-      {
-        "x": 11.12732592987212,
-        "y": -10.493959207434933
-      },
-      {
-        "x": 11.188530028891691,
-        "y": -10.41521764130191
-      },
-      {
-        "x": 11.247752022863427,
-        "y": -10.334974688939159
-      },
-      {
-        "x": 11.30495509726398,
-        "y": -10.253280232254488
-      },
-      {
-        "x": 11.360103692603087,
-        "y": -10.170185055463037
-      },
-      {
-        "x": 11.413163526528622,
-        "y": -10.085740813517992
-      },
-      {
-        "x": 11.464101615137755,
-        "y": -10
-      },
-      {
-        "x": 11.512886293480914,
-        "y": -9.913015914485273
-      },
-      {
-        "x": 11.559487235245875,
-        "y": -9.824842629412652
-      },
-      {
-        "x": 11.603875471609676,
-        "y": -9.735534956470232
-      },
-      {
-        "x": 11.646023409246693,
-        "y": -9.645148412522445
-      },
-      {
-        "x": 11.68590484748163,
-        "y": -9.55373918509878
-      },
-      {
-        "x": 11.723494994576818,
-        "y": -9.46136409746558
-      },
-      {
-        "x": 11.758770483143634,
-        "y": -9.368080573302674
-      },
-      {
-        "x": 11.791709384668527,
-        "y": -9.273946601006738
-      },
-      {
-        "x": 11.822291223144564,
-        "y": -9.179020697643615
-      },
-      {
-        "x": 11.850496987800048,
-        "y": -9.08336187257202
-      },
-      {
-        "x": 11.876309144916313,
-        "y": -8.987029590761175
-      },
-      {
-        "x": 11.899711648727294,
-        "y": -8.890083735825257
-      },
-      {
-        "x": 11.920689951394175,
-        "y": -8.79258457279759
-      },
-      {
-        "x": 11.939231012048833,
-        "y": -8.69459271066772
-      },
-      {
-        "x": 11.955323304900514,
-        "y": -8.596169064704698
-      },
-      {
-        "x": 11.968956826400689,
-        "y": -8.49737481858994
-      },
-      {
-        "x": 11.980123101461606,
-        "y": -8.398271386383266
-      },
-      {
-        "x": 11.98881518872472,
-        "y": -8.298920374345697
-      },
-      {
-        "x": 11.995027684875689,
-        "y": -8.199383542642789
-      },
-      {
-        "x": 11.998756728003265,
-        "y": -8.099722766952292
-      },
-      {
-        "x": 12,
+        "x": 16,
         "y": -8
       },
       {
+        "x": 16,
+        "y": 8
+      },
+      {
+        "x": 15.9231,
+        "y": 8.7804
+      },
+      {
+        "x": 15.6955,
+        "y": 9.5307
+      },
+      {
+        "x": 15.3259,
+        "y": 10.2223
+      },
+      {
+        "x": 14.8284,
+        "y": 10.8284
+      },
+      {
+        "x": 14.2223,
+        "y": 11.3259
+      },
+      {
+        "x": 13.5307,
+        "y": 11.6955
+      },
+      {
+        "x": 12.7804,
+        "y": 11.9231
+      },
+      {
         "x": 12,
-        "y": 8
-      },
-      {
-        "x": 11.998756728003265,
-        "y": 8.099722766952292
-      },
-      {
-        "x": 11.995027684875689,
-        "y": 8.199383542642789
-      },
-      {
-        "x": 11.98881518872472,
-        "y": 8.298920374345697
-      },
-      {
-        "x": 11.980123101461606,
-        "y": 8.398271386383266
-      },
-      {
-        "x": 11.968956826400689,
-        "y": 8.497374818589941
-      },
-      {
-        "x": 11.955323304900514,
-        "y": 8.596169064704698
-      },
-      {
-        "x": 11.939231012048833,
-        "y": 8.694592710667722
-      },
-      {
-        "x": 11.920689951394175,
-        "y": 8.79258457279759
-      },
-      {
-        "x": 11.899711648727294,
-        "y": 8.890083735825257
-      },
-      {
-        "x": 11.876309144916313,
-        "y": 8.987029590761175
-      },
-      {
-        "x": 11.850496987800048,
-        "y": 9.08336187257202
-      },
-      {
-        "x": 11.822291223144564,
-        "y": 9.179020697643617
-      },
-      {
-        "x": 11.791709384668527,
-        "y": 9.273946601006738
-      },
-      {
-        "x": 11.758770483143634,
-        "y": 9.368080573302676
-      },
-      {
-        "x": 11.723494994576818,
-        "y": 9.46136409746558
-      },
-      {
-        "x": 11.68590484748163,
-        "y": 9.55373918509878
-      },
-      {
-        "x": 11.646023409246693,
-        "y": 9.645148412522445
-      },
-      {
-        "x": 11.603875471609676,
-        "y": 9.735534956470232
-      },
-      {
-        "x": 11.559487235245875,
-        "y": 9.824842629412652
-      },
-      {
-        "x": 11.512886293480914,
-        "y": 9.913015914485273
-      },
-      {
-        "x": 11.464101615137753,
-        "y": 10
-      },
-      {
-        "x": 11.413163526528622,
-        "y": 10.085740813517992
-      },
-      {
-        "x": 11.360103692603087,
-        "y": 10.170185055463037
-      },
-      {
-        "x": 11.30495509726398,
-        "y": 10.253280232254488
-      },
-      {
-        "x": 11.247752022863427,
-        "y": 10.334974688939159
-      },
-      {
-        "x": 11.188530028891691,
-        "y": 10.41521764130191
-      },
-      {
-        "x": 11.12732592987212,
-        "y": 10.493959207434933
-      },
-      {
-        "x": 11.064177772475912,
-        "y": 10.571150438746157
-      },
-      {
-        "x": 10.999124811870937,
-        "y": 10.646743350387439
-      },
-      {
-        "x": 10.932207487319305,
-        "y": 10.720690951083679
-      },
-      {
-        "x": 10.863467397038875,
-        "y": 10.792947272344291
-      },
-      {
-        "x": 10.792947272344291,
-        "y": 10.863467397038875
-      },
-      {
-        "x": 10.720690951083677,
-        "y": 10.932207487319305
-      },
-      {
-        "x": 10.646743350387437,
-        "y": 10.999124811870937
-      },
-      {
-        "x": 10.571150438746157,
-        "y": 11.064177772475912
-      },
-      {
-        "x": 10.493959207434933,
-        "y": 11.12732592987212
-      },
-      {
-        "x": 10.41521764130191,
-        "y": 11.188530028891691
-      },
-      {
-        "x": 10.334974688939159,
-        "y": 11.247752022863427
-      },
-      {
-        "x": 10.253280232254488,
-        "y": 11.30495509726398
-      },
-      {
-        "x": 10.170185055463037,
-        "y": 11.360103692603087
-      },
-      {
-        "x": 10.085740813517992,
-        "y": 11.413163526528622
-      },
-      {
-        "x": 10,
-        "y": 11.464101615137755
-      },
-      {
-        "x": 9.913015914485273,
-        "y": 11.512886293480914
-      },
-      {
-        "x": 9.824842629412652,
-        "y": 11.559487235245875
-      },
-      {
-        "x": 9.735534956470232,
-        "y": 11.603875471609676
-      },
-      {
-        "x": 9.645148412522445,
-        "y": 11.646023409246693
-      },
-      {
-        "x": 9.55373918509878,
-        "y": 11.68590484748163
-      },
-      {
-        "x": 9.46136409746558,
-        "y": 11.723494994576818
-      },
-      {
-        "x": 9.368080573302674,
-        "y": 11.758770483143634
-      },
-      {
-        "x": 9.273946601006738,
-        "y": 11.791709384668527
-      },
-      {
-        "x": 9.179020697643617,
-        "y": 11.822291223144564
-      },
-      {
-        "x": 9.08336187257202,
-        "y": 11.850496987800048
-      },
-      {
-        "x": 8.987029590761175,
-        "y": 11.876309144916313
-      },
-      {
-        "x": 8.890083735825257,
-        "y": 11.899711648727294
-      },
-      {
-        "x": 8.79258457279759,
-        "y": 11.920689951394175
-      },
-      {
-        "x": 8.69459271066772,
-        "y": 11.939231012048833
-      },
-      {
-        "x": 8.596169064704698,
-        "y": 11.955323304900514
-      },
-      {
-        "x": 8.49737481858994,
-        "y": 11.968956826400689
-      },
-      {
-        "x": 8.398271386383266,
-        "y": 11.980123101461606
-      },
-      {
-        "x": 8.298920374345697,
-        "y": 11.98881518872472
-      },
-      {
-        "x": 8.199383542642789,
-        "y": 11.995027684875689
-      },
-      {
-        "x": 8.099722766952292,
-        "y": 11.998756728003265
-      },
-      {
-        "x": 8,
         "y": 12
       },
       {
-        "x": -8,
+        "x": -12,
         "y": 12
       },
       {
-        "x": -8.099722766952292,
-        "y": 11.998756728003265
+        "x": -12.7804,
+        "y": 11.9231
       },
       {
-        "x": -8.199383542642789,
-        "y": 11.995027684875689
+        "x": -13.5307,
+        "y": 11.6955
       },
       {
-        "x": -8.298920374345697,
-        "y": 11.98881518872472
+        "x": -14.2223,
+        "y": 11.3259
       },
       {
-        "x": -8.398271386383266,
-        "y": 11.980123101461606
+        "x": -14.8284,
+        "y": 10.8284
       },
       {
-        "x": -8.497374818589941,
-        "y": 11.968956826400689
+        "x": -15.3259,
+        "y": 10.2223
       },
       {
-        "x": -8.596169064704696,
-        "y": 11.955323304900514
+        "x": -15.6955,
+        "y": 9.5307
       },
       {
-        "x": -8.69459271066772,
-        "y": 11.939231012048833
+        "x": -15.9231,
+        "y": 8.7804
       },
       {
-        "x": -8.79258457279759,
-        "y": 11.920689951394175
-      },
-      {
-        "x": -8.890083735825257,
-        "y": 11.899711648727294
-      },
-      {
-        "x": -8.987029590761175,
-        "y": 11.876309144916313
-      },
-      {
-        "x": -9.08336187257202,
-        "y": 11.85049698780005
-      },
-      {
-        "x": -9.179020697643617,
-        "y": 11.822291223144564
-      },
-      {
-        "x": -9.273946601006738,
-        "y": 11.791709384668527
-      },
-      {
-        "x": -9.368080573302676,
-        "y": 11.758770483143634
-      },
-      {
-        "x": -9.46136409746558,
-        "y": 11.723494994576818
-      },
-      {
-        "x": -9.55373918509878,
-        "y": 11.68590484748163
-      },
-      {
-        "x": -9.645148412522445,
-        "y": 11.646023409246693
-      },
-      {
-        "x": -9.735534956470232,
-        "y": 11.603875471609676
-      },
-      {
-        "x": -9.824842629412652,
-        "y": 11.559487235245875
-      },
-      {
-        "x": -9.913015914485273,
-        "y": 11.512886293480914
-      },
-      {
-        "x": -10,
-        "y": 11.464101615137753
-      },
-      {
-        "x": -10.085740813517992,
-        "y": 11.413163526528622
-      },
-      {
-        "x": -10.170185055463037,
-        "y": 11.360103692603087
-      },
-      {
-        "x": -10.253280232254488,
-        "y": 11.30495509726398
-      },
-      {
-        "x": -10.334974688939159,
-        "y": 11.247752022863427
-      },
-      {
-        "x": -10.41521764130191,
-        "y": 11.188530028891691
-      },
-      {
-        "x": -10.493959207434933,
-        "y": 11.12732592987212
-      },
-      {
-        "x": -10.571150438746157,
-        "y": 11.064177772475912
-      },
-      {
-        "x": -10.646743350387439,
-        "y": 10.999124811870937
-      },
-      {
-        "x": -10.720690951083679,
-        "y": 10.932207487319305
-      },
-      {
-        "x": -10.792947272344291,
-        "y": 10.863467397038875
-      },
-      {
-        "x": -10.863467397038875,
-        "y": 10.792947272344291
-      },
-      {
-        "x": -10.932207487319305,
-        "y": 10.720690951083677
-      },
-      {
-        "x": -10.999124811870935,
-        "y": 10.646743350387439
-      },
-      {
-        "x": -11.064177772475912,
-        "y": 10.571150438746159
-      },
-      {
-        "x": -11.127325929872118,
-        "y": 10.493959207434933
-      },
-      {
-        "x": -11.188530028891691,
-        "y": 10.41521764130191
-      },
-      {
-        "x": -11.247752022863427,
-        "y": 10.334974688939159
-      },
-      {
-        "x": -11.30495509726398,
-        "y": 10.253280232254488
-      },
-      {
-        "x": -11.360103692603087,
-        "y": 10.170185055463039
-      },
-      {
-        "x": -11.413163526528622,
-        "y": 10.085740813517992
-      },
-      {
-        "x": -11.464101615137755,
-        "y": 10
-      },
-      {
-        "x": -11.512886293480914,
-        "y": 9.913015914485275
-      },
-      {
-        "x": -11.559487235245875,
-        "y": 9.824842629412652
-      },
-      {
-        "x": -11.603875471609676,
-        "y": 9.735534956470232
-      },
-      {
-        "x": -11.646023409246693,
-        "y": 9.645148412522445
-      },
-      {
-        "x": -11.68590484748163,
-        "y": 9.55373918509878
-      },
-      {
-        "x": -11.723494994576818,
-        "y": 9.46136409746558
-      },
-      {
-        "x": -11.758770483143634,
-        "y": 9.368080573302674
-      },
-      {
-        "x": -11.791709384668527,
-        "y": 9.273946601006738
-      },
-      {
-        "x": -11.822291223144564,
-        "y": 9.179020697643617
-      },
-      {
-        "x": -11.850496987800048,
-        "y": 9.083361872572022
-      },
-      {
-        "x": -11.876309144916311,
-        "y": 8.987029590761175
-      },
-      {
-        "x": -11.899711648727294,
-        "y": 8.890083735825257
-      },
-      {
-        "x": -11.920689951394175,
-        "y": 8.79258457279759
-      },
-      {
-        "x": -11.939231012048833,
-        "y": 8.69459271066772
-      },
-      {
-        "x": -11.955323304900514,
-        "y": 8.596169064704696
-      },
-      {
-        "x": -11.968956826400689,
-        "y": 8.49737481858994
-      },
-      {
-        "x": -11.980123101461606,
-        "y": 8.398271386383266
-      },
-      {
-        "x": -11.98881518872472,
-        "y": 8.298920374345697
-      },
-      {
-        "x": -11.995027684875689,
-        "y": 8.19938354264279
-      },
-      {
-        "x": -11.998756728003265,
-        "y": 8.099722766952292
-      },
-      {
-        "x": -12,
+        "x": -16,
         "y": 8
       },
       {
-        "x": -12,
+        "x": -16,
         "y": -8
       },
       {
-        "x": -11.998756728003265,
-        "y": -8.099722766952292
+        "x": -15.9231,
+        "y": -8.7804
       },
       {
-        "x": -11.995027684875689,
-        "y": -8.199383542642789
+        "x": -15.6955,
+        "y": -9.5307
       },
       {
-        "x": -11.98881518872472,
-        "y": -8.298920374345697
+        "x": -15.3259,
+        "y": -10.2223
       },
       {
-        "x": -11.980123101461606,
-        "y": -8.398271386383266
+        "x": -14.8284,
+        "y": -10.8284
       },
       {
-        "x": -11.968956826400689,
-        "y": -8.49737481858994
+        "x": -14.2223,
+        "y": -11.3259
       },
       {
-        "x": -11.955323304900514,
-        "y": -8.596169064704698
+        "x": -13.5307,
+        "y": -11.6955
       },
       {
-        "x": -11.939231012048833,
-        "y": -8.69459271066772
+        "x": -12.7804,
+        "y": -11.9231
       },
       {
-        "x": -11.920689951394175,
-        "y": -8.792584572797589
-      },
-      {
-        "x": -11.899711648727294,
-        "y": -8.890083735825257
-      },
-      {
-        "x": -11.876309144916313,
-        "y": -8.987029590761175
-      },
-      {
-        "x": -11.850496987800048,
-        "y": -9.08336187257202
-      },
-      {
-        "x": -11.822291223144564,
-        "y": -9.179020697643615
-      },
-      {
-        "x": -11.791709384668527,
-        "y": -9.273946601006736
-      },
-      {
-        "x": -11.758770483143634,
-        "y": -9.368080573302674
-      },
-      {
-        "x": -11.723494994576818,
-        "y": -9.46136409746558
-      },
-      {
-        "x": -11.68590484748163,
-        "y": -9.553739185098777
-      },
-      {
-        "x": -11.646023409246693,
-        "y": -9.645148412522445
-      },
-      {
-        "x": -11.603875471609676,
-        "y": -9.735534956470232
-      },
-      {
-        "x": -11.559487235245875,
-        "y": -9.824842629412652
-      },
-      {
-        "x": -11.512886293480914,
-        "y": -9.913015914485273
-      },
-      {
-        "x": -11.464101615137753,
-        "y": -10
-      },
-      {
-        "x": -11.413163526528622,
-        "y": -10.085740813517992
-      },
-      {
-        "x": -11.360103692603087,
-        "y": -10.170185055463037
-      },
-      {
-        "x": -11.30495509726398,
-        "y": -10.253280232254488
-      },
-      {
-        "x": -11.247752022863427,
-        "y": -10.334974688939159
-      },
-      {
-        "x": -11.188530028891691,
-        "y": -10.415217641301908
-      },
-      {
-        "x": -11.12732592987212,
-        "y": -10.493959207434933
-      },
-      {
-        "x": -11.064177772475912,
-        "y": -10.571150438746157
-      },
-      {
-        "x": -10.999124811870937,
-        "y": -10.646743350387439
-      },
-      {
-        "x": -10.932207487319305,
-        "y": -10.720690951083679
-      },
-      {
-        "x": -10.863467397038875,
-        "y": -10.792947272344291
-      },
-      {
-        "x": -10.792947272344293,
-        "y": -10.863467397038875
-      },
-      {
-        "x": -10.720690951083677,
-        "y": -10.932207487319305
-      },
-      {
-        "x": -10.646743350387439,
-        "y": -10.999124811870935
-      },
-      {
-        "x": -10.571150438746159,
-        "y": -11.064177772475912
-      },
-      {
-        "x": -10.493959207434935,
-        "y": -11.127325929872118
-      },
-      {
-        "x": -10.41521764130191,
-        "y": -11.18853002889169
-      },
-      {
-        "x": -10.334974688939159,
-        "y": -11.247752022863427
-      },
-      {
-        "x": -10.253280232254488,
-        "y": -11.30495509726398
-      },
-      {
-        "x": -10.170185055463037,
-        "y": -11.360103692603087
-      },
-      {
-        "x": -10.085740813517994,
-        "y": -11.41316352652862
-      },
-      {
-        "x": -9.999999999999998,
-        "y": -11.464101615137755
-      },
-      {
-        "x": -9.913015914485275,
-        "y": -11.512886293480914
-      },
-      {
-        "x": -9.824842629412652,
-        "y": -11.559487235245873
-      },
-      {
-        "x": -9.735534956470232,
-        "y": -11.603875471609676
-      },
-      {
-        "x": -9.645148412522447,
-        "y": -11.646023409246693
-      },
-      {
-        "x": -9.55373918509878,
-        "y": -11.68590484748163
-      },
-      {
-        "x": -9.46136409746558,
-        "y": -11.723494994576818
-      },
-      {
-        "x": -9.368080573302674,
-        "y": -11.758770483143634
-      },
-      {
-        "x": -9.27394660100674,
-        "y": -11.791709384668525
-      },
-      {
-        "x": -9.179020697643615,
-        "y": -11.822291223144564
-      },
-      {
-        "x": -9.083361872572022,
-        "y": -11.850496987800048
-      },
-      {
-        "x": -8.987029590761175,
-        "y": -11.876309144916311
-      },
-      {
-        "x": -8.89008373582526,
-        "y": -11.899711648727294
-      },
-      {
-        "x": -8.79258457279759,
-        "y": -11.920689951394175
-      },
-      {
-        "x": -8.694592710667722,
-        "y": -11.939231012048833
-      },
-      {
-        "x": -8.596169064704696,
-        "y": -11.955323304900514
-      },
-      {
-        "x": -8.49737481858994,
-        "y": -11.968956826400689
-      },
-      {
-        "x": -8.39827138638327,
-        "y": -11.980123101461604
-      },
-      {
-        "x": -8.298920374345695,
-        "y": -11.98881518872472
-      },
-      {
-        "x": -8.19938354264279,
-        "y": -11.995027684875689
-      },
-      {
-        "x": -8.099722766952292,
-        "y": -11.998756728003265
-      },
-      {
-        "x": -8,
+        "x": -12,
         "y": -12
       }
     ],
@@ -1809,7 +897,7 @@
     "pcb_hole_id": "pcb_hole_0",
     "hole_shape": "circle",
     "hole_diameter": 2.7,
-    "x": -8.5,
+    "x": -12,
     "y": 0,
     "is_covered_with_solder_mask": false,
     "subcircuit_id": "subcircuit_source_group_0"
@@ -1819,7 +907,37 @@
     "pcb_hole_id": "pcb_hole_1",
     "hole_shape": "circle",
     "hole_diameter": 2.7,
-    "x": 8.5,
+    "x": 12,
+    "y": 0,
+    "is_covered_with_solder_mask": false,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_hole",
+    "pcb_hole_id": "pcb_hole_2",
+    "hole_shape": "circle",
+    "hole_diameter": 4.05,
+    "x": 0,
+    "y": 0,
+    "is_covered_with_solder_mask": false,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_hole",
+    "pcb_hole_id": "pcb_hole_3",
+    "hole_shape": "circle",
+    "hole_diameter": 1.75,
+    "x": -5.08,
+    "y": 0,
+    "is_covered_with_solder_mask": false,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_hole",
+    "pcb_hole_id": "pcb_hole_4",
+    "hole_shape": "circle",
+    "hole_diameter": 1.75,
+    "x": 5.08,
     "y": 0,
     "is_covered_with_solder_mask": false,
     "subcircuit_id": "subcircuit_source_group_0"
@@ -1829,27 +947,27 @@
     "pcb_smtpad_id": "pcb_smtpad_0",
     "pcb_component_id": "pcb_component_0",
     "pcb_port_id": "pcb_port_0",
-    "layer": "top",
+    "layer": "bottom",
     "shape": "rect",
-    "width": 1,
-    "height": 0.75,
+    "width": 2.5,
+    "height": 2.55,
     "port_hints": [
       "pin1"
     ],
     "is_covered_with_solder_mask": false,
-    "x": -3,
-    "y": 1.8499,
+    "x": 6.0899,
+    "y": 5.08,
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
     "type": "pcb_solder_paste",
     "pcb_solder_paste_id": "pcb_solder_paste_0",
-    "layer": "top",
+    "layer": "bottom",
     "shape": "rect",
-    "width": 0.7,
-    "height": 0.5249999999999999,
-    "x": -3,
-    "y": 1.8499,
+    "width": 1.75,
+    "height": 1.7849999999999997,
+    "x": 6.0899,
+    "y": 5.08,
     "pcb_component_id": "pcb_component_0",
     "pcb_smtpad_id": "pcb_smtpad_0",
     "subcircuit_id": "subcircuit_source_group_0"
@@ -1859,104 +977,66 @@
     "pcb_smtpad_id": "pcb_smtpad_1",
     "pcb_component_id": "pcb_component_0",
     "pcb_port_id": "pcb_port_1",
-    "layer": "top",
+    "layer": "bottom",
     "shape": "rect",
-    "width": 1,
-    "height": 0.75,
+    "width": 2.5,
+    "height": 2.55,
     "port_hints": [
       "pin2"
     ],
     "is_covered_with_solder_mask": false,
-    "x": 3,
-    "y": 1.8499,
+    "x": -7.3599,
+    "y": 2.54,
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
     "type": "pcb_solder_paste",
     "pcb_solder_paste_id": "pcb_solder_paste_1",
-    "layer": "top",
+    "layer": "bottom",
     "shape": "rect",
-    "width": 0.7,
-    "height": 0.5249999999999999,
-    "x": 3,
-    "y": 1.8499,
+    "width": 1.75,
+    "height": 1.7849999999999997,
+    "x": -7.3599,
+    "y": 2.54,
     "pcb_component_id": "pcb_component_0",
     "pcb_smtpad_id": "pcb_smtpad_1",
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
-    "type": "pcb_smtpad",
-    "pcb_smtpad_id": "pcb_smtpad_2",
+    "type": "pcb_hole",
+    "pcb_hole_id": "pcb_hole_5",
     "pcb_component_id": "pcb_component_0",
-    "pcb_port_id": "pcb_port_2",
-    "layer": "top",
-    "shape": "rect",
-    "width": 1,
-    "height": 0.75,
-    "port_hints": [
-      "pin3"
-    ],
+    "hole_shape": "circle",
+    "hole_diameter": 3,
+    "x": 2.54,
+    "y": 5.08,
     "is_covered_with_solder_mask": false,
-    "x": -3,
-    "y": -1.8499,
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
-    "type": "pcb_solder_paste",
-    "pcb_solder_paste_id": "pcb_solder_paste_2",
-    "layer": "top",
-    "shape": "rect",
-    "width": 0.7,
-    "height": 0.5249999999999999,
-    "x": -3,
-    "y": -1.8499,
+    "type": "pcb_hole",
+    "pcb_hole_id": "pcb_hole_6",
     "pcb_component_id": "pcb_component_0",
-    "pcb_smtpad_id": "pcb_smtpad_2",
-    "subcircuit_id": "subcircuit_source_group_0"
-  },
-  {
-    "type": "pcb_smtpad",
-    "pcb_smtpad_id": "pcb_smtpad_3",
-    "pcb_component_id": "pcb_component_0",
-    "pcb_port_id": "pcb_port_3",
-    "layer": "top",
-    "shape": "rect",
-    "width": 1,
-    "height": 0.75,
-    "port_hints": [
-      "pin4"
-    ],
+    "hole_shape": "circle",
+    "hole_diameter": 3,
+    "x": -3.8099999999999996,
+    "y": 2.54,
     "is_covered_with_solder_mask": false,
-    "x": 3,
-    "y": -1.8499,
-    "subcircuit_id": "subcircuit_source_group_0"
-  },
-  {
-    "type": "pcb_solder_paste",
-    "pcb_solder_paste_id": "pcb_solder_paste_3",
-    "layer": "top",
-    "shape": "rect",
-    "width": 0.7,
-    "height": 0.5249999999999999,
-    "x": 3,
-    "y": -1.8499,
-    "pcb_component_id": "pcb_component_0",
-    "pcb_smtpad_id": "pcb_smtpad_3",
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
     "type": "pcb_silkscreen_path",
     "pcb_silkscreen_path_id": "pcb_silkscreen_path_0",
     "pcb_component_id": "pcb_component_0",
-    "layer": "top",
+    "layer": "bottom",
     "route": [
       {
-        "x": -2.1,
-        "y": -2.55
+        "x": 3.365,
+        "y": 6.96
       },
       {
-        "x": 2.1,
-        "y": -2.55
+        "x": -4.635,
+        "y": 6.96
       }
     ],
     "stroke_width": 0.14,
@@ -1966,15 +1046,15 @@
     "type": "pcb_silkscreen_path",
     "pcb_silkscreen_path_id": "pcb_silkscreen_path_1",
     "pcb_component_id": "pcb_component_0",
-    "layer": "top",
+    "layer": "bottom",
     "route": [
       {
-        "x": -2.1,
-        "y": 2.55
+        "x": 7.8149999999999995,
+        "y": 4.3100000000000005
       },
       {
-        "x": 2.1,
-        "y": 2.55
+        "x": 7.8149999999999995,
+        "y": 5.8100000000000005
       }
     ],
     "stroke_width": 0.14,
@@ -1984,56 +1064,25 @@
     "type": "pcb_silkscreen_path",
     "pcb_silkscreen_path_id": "pcb_silkscreen_path_2",
     "pcb_component_id": "pcb_component_0",
-    "layer": "top",
+    "layer": "bottom",
     "route": [
       {
-        "x": -2.55,
-        "y": -1.1
+        "x": -9.084999999999999,
+        "y": 1.81
       },
       {
-        "x": -2.55,
-        "y": 1.1
+        "x": -9.084999999999999,
+        "y": 3.31
       }
     ],
     "stroke_width": 0.14,
     "subcircuit_id": "subcircuit_source_group_0"
-  },
-  {
-    "type": "pcb_silkscreen_path",
-    "pcb_silkscreen_path_id": "pcb_silkscreen_path_3",
-    "pcb_component_id": "pcb_component_0",
-    "layer": "top",
-    "route": [
-      {
-        "x": 2.55,
-        "y": -1.1
-      },
-      {
-        "x": 2.55,
-        "y": 1.1
-      }
-    ],
-    "stroke_width": 0.14,
-    "subcircuit_id": "subcircuit_source_group_0"
-  },
-  {
-    "type": "pcb_silkscreen_circle",
-    "pcb_silkscreen_circle_id": "pcb_silkscreen_circle_0",
-    "pcb_component_id": "pcb_component_0",
-    "layer": "top",
-    "center": {
-      "x": 0,
-      "y": 0
-    },
-    "radius": 1.2,
-    "subcircuit_id": "subcircuit_source_group_0",
-    "stroke_width": 0.1
   },
   {
     "type": "pcb_smtpad",
-    "pcb_smtpad_id": "pcb_smtpad_4",
+    "pcb_smtpad_id": "pcb_smtpad_2",
     "pcb_component_id": "pcb_component_1",
-    "pcb_port_id": "pcb_port_4",
+    "pcb_port_id": "pcb_port_2",
     "layer": "bottom",
     "shape": "rect",
     "width": 0.8,
@@ -2048,13 +1097,73 @@
   },
   {
     "type": "pcb_solder_paste",
-    "pcb_solder_paste_id": "pcb_solder_paste_4",
+    "pcb_solder_paste_id": "pcb_solder_paste_2",
     "layer": "bottom",
     "shape": "rect",
     "width": 0.5599999999999999,
     "height": 1.1199999999999999,
     "x": 0.5001,
     "y": -5,
+    "pcb_component_id": "pcb_component_1",
+    "pcb_smtpad_id": "pcb_smtpad_2",
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_smtpad",
+    "pcb_smtpad_id": "pcb_smtpad_3",
+    "pcb_component_id": "pcb_component_1",
+    "pcb_port_id": "pcb_port_3",
+    "layer": "bottom",
+    "shape": "rect",
+    "width": 0.8,
+    "height": 1.6,
+    "port_hints": [
+      "pin2"
+    ],
+    "is_covered_with_solder_mask": false,
+    "x": -0.4999,
+    "y": -5,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_solder_paste",
+    "pcb_solder_paste_id": "pcb_solder_paste_3",
+    "layer": "bottom",
+    "shape": "rect",
+    "width": 0.5599999999999999,
+    "height": 1.1199999999999999,
+    "x": -0.4999,
+    "y": -5,
+    "pcb_component_id": "pcb_component_1",
+    "pcb_smtpad_id": "pcb_smtpad_3",
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_smtpad",
+    "pcb_smtpad_id": "pcb_smtpad_4",
+    "pcb_component_id": "pcb_component_1",
+    "pcb_port_id": "pcb_port_4",
+    "layer": "bottom",
+    "shape": "rect",
+    "width": 1,
+    "height": 2.3,
+    "port_hints": [
+      "pin3"
+    ],
+    "is_covered_with_solder_mask": false,
+    "x": -1.65,
+    "y": -8.6,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_solder_paste",
+    "pcb_solder_paste_id": "pcb_solder_paste_4",
+    "layer": "bottom",
+    "shape": "rect",
+    "width": 0.7,
+    "height": 1.6099999999999999,
+    "x": -1.65,
+    "y": -8.6,
     "pcb_component_id": "pcb_component_1",
     "pcb_smtpad_id": "pcb_smtpad_4",
     "subcircuit_id": "subcircuit_source_group_0"
@@ -2066,66 +1175,6 @@
     "pcb_port_id": "pcb_port_5",
     "layer": "bottom",
     "shape": "rect",
-    "width": 0.8,
-    "height": 1.6,
-    "port_hints": [
-      "pin2"
-    ],
-    "is_covered_with_solder_mask": false,
-    "x": -0.4999,
-    "y": -5,
-    "subcircuit_id": "subcircuit_source_group_0"
-  },
-  {
-    "type": "pcb_solder_paste",
-    "pcb_solder_paste_id": "pcb_solder_paste_5",
-    "layer": "bottom",
-    "shape": "rect",
-    "width": 0.5599999999999999,
-    "height": 1.1199999999999999,
-    "x": -0.4999,
-    "y": -5,
-    "pcb_component_id": "pcb_component_1",
-    "pcb_smtpad_id": "pcb_smtpad_5",
-    "subcircuit_id": "subcircuit_source_group_0"
-  },
-  {
-    "type": "pcb_smtpad",
-    "pcb_smtpad_id": "pcb_smtpad_6",
-    "pcb_component_id": "pcb_component_1",
-    "pcb_port_id": "pcb_port_6",
-    "layer": "bottom",
-    "shape": "rect",
-    "width": 1,
-    "height": 2.3,
-    "port_hints": [
-      "pin3"
-    ],
-    "is_covered_with_solder_mask": false,
-    "x": -1.65,
-    "y": -8.6,
-    "subcircuit_id": "subcircuit_source_group_0"
-  },
-  {
-    "type": "pcb_solder_paste",
-    "pcb_solder_paste_id": "pcb_solder_paste_6",
-    "layer": "bottom",
-    "shape": "rect",
-    "width": 0.7,
-    "height": 1.6099999999999999,
-    "x": -1.65,
-    "y": -8.6,
-    "pcb_component_id": "pcb_component_1",
-    "pcb_smtpad_id": "pcb_smtpad_6",
-    "subcircuit_id": "subcircuit_source_group_0"
-  },
-  {
-    "type": "pcb_smtpad",
-    "pcb_smtpad_id": "pcb_smtpad_7",
-    "pcb_component_id": "pcb_component_1",
-    "pcb_port_id": "pcb_port_7",
-    "layer": "bottom",
-    "shape": "rect",
     "width": 1,
     "height": 2.3,
     "port_hints": [
@@ -2138,7 +1187,7 @@
   },
   {
     "type": "pcb_solder_paste",
-    "pcb_solder_paste_id": "pcb_solder_paste_7",
+    "pcb_solder_paste_id": "pcb_solder_paste_5",
     "layer": "bottom",
     "shape": "rect",
     "width": 0.7,
@@ -2146,12 +1195,12 @@
     "x": 1.65,
     "y": -8.6,
     "pcb_component_id": "pcb_component_1",
-    "pcb_smtpad_id": "pcb_smtpad_7",
+    "pcb_smtpad_id": "pcb_smtpad_5",
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
     "type": "pcb_silkscreen_path",
-    "pcb_silkscreen_path_id": "pcb_silkscreen_path_4",
+    "pcb_silkscreen_path_id": "pcb_silkscreen_path_3",
     "pcb_component_id": "pcb_component_1",
     "layer": "bottom",
     "route": [
@@ -2169,7 +1218,7 @@
   },
   {
     "type": "pcb_silkscreen_path",
-    "pcb_silkscreen_path_id": "pcb_silkscreen_path_5",
+    "pcb_silkscreen_path_id": "pcb_silkscreen_path_4",
     "pcb_component_id": "pcb_component_1",
     "layer": "bottom",
     "route": [
@@ -2187,7 +1236,7 @@
   },
   {
     "type": "pcb_silkscreen_circle",
-    "pcb_silkscreen_circle_id": "pcb_silkscreen_circle_1",
+    "pcb_silkscreen_circle_id": "pcb_silkscreen_circle_0",
     "pcb_component_id": "pcb_component_1",
     "layer": "bottom",
     "center": {
@@ -2199,17 +1248,47 @@
     "stroke_width": 0.1
   },
   {
+    "type": "pcb_silkscreen_path",
+    "pcb_silkscreen_path_id": "pcb_silkscreen_path_5",
+    "pcb_component_id": null,
+    "layer": "top",
+    "route": [
+      {
+        "x": -7,
+        "y": -7
+      },
+      {
+        "x": 7,
+        "y": -7
+      },
+      {
+        "x": 7,
+        "y": 7
+      },
+      {
+        "x": -7,
+        "y": 7
+      },
+      {
+        "x": -7,
+        "y": -7
+      }
+    ],
+    "stroke_width": 0.14,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
     "type": "pcb_silkscreen_text",
     "pcb_silkscreen_text_id": "pcb_silkscreen_text_0",
     "anchor_alignment": "center",
     "anchor_position": {
       "x": 0,
-      "y": 7.5
+      "y": 9.6
     },
     "font": "tscircuit2024",
-    "font_size": 1.1,
+    "font_size": 1,
     "layer": "bottom",
-    "text": "BOTSCREEN TOP BTN",
+    "text": "BOTSCREEN MX BTN",
     "ccw_rotation": 0,
     "subcircuit_id": "subcircuit_source_group_0"
   },
@@ -2219,10 +1298,10 @@
     "anchor_alignment": "center",
     "anchor_position": {
       "x": 0,
-      "y": 4.5
+      "y": 8
     },
     "font": "tscircuit2024",
-    "font_size": 0.9,
+    "font_size": 0.85,
     "layer": "bottom",
     "text": "PIN1:BTN  PIN2:GND",
     "ccw_rotation": 0,
@@ -2233,11 +1312,11 @@
     "pcb_port_id": "pcb_port_0",
     "pcb_component_id": "pcb_component_0",
     "layers": [
-      "top"
+      "bottom"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
-    "x": -3,
-    "y": 1.8499,
+    "x": 6.0899,
+    "y": 5.08,
     "source_port_id": "source_port_0"
   },
   {
@@ -2245,35 +1324,35 @@
     "pcb_port_id": "pcb_port_1",
     "pcb_component_id": "pcb_component_0",
     "layers": [
-      "top"
+      "bottom"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
-    "x": 3,
-    "y": 1.8499,
+    "x": -7.3599,
+    "y": 2.54,
     "source_port_id": "source_port_1"
   },
   {
     "type": "pcb_port",
     "pcb_port_id": "pcb_port_2",
-    "pcb_component_id": "pcb_component_0",
+    "pcb_component_id": "pcb_component_1",
     "layers": [
-      "top"
+      "bottom"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
-    "x": -3,
-    "y": -1.8499,
+    "x": 0.5001,
+    "y": -5,
     "source_port_id": "source_port_2"
   },
   {
     "type": "pcb_port",
     "pcb_port_id": "pcb_port_3",
-    "pcb_component_id": "pcb_component_0",
+    "pcb_component_id": "pcb_component_1",
     "layers": [
-      "top"
+      "bottom"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
-    "x": 3,
-    "y": -1.8499,
+    "x": -0.4999,
+    "y": -5,
     "source_port_id": "source_port_3"
   },
   {
@@ -2284,8 +1363,8 @@
       "bottom"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
-    "x": 0.5001,
-    "y": -5,
+    "x": -1.65,
+    "y": -8.6,
     "source_port_id": "source_port_4"
   },
   {
@@ -2296,45 +1375,21 @@
       "bottom"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
-    "x": -0.4999,
-    "y": -5,
-    "source_port_id": "source_port_5"
-  },
-  {
-    "type": "pcb_port",
-    "pcb_port_id": "pcb_port_6",
-    "pcb_component_id": "pcb_component_1",
-    "layers": [
-      "bottom"
-    ],
-    "subcircuit_id": "subcircuit_source_group_0",
-    "x": -1.65,
-    "y": -8.6,
-    "source_port_id": "source_port_6"
-  },
-  {
-    "type": "pcb_port",
-    "pcb_port_id": "pcb_port_7",
-    "pcb_component_id": "pcb_component_1",
-    "layers": [
-      "bottom"
-    ],
-    "subcircuit_id": "subcircuit_source_group_0",
     "x": 1.65,
     "y": -8.6,
-    "source_port_id": "source_port_7"
+    "source_port_id": "source_port_5"
   },
   {
     "type": "cad_component",
     "cad_component_id": "cad_component_0",
     "position": {
-      "x": 0,
-      "y": 0,
-      "z": 0.8
+      "x": -0.6349999999999998,
+      "y": 3.81,
+      "z": -0.8
     },
     "rotation": {
       "x": 0,
-      "y": 0,
+      "y": 180,
       "z": 0
     },
     "pcb_component_id": "pcb_component_0",
@@ -2366,7 +1421,7 @@
     "type": "pcb_component_missing_courtyard_warning",
     "pcb_component_missing_courtyard_warning_id": "pcb_component_missing_courtyard_warning_0",
     "warning_type": "pcb_component_missing_courtyard_warning",
-    "message": "SW_ACT has no courtyard",
+    "message": "HS_SW1 has no courtyard",
     "pcb_component_id": "pcb_component_0",
     "source_component_id": "source_component_0",
     "subcircuit_id": "subcircuit_source_group_0"
@@ -2385,76 +1440,46 @@
     "pcb_trace_id": "source_net_1_0",
     "connection_name": "source_net_1",
     "connectsTo": [
-      "pcb_port_2",
-      "pcb_port_5"
+      "pcb_port_1",
+      "pcb_port_3"
     ],
     "route": [
       {
         "route_type": "wire",
-        "x": -3,
-        "y": -1.8499,
-        "width": 0.28,
-        "layer": "top",
-        "start_pcb_port_id": "pcb_port_2"
+        "x": -7.3599,
+        "y": 2.54,
+        "width": 0.15,
+        "layer": "bottom",
+        "start_pcb_port_id": "pcb_port_1"
       },
       {
         "route_type": "wire",
-        "x": -3,
-        "y": -2.652298290059764,
-        "width": 0.28,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -1.7996829428825774,
-        "y": -3.8526153471771867,
-        "width": 0.28,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -1.7913846528228135,
-        "y": -3.8526153471771867,
-        "width": 0.28,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -1.75,
-        "y": -3.894,
-        "width": 0.28,
-        "layer": "top"
-      },
-      {
-        "route_type": "via",
-        "x": -1.75,
-        "y": -3.894,
-        "from_layer": "top",
-        "to_layer": "bottom",
-        "via_diameter": 0.6,
-        "via_hole_diameter": 0.3
-      },
-      {
-        "route_type": "wire",
-        "x": -1.75,
-        "y": -3.894,
-        "width": 0.28,
+        "x": -7.3599,
+        "y": 0.6333502481308066,
+        "width": 0.15,
         "layer": "bottom"
       },
       {
         "route_type": "wire",
-        "x": -1.6059999999999999,
-        "y": -3.894,
-        "width": 0.28,
+        "x": -4.505361061344015,
+        "y": -2.221188690525178,
+        "width": 0.15,
+        "layer": "bottom"
+      },
+      {
+        "route_type": "wire",
+        "x": -3.278711309474822,
+        "y": -2.221188690525178,
+        "width": 0.15,
         "layer": "bottom"
       },
       {
         "route_type": "wire",
         "x": -0.4999,
         "y": -5,
-        "width": 0.28,
+        "width": 0.15,
         "layer": "bottom",
-        "end_pcb_port_id": "pcb_port_5"
+        "end_pcb_port_id": "pcb_port_3"
       }
     ],
     "subcircuit_id": "subcircuit_source_group_0",
@@ -2466,112 +1491,41 @@
     "connection_name": "source_net_0",
     "connectsTo": [
       "pcb_port_0",
-      "pcb_port_4"
+      "pcb_port_2"
     ],
     "route": [
       {
         "route_type": "wire",
-        "x": -3,
-        "y": 1.8499,
-        "width": 0.28,
-        "layer": "top",
+        "x": 6.0899,
+        "y": 5.08,
+        "width": 0.21500000000000002,
+        "layer": "bottom",
         "start_pcb_port_id": "pcb_port_0"
       },
       {
         "route_type": "wire",
-        "x": -3,
-        "y": -0.4199308289657413,
-        "width": 0.28,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": 0.34466424615577607,
-        "y": -3.7645950751215174,
-        "width": 0.28,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": 0.34466424615577607,
-        "y": -3.8476642461557757,
-        "width": 0.28,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": 0.357,
-        "y": -3.86,
-        "width": 0.28,
-        "layer": "top"
-      },
-      {
-        "route_type": "via",
-        "x": 0.357,
-        "y": -3.86,
-        "from_layer": "top",
-        "to_layer": "bottom",
-        "via_diameter": 0.6,
-        "via_hole_diameter": 0.3
-      },
-      {
-        "route_type": "wire",
-        "x": 0.357,
-        "y": -3.86,
-        "width": 0.28,
+        "x": 3.865642135252865,
+        "y": 2.8556421352528654,
+        "width": 0.21500000000000002,
         "layer": "bottom"
       },
       {
         "route_type": "wire",
-        "x": 0.357,
-        "y": -4.857,
-        "width": 0.28,
+        "x": 3.865642135252865,
+        "y": -1.6344578647471346,
+        "width": 0.21500000000000002,
         "layer": "bottom"
       },
       {
         "route_type": "wire",
         "x": 0.5001,
         "y": -5,
-        "width": 0.28,
+        "width": 0.21500000000000002,
         "layer": "bottom",
-        "end_pcb_port_id": "pcb_port_4"
+        "end_pcb_port_id": "pcb_port_2"
       }
     ],
     "subcircuit_id": "subcircuit_source_group_0",
     "source_trace_id": "source_trace_0"
-  },
-  {
-    "type": "pcb_via",
-    "pcb_via_id": "pcb_via_0",
-    "pcb_trace_id": "source_net_1_0",
-    "x": -1.75,
-    "y": -3.894,
-    "hole_diameter": 0.3,
-    "outer_diameter": 0.6,
-    "layers": [
-      "top",
-      "bottom"
-    ],
-    "from_layer": "top",
-    "to_layer": "bottom",
-    "subcircuit_id": "subcircuit_source_group_0",
-    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net1"
-  },
-  {
-    "type": "pcb_via",
-    "pcb_via_id": "pcb_via_1",
-    "pcb_trace_id": "source_net_0_0",
-    "x": 0.357,
-    "y": -3.86,
-    "hole_diameter": 0.3,
-    "outer_diameter": 0.6,
-    "layers": [
-      "top",
-      "bottom"
-    ],
-    "from_layer": "top",
-    "to_layer": "bottom",
-    "subcircuit_id": "subcircuit_source_group_0",
-    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net0"
   }
 ]

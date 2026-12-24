@@ -8,7 +8,7 @@ A 92 × 92 × 74 mm desk display: 16 × 16 amber LEDs, ESP32-C3-MINI-1, two IS31
 
 | Path | Contents |
 |---|---|
-| `src/boards/` | main board (4-layer, 303 parts), baffle grid, backplate, button board (2-layer, 2 parts) |
+| `src/boards/` | main board (4-layer, 303 parts), baffle grid, backplate, button board (2-layer, `32 × 24 mm R=4`, 2 parts) |
 | `src/routing/plane-router.ts` | custom router for the main board (reserves `inner1` as unbroken GND plane) |
 | `src/case/botscreen-case.ts` | all 5 printed parts and the 2.8 mm acrylic |
 | `scripts/verify.ts`, `verify-gerbers.ts`, `verify-case.ts` | 49 board checks, 6 raw-Gerber CAM checks, 10 case fit checks |
@@ -23,7 +23,7 @@ A 92 × 92 × 74 mm desk display: 16 × 16 amber LEDs, ESP32-C3-MINI-1, two IS31
 | `J1` (`C3151749`) missing 2× plastic locating peg NPTH holes (`±3.75, 0`) | Added `Ø0.65 mm` NPTH holes to `TypeC16pVert.tsx`, `r = 0.65 mm` 4-layer keepouts on `main-board`, and `Ø1.0 mm` peg relief holes on `baffle-grid`. |
 | NPTH mounting-hole pours at `0.20 mm` clearance (below JLCPCB's `0.25 mm` 4-layer inner rule) | Added 4× `r = 1.7 mm` circular keepouts on all 4 layers (`0.35 mm` drill-to-pour clearance). |
 | 42 silkscreen-over-pad mask collisions across `main-board` (34) and `button-board` (8) | Replaced closed pad-crossing silkscreen boxes with clear end/side bars in `generate-components.ts` and moved `button-board`'s `PIN1:BTN PIN2:GND` label to `y = 4.5 mm`. |
-| `button-board.J_BTN` tied shield tabs to GND | Removed `SHIELD1`/`SHIELD2` GND ties on `button-board` so the 2-pin JST-SH cable is 100% polarity-agnostic. |
+| Rattle-prone loose cap resting `0.1 mm` above SMD `TS-1187A` tactile switch | Upgraded `button-board` (`32 × 24 mm, R = 4 mm`) to a single-sided bottom-mounted **Kailh `CPG151101S11-16` (`C41430893`)** MX hot-swap socket + 5-pin NPTH holes (`Ø4.05` + `2× Ø1.75 mm`). Rounded `botscreen-button-bracket.stl` (`50 × 5 × 18 mm, R = 4 mm`) now integrates a `14 × 14 × 1.5 mm` Cherry MX snap-in plate, and `botscreen-top-button-cap.stl` press-fits onto the Cherry MX Green `+` cross-stem (built-in `80 cN` steel spring, `4.0 mm` travel, zero rattle). |
 | Bottom silkscreen version stale | Updated to `BOTSCREEN CRT-16 v2.2 \| 0x74 / 0x77`. |
 
 ### Case & repo

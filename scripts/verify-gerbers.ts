@@ -172,7 +172,8 @@ function checkGerberNetlist(boardName: string, layerFiles: string[], pthDrillFil
     return g
   })
 
-  const drills = parseExcellon(path.join(dir, pthDrillFile))
+  const drillPath = path.join(dir, pthDrillFile)
+  const drills = fs.existsSync(drillPath) ? parseExcellon(drillPath) : []
   const N = W * W
   const compId = new Int32Array(layerFiles.length * N).fill(-1)
   const parent: number[] = []
@@ -325,8 +326,24 @@ async function main() {
     mainRes = checkGerberNetlist("main-board", ["F_Cu.gbr", "In1_Cu.gbr", "In2_Cu.gbr", "B_Cu.gbr"], "drill-L1-L4.drl", 40, 0.04)
   })
 
-  await check("button-board 2-layer raw Gerber + PTH netlist: 0 missing pads, 0 opens, 0 shorts", () => {
-    checkGerberNetlist("button-board", ["F_Cu.gbr", "B_Cu.gbr"], "drill-L1-L2.drl", 12, 0.04)
+  await check("button-board 2-layer raw Gerber + PTH netlist: 0 missing pads, 0 opens, 0 shorts & 7 MX NPTH holes", () => {
+    checkGerberNetlist("button-board", ["F_Cu.gbr", "B_Cu.gbr"], "drill-L1-L2.drl", 16, 0.04)
+    const btnNpth = parseExcellon(path.resolve("dist/button-board/gerbers/drill_npth.drl"))
+    assert.equal(btnNpth.length, 7, `Expected 7 NPTH holes on button-board, got ${btnNpth.length}`)
+    for (const [hx, hy, hd] of [
+      [-12, 0, 2.7],
+      [12, 0, 2.7],
+      [0, 0, 4.05],
+      [-5.08, 0, 1.75],
+      [5.08, 0, 1.75],
+      [-3.81, 2.54, 3.0],
+      [2.54, 5.08, 3.0],
+    ]) {
+      assert.ok(
+        btnNpth.find((h) => Math.hypot(h.x - hx, h.y - hy) < 0.02 && Math.abs(h.d - hd) < 0.02),
+        `button-board drill_npth.drl missing (${hx}, ${hy}) D=${hd} mm`
+      )
+    }
   })
 
   await check("Raw Gerbers: 0 antenna copper, 0 In1_Cu traces, 6 NPTH holes with >=0.24 mm copper clearance", () => {

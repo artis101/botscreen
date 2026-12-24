@@ -909,6 +909,70 @@ ${smtPadLines.join("\n")}
   console.log(`Generated Sy6280aac.tsx (${sorted.length} pads)`)
 }
 
+// ---------------------------------------------------------------------------
+// 12. Kailh CPG151101S11-16 MX Hot-Swap Socket (C41430893, SMD_KEYBOARD-SW)
+// ---------------------------------------------------------------------------
+function genKailhHotswapMx() {
+  const { pads, holes } = loadEasyEda("C41430893")
+  const pinNames: Record<string, string> = {
+    "1": "A",
+    "2": "B",
+  }
+  const sorted = [...pads].sort((a, b) => Number(a.num) - Number(b.num))
+  const pinLabelsEntries = sorted.map((p) => `  pin${p.num}: ["${pinNames[p.num]}"],`)
+  const smtPadLines = sorted.map((p) => {
+    const { width, height } = effectiveDims(p.w, p.h, p.rot)
+    return `        <smtpad portHints={["pin${p.num}"]} pcbX="${fmt(p.x)}" pcbY="${fmt(p.y)}" width="${fmt(width)}" height="${fmt(height)}" shape="rect" />`
+  })
+  const holeLines = holes.map(
+    (h) => `        <hole pcbX="${fmt(h.x)}" pcbY="${fmt(h.y)}" diameter="${fmt(h.d)}" />`
+  )
+  const code = `import type { ChipProps } from "tscircuit"
+
+export const KAILH_MX_HOTSWAP_PIN_LABELS = {
+${pinLabelsEntries.join("\n")}
+} as const
+
+export const KailhHotswapMx = (props: Omit<ChipProps, "footprint" | "pinLabels">) => (
+  <chip
+    {...props}
+    manufacturerPartNumber="CPG151101S11-16"
+    supplierPartNumbers={{ jlcpcb: ["C41430893"] }}
+    pinLabels={KAILH_MX_HOTSWAP_PIN_LABELS}
+    footprint={
+      <footprint>
+${smtPadLines.join("\n")}
+${holeLines.join("\n")}
+        <silkscreenpath
+          route={[
+            { x: -4.0, y: 3.15 },
+            { x: 4.0, y: 3.15 },
+          ]}
+          strokeWidth="0.14mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: -8.45, y: 0.5 },
+            { x: -8.45, y: 2.0 },
+          ]}
+          strokeWidth="0.14mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: 8.45, y: -2.0 },
+            { x: 8.45, y: -0.5 },
+          ]}
+          strokeWidth="0.14mm"
+        />
+      </footprint>
+    }
+  />
+)
+`
+  fs.writeFileSync(path.join(OUT_DIR, "KailhHotswapMx.tsx"), code)
+  console.log(`Generated KailhHotswapMx.tsx (${sorted.length} pads, ${holes.length} NPTH)`)
+}
+
 genEsp32()
 genIs31fl3731()
 genUsbC()
@@ -920,3 +984,4 @@ genJstSh2p()
 genTs1187aSwitch()
 genUsblc62sc6()
 genSy6280aac()
+genKailhHotswapMx()
