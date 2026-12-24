@@ -12,7 +12,8 @@ A pocket-sized `92 × 92 × 74 mm` 590 nm amber dead-front CRT desk display — 
 - **One tactile button:** Sculpted concave button on the top plane (`IO0`), with recessed `RST`/`BOOT` switches reachable from the back.
 - **Open & manufacturable:** Ready-to-order JLCPCB 4-layer PCBA Gerbers/BOM/CPL and watertight 3D-printable STLs.
 
-![Botscreen CRT-16 on Desk](assets/desk.jpg)
+![Botscreen CRT-16 on Desk — banana for scale](assets/desk.jpg)
+*`92 × 92 × 74 mm` — banana (and iPhone) for scale.*
 
 ## Inside the Cube
 
