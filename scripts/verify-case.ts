@@ -132,10 +132,19 @@ check("A full-size USB-C plug reaches J1 from outside the case", () => {
   assert.ok(USB_BAY.zFloorBack - mouth >= 0.5, "bay floor stops the plug before it seats")
   // Finger and thumb (18 mm each) either side of the plug, to 25 mm from its tip
   clear("fingers", box(x - 24, x + 24, y - 3.25, y + 18, CASE.zBack - 40, mouth - 25), printed)
+  // FDM slip-fit clearances to the bottom corner posts and lower cavity floor
+  const bayOuterX = USB_BAY.xHalf + USB_BAY.wall
+  const bayOuterYMin = USB_BAY.yMin - USB_BAY.wall
+  const postGap = Math.min(...MOUNTING_HOLES.filter((h) => h.y < 0).map((h) => Math.abs(h.x) - CASE.postR - bayOuterX))
+  const floorGap = bayOuterYMin - -CASE.cavityH / 2
+  assert.ok(postGap >= 0.95, `USB bay clears bottom corner posts by only ${postGap.toFixed(2)} mm`)
+  assert.ok(floorGap >= 0.95, `USB bay clears lower cavity floor by only ${floorGap.toFixed(2)} mm`)
 })
 check("RST and BOOT can be pressed with a 1 mm paperclip", () => {
   for (const sw of [SERVICE_SWITCHES.RST, SERVICE_SWITCHES.BOOT])
     clear(sw.name, rodZ(sw.x, sw.y, CASE.zBack - 20, zMain - 2, 0.5), printed)
+  const guideGap = zMain - 2 - USB_BAY.guideZFront
+  assert.ok(guideGap >= 0 && guideGap <= 0.8, `paperclip guide stops ${guideGap.toFixed(2)} mm from switches`)
 })
 check("Button cap goes in from inside, is captive, and presses the switch", () => {
   const { body, cap, bracket } = printed

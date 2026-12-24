@@ -82,13 +82,19 @@ export const TypeC16pVert = (props: Omit<ChipProps, "footprint" | "pinLabels">) 
         <platedhole portHints={["pin18"]} pcbX="2.4mm" pcbY="-2.15mm" shape="pill" holeWidth="0.85mm" holeHeight="0.6mm" outerWidth="1.35mm" outerHeight="1.1mm" />
         <platedhole portHints={["pin19"]} pcbX="-2.4mm" pcbY="2.15mm" shape="pill" holeWidth="0.85mm" holeHeight="0.6mm" outerWidth="1.35mm" outerHeight="1.1mm" />
         <platedhole portHints={["pin20"]} pcbX="2.4mm" pcbY="2.15mm" shape="pill" holeWidth="0.85mm" holeHeight="0.6mm" outerWidth="1.35mm" outerHeight="1.1mm" />
+        <hole pcbX="3.7501mm" pcbY="-0.0001mm" diameter="0.65mm" />
+        <hole pcbX="-3.7501mm" pcbY="-0.0001mm" diameter="0.65mm" />
         <silkscreenpath
           route={[
-            { x: -4.47, y: -2.0 },
-            { x: 4.47, y: -2.0 },
-            { x: 4.47, y: 2.0 },
-            { x: -4.47, y: 2.0 },
-            { x: -4.47, y: -2.0 },
+            { x: -4.55, y: -2.0 },
+            { x: -4.55, y: 2.0 },
+          ]}
+          strokeWidth="0.14mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: 4.55, y: -2.0 },
+            { x: 4.55, y: 2.0 },
           ]}
           strokeWidth="0.14mm"
         />

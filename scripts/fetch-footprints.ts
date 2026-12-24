@@ -15,6 +15,8 @@ const PARTS = [
   { name: "ZX-SH1.0-2PWT", lcsc: "C7430444" },
   { name: "TS-1187A-B-A-B", lcsc: "C318884" },
   { name: "XL-1608UYC-06", lcsc: "C965802" },
+  { name: "USBLC6-2SC6", lcsc: "C7519" },
+  { name: "SY6280AAC", lcsc: "C55136" },
 ]
 
 // EasyEDA coordinates are in units of 10 mil = 0.254 mm

@@ -75,8 +75,8 @@ export const CASE = {
 
 /** Rear cable bay: inner opening, open to the back, with its floor just short of J1's mouth. */
 export const USB_BAY = {
-  xHalf: 27,
-  yMin: -38.2,
+  xHalf: 26.4, // outer wall at ±28.4 -> 1.00 mm gap to bottom corner posts (±29.4)
+  yMin: -37.6, // outer wall at -39.6 -> 1.00 mm gap to lower cavity floor (-40.6)
   yMax: -11.5,
   wall: 2,
   zFloorBack: -9.6, // J1's mouth is at -10.55, so the plug seats before touching the floor
@@ -84,6 +84,8 @@ export const USB_BAY = {
   connectorW: 10.4,
   connectorH: 6.0,
   pinholeR: 0.8,
+  guideZFront: -3.1, // stops 0.55 mm short of the 2.0 mm tall RST/BOOT switches (-2.55)
+  guideOuterR: 2.0,
 } as const
 
 /** Top button stack, as heights on +Y (mm). The bracket goes in after the cap and traps it. */
@@ -357,14 +359,23 @@ export function buildCaseRear() {
   const cuts: any[] = []
 
   const bay = USB_BAY
+  const guideZ0 = bay.zFloorFront - 0.5
+  const guideH = bay.guideZFront - guideZ0
+  const guideBosses = [SERVICE_SWITCHES.RST, SERVICE_SWITCHES.BOOT].map((sw) =>
+    translate(
+      [sw.x, sw.y, (guideZ0 + bay.guideZFront) / 2],
+      cylinder({ radius: bay.guideOuterR, height: guideH, segments: 24 })
+    )
+  )
   rear = union(
     rear,
     slab(
       -bay.xHalf - bay.wall, bay.xHalf + bay.wall, bay.yMin - bay.wall, bay.yMax + bay.wall,
       CASE.zBack + 1, bay.zFloorFront, 4
-    )
+    ),
+    ...guideBosses
   )
-  cuts.push(slab(-bay.xHalf, bay.xHalf, bay.yMin, bay.yMax, CASE.zBack - 1, bay.zFloorBack, 2.5))
+  cuts.push(slab(-bay.xHalf, bay.xHalf, bay.yMin, bay.yMax, CASE.zBack - 1, bay.zFloorBack, 1.8))
   cuts.push(
     translate(
       [USBC_PLACEMENT.x, USBC_PLACEMENT.y, 0],
@@ -372,12 +383,14 @@ export function buildCaseRear() {
     )
   )
 
-  // 2x paperclip pinholes in the bay floor over SW_RST & SW_BOOT
+  // 2x paperclip pinholes + continuous guide barrels in the bay floor over SW_RST & SW_BOOT
+  const pinZ0 = bay.zFloorBack - 0.5
+  const pinZ1 = bay.guideZFront + 0.5
   for (const sw of [SERVICE_SWITCHES.RST, SERVICE_SWITCHES.BOOT]) {
     cuts.push(
       translate(
-        [sw.x, sw.y, (bay.zFloorBack + bay.zFloorFront) / 2],
-        cylinder({ radius: bay.pinholeR, height: 4, segments: 16 })
+        [sw.x, sw.y, (pinZ0 + pinZ1) / 2],
+        cylinder({ radius: bay.pinholeR, height: pinZ1 - pinZ0, segments: 16 })
       )
     )
   }

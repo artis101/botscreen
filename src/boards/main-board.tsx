@@ -2,8 +2,10 @@ import { Ap2112k33 } from "../components/Ap2112k33"
 import { Esp32C3Mini1 } from "../components/Esp32C3Mini1"
 import { Is31fl3731Sals2 } from "../components/Is31fl3731Sals2"
 import { JstSh2p } from "../components/JstSh2p"
+import { Sy6280aac } from "../components/Sy6280aac"
 import { Ts1088Switch } from "../components/Ts1088Switch"
 import { TypeC16pVert } from "../components/TypeC16pVert"
+import { Usblc62sc6 } from "../components/Usblc62sc6"
 import { createPlaneRouter } from "../routing/plane-router"
 import { LCSC_PARTS } from "../shared/bom"
 import {
@@ -59,6 +61,27 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
         diameter={`${mh.drillDiameter}mm`}
       />
     ))}
+    {MOUNTING_HOLES.map((mh) => (
+      <keepout
+        key={`${mh.name}_ko`}
+        shape="circle"
+        pcbX={mh.x}
+        pcbY={mh.y}
+        radius={1.7}
+        layers={["top", "inner1", "inner2", "bottom"]}
+      />
+    ))}
+    {/* Keepouts around J1's two Ø0.65 mm NPTH locating pegs (±3.75, -33.50) -> >=0.325 mm clearance */}
+    {[-3.75, 3.75].map((dx) => (
+      <keepout
+        key={`J1_peg_ko_${dx}`}
+        shape="circle"
+        pcbX={USBC_PLACEMENT.x + dx}
+        pcbY={USBC_PLACEMENT.y}
+        radius={0.65}
+        layers={["top", "inner1", "inner2", "bottom"]}
+      />
+    ))}
 
     {/* ESP32-C3 PCB antenna keepout zone (copper-free on ALL 4 layers) */}
     <keepout
@@ -74,6 +97,8 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
     {/* POWER RAILS & NAMED NETS                                             */}
     {/* ==================================================================== */}
     <net name="GND" isGroundNet />
+    <net name="VBUS_RAW" isPowerNet nominalTraceWidth={`${DESIGN_RULES.vbusTraceWidth}mm`} />
+    <net name="VBUS_ISET" />
     <net name="VBUS" isPowerNet nominalTraceWidth={`${DESIGN_RULES.vbusTraceWidth}mm`} />
     <net name="V3V3" isPowerNet nominalTraceWidth={`${DESIGN_RULES.v3v3TraceWidth}mm`} />
     <net name="USB_CC1" />
@@ -288,10 +313,10 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
         EH2: "net.GND",
         EH3: "net.GND",
         EH4: "net.GND",
-        VBUS_A4: "net.VBUS",
-        VBUS_A9: "net.VBUS",
-        VBUS_B4: "net.VBUS",
-        VBUS_B9: "net.VBUS",
+        VBUS_A4: "net.VBUS_RAW",
+        VBUS_A9: "net.VBUS_RAW",
+        VBUS_B4: "net.VBUS_RAW",
+        VBUS_B9: "net.VBUS_RAW",
         CC1: "net.USB_CC1",
         CC2: "net.USB_CC2",
         DP1: "net.USB_DP",
@@ -336,6 +361,76 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_100NF_0603.lcsc] }}
       manufacturerPartNumber={LCSC_PARTS.C_100NF_0603.mfr}
       connections={{ pin1: "net.NET_BTN", pin2: "net.GND" }}
+    />
+
+    {/* USB-C input protection: 2x USBLC6-2SC6 (5-line ESD) + SY6280AAC soft-start eFuse (~1.33 A limit) */}
+    <capacitor
+      name="C_VBUS_IN"
+      capacitance="1uF"
+      footprint="0603"
+      layer="bottom"
+      pcbX={-1.6}
+      pcbY={-28.2}
+      pcbRotation={90}
+      supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.C_1UF_0603.lcsc] }}
+      manufacturerPartNumber={LCSC_PARTS.C_1UF_0603.mfr}
+      connections={{ pin1: "net.VBUS_RAW", pin2: "net.GND" }}
+    />
+    <Sy6280aac
+      name="U5"
+      layer="bottom"
+      pcbX={-5.6}
+      pcbY={-28.8}
+      pcbRotation={180}
+      connections={{
+        IN: "net.VBUS_RAW",
+        EN: "net.VBUS_RAW",
+        GND: "net.GND",
+        ISET: "net.VBUS_ISET",
+        OUT: "net.VBUS",
+      }}
+    />
+    <resistor
+      name="R_ILIM"
+      resistance="5.1k"
+      footprint="0603"
+      layer="bottom"
+      pcbX={-4.6}
+      pcbY={-25.4}
+      pcbRotation={0}
+      supplierPartNumbers={{ jlcpcb: [LCSC_PARTS.R_5K1_0603.lcsc] }}
+      manufacturerPartNumber={LCSC_PARTS.R_5K1_0603.mfr}
+      connections={{ pin1: "net.VBUS_ISET", pin2: "net.GND" }}
+    />
+    <Usblc62sc6
+      name="D_ESD1"
+      layer="bottom"
+      pcbX={5.0}
+      pcbY={-29.2}
+      pcbRotation={180}
+      connections={{
+        IO1_A: "net.USB_DP",
+        IO1_B: "net.USB_DP",
+        IO2_A: "net.USB_DN",
+        IO2_B: "net.USB_DN",
+        VBUS: "net.VBUS_RAW",
+        GND: "net.GND",
+      }}
+    />
+    {/* D_ESD2.VBUS is intentionally left floating so cold-plug CC lines cannot be clamped below 0.85 V */}
+    <Usblc62sc6
+      name="D_ESD2"
+      layer="bottom"
+      pcbX={10.6}
+      pcbY={-31.8}
+      pcbRotation={0}
+      connections={{
+        IO1_A: "net.USB_CC1",
+        IO1_B: "net.USB_CC1",
+        IO2_A: "net.USB_CC2",
+        IO2_B: "net.USB_CC2",
+        GND: "net.GND",
+      }}
     />
 
     {/* U2: AP2112K-3.3TRG1 600 mA LDO */}
@@ -786,7 +881,7 @@ export const MainBoard = ({ routingDisabled = false }: MainBoardProps) => (
       layer="bottom"
     />
     <silkscreentext
-      text="BOTSCREEN CRT-16 v2.0 | 0x74 / 0x77"
+      text="BOTSCREEN CRT-16 v2.2 | 0x74 / 0x77"
       pcbX={-4.0}
       pcbY={26.2}
       fontSize="1.2mm"

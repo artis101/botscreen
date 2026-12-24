@@ -21,11 +21,29 @@ export const Ts1187aSwitch = (props: Omit<ChipProps, "footprint" | "pinLabels">)
         <smtpad portHints={["pin4"]} pcbX="3mm" pcbY="-1.8499mm" width="1mm" height="0.75mm" shape="rect" />
         <silkscreenpath
           route={[
-            { x: -2.55, y: -2.55 },
-            { x: 2.55, y: -2.55 },
-            { x: 2.55, y: 2.55 },
-            { x: -2.55, y: 2.55 },
-            { x: -2.55, y: -2.55 },
+            { x: -2.1, y: -2.55 },
+            { x: 2.1, y: -2.55 },
+          ]}
+          strokeWidth="0.14mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: -2.1, y: 2.55 },
+            { x: 2.1, y: 2.55 },
+          ]}
+          strokeWidth="0.14mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: -2.55, y: -1.1 },
+            { x: -2.55, y: 1.1 },
+          ]}
+          strokeWidth="0.14mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: 2.55, y: -1.1 },
+            { x: 2.55, y: 1.1 },
           ]}
           strokeWidth="0.14mm"
         />

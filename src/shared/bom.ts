@@ -47,6 +47,18 @@ export const LCSC_PARTS = {
     footprint: "SW-SMD_4P-5.1x5.1",
     jlcpcbClass: "Basic",
   },
+  USBLC6_2SC6: {
+    lcsc: "C7519",
+    mfr: "USBLC6-2SC6",
+    footprint: "SOT-23-6",
+    jlcpcbClass: "Extended",
+  },
+  SY6280AAC: {
+    lcsc: "C55136",
+    mfr: "SY6280AAC",
+    footprint: "SOT-23-5",
+    jlcpcbClass: "Extended",
+  },
 
   // Mechanical (Basic)
   TACTILE_SWITCH: {

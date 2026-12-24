@@ -424,15 +424,19 @@ export const Ap2112k33 = (props: Omit<ChipProps, "footprint" | "pinLabels">) => 
 ${smtPadLines.join("\n")}
         <silkscreenpath
           route={[
-            { x: -0.8, y: -1.45 },
-            { x: 0.8, y: -1.45 },
-            { x: 0.8, y: 1.45 },
-            { x: -0.8, y: 1.45 },
-            { x: -0.8, y: -1.45 },
+            { x: -0.4, y: -1.65 },
+            { x: 0.4, y: -1.65 },
           ]}
           strokeWidth="0.12mm"
         />
-        <silkscreencircle pcbX={1.6} pcbY={-1.5} radius={0.2} />
+        <silkscreenpath
+          route={[
+            { x: -0.4, y: 1.65 },
+            { x: 0.4, y: 1.65 },
+          ]}
+          strokeWidth="0.12mm"
+        />
+        <silkscreencircle pcbX={1.1} pcbY={-1.85} radius={0.18} />
       </footprint>
     }
   />
@@ -465,11 +469,15 @@ export const Ts1088Switch = (props: Omit<ChipProps, "footprint" | "pinLabels">) 
 ${smtPadLines.join("\n")}
         <silkscreenpath
           route={[
-            { x: -1.95, y: -1.5 },
-            { x: 1.95, y: -1.5 },
-            { x: 1.95, y: 1.5 },
-            { x: -1.95, y: 1.5 },
-            { x: -1.95, y: -1.5 },
+            { x: -1.25, y: -1.5 },
+            { x: 1.25, y: -1.5 },
+          ]}
+          strokeWidth="0.12mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: -1.25, y: 1.5 },
+            { x: 1.25, y: 1.5 },
           ]}
           strokeWidth="0.12mm"
         />
@@ -550,7 +558,7 @@ ${holeLines.join("\n")}
 // 7. TYPE-C 16PLT-H10.0 Vertical Rear-Facing USB-C (C3151749)
 // ---------------------------------------------------------------------------
 function genUsbCVert() {
-  const { pads } = loadEasyEda("C3151749")
+  const { pads, holes } = loadEasyEda("C3151749")
   const smdPads = pads.filter((p) => p.holeR === 0).sort((a, b) => a.y - b.y || a.x - b.x)
   const thPads = pads.filter((p) => p.holeR > 0).sort((a, b) => a.y - b.y || a.x - b.x)
 
@@ -614,6 +622,10 @@ function genUsbCVert() {
     shieldPegs.push({ label, x: p.x, y: p.y, w: width, h: height })
   }
 
+  const holeLines = holes.map(
+    (h) => `        <hole pcbX="${fmt(h.x)}" pcbY="${fmt(h.y)}" diameter="0.65mm" />`
+  )
+
   const code = `import type { ChipProps } from "tscircuit"
 
 export const TYPE_C_16P_VERT_PIN_LABELS = {
@@ -632,13 +644,18 @@ export const TypeC16pVert = (props: Omit<ChipProps, "footprint" | "pinLabels">) 
       <footprint>
 ${smtPadLines.join("\n")}
 ${thLines.join("\n")}
+${holeLines.join("\n")}
         <silkscreenpath
           route={[
-            { x: -4.47, y: -2.0 },
-            { x: 4.47, y: -2.0 },
-            { x: 4.47, y: 2.0 },
-            { x: -4.47, y: 2.0 },
-            { x: -4.47, y: -2.0 },
+            { x: -4.55, y: -2.0 },
+            { x: -4.55, y: 2.0 },
+          ]}
+          strokeWidth="0.14mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: 4.55, y: -2.0 },
+            { x: 4.55, y: 2.0 },
           ]}
           strokeWidth="0.14mm"
         />
@@ -648,7 +665,7 @@ ${thLines.join("\n")}
 )
 `
   fs.writeFileSync(path.join(OUT_DIR, "TypeC16pVert.tsx"), code)
-  console.log(`Generated TypeC16pVert.tsx (${smdPads.length} SMD, ${thPads.length} TH)`)
+  console.log(`Generated TypeC16pVert.tsx (${smdPads.length} SMD, ${thPads.length} TH, ${holes.length} NPTH)`)
 }
 
 // ---------------------------------------------------------------------------
@@ -685,15 +702,19 @@ export const JstSh2p = (props: Omit<ChipProps, "footprint" | "pinLabels">) => (
 ${smtPadLines.join("\n")}
         <silkscreenpath
           route={[
-            { x: -2.15, y: -2.2 },
-            { x: 2.15, y: -2.2 },
-            { x: 2.15, y: 2.15 },
-            { x: -2.15, y: 2.15 },
-            { x: -2.15, y: -2.2 },
+            { x: -2.35, y: -0.3 },
+            { x: -2.35, y: 0.9 },
           ]}
           strokeWidth="0.12mm"
         />
-        <silkscreencircle pcbX={-1.15} pcbY={2.5} radius={0.18} />
+        <silkscreenpath
+          route={[
+            { x: 2.35, y: -0.3 },
+            { x: 2.35, y: 0.9 },
+          ]}
+          strokeWidth="0.12mm"
+        />
+        <silkscreencircle pcbX={-1.55} pcbY={2.05} radius={0.18} />
       </footprint>
     }
   />
@@ -737,11 +758,29 @@ export const Ts1187aSwitch = (props: Omit<ChipProps, "footprint" | "pinLabels">)
 ${smtPadLines.join("\n")}
         <silkscreenpath
           route={[
-            { x: -2.55, y: -2.55 },
-            { x: 2.55, y: -2.55 },
-            { x: 2.55, y: 2.55 },
-            { x: -2.55, y: 2.55 },
-            { x: -2.55, y: -2.55 },
+            { x: -2.1, y: -2.55 },
+            { x: 2.1, y: -2.55 },
+          ]}
+          strokeWidth="0.14mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: -2.1, y: 2.55 },
+            { x: 2.1, y: 2.55 },
+          ]}
+          strokeWidth="0.14mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: -2.55, y: -1.1 },
+            { x: -2.55, y: 1.1 },
+          ]}
+          strokeWidth="0.14mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: 2.55, y: -1.1 },
+            { x: 2.55, y: 1.1 },
           ]}
           strokeWidth="0.14mm"
         />
@@ -755,6 +794,121 @@ ${smtPadLines.join("\n")}
   console.log(`Generated Ts1187aSwitch.tsx (${sorted.length} pads)`)
 }
 
+// ---------------------------------------------------------------------------
+// 10. USBLC6-2SC6 Dual-Channel USB 2.0 ESD Protection (C7519, SOT-23-6)
+// ---------------------------------------------------------------------------
+function genUsblc62sc6() {
+  const { pads } = loadEasyEda("C7519")
+  const pinNames: Record<string, string> = {
+    "1": "IO1_A",
+    "2": "GND",
+    "3": "IO2_A",
+    "4": "IO2_B",
+    "5": "VBUS",
+    "6": "IO1_B",
+  }
+  const sorted = [...pads].sort((a, b) => Number(a.num) - Number(b.num))
+  const pinLabelsEntries = sorted.map((p) => `  pin${p.num}: ["${pinNames[p.num]}"],`)
+  const smtPadLines = sorted.map((p) => {
+    const { width, height } = effectiveDims(p.w, p.h, p.rot)
+    return `        <smtpad portHints={["pin${p.num}"]} pcbX="${fmt(p.x)}" pcbY="${fmt(p.y)}" width="${fmt(width)}" height="${fmt(height)}" shape="rect" />`
+  })
+  const code = `import type { ChipProps } from "tscircuit"
+
+export const USBLC6_2SC6_PIN_LABELS = {
+${pinLabelsEntries.join("\n")}
+} as const
+
+export const Usblc62sc6 = (props: Omit<ChipProps, "footprint" | "pinLabels">) => (
+  <chip
+    {...props}
+    manufacturerPartNumber="USBLC6-2SC6"
+    supplierPartNumbers={{ jlcpcb: ["C7519"] }}
+    pinLabels={USBLC6_2SC6_PIN_LABELS}
+    footprint={
+      <footprint>
+${smtPadLines.join("\n")}
+        <silkscreenpath
+          route={[
+            { x: -1.6, y: -0.35 },
+            { x: -1.6, y: 0.35 },
+          ]}
+          strokeWidth="0.12mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: 1.6, y: -0.35 },
+            { x: 1.6, y: 0.35 },
+          ]}
+          strokeWidth="0.12mm"
+        />
+        <silkscreencircle pcbX={-1.65} pcbY={-1.15} radius={0.18} />
+      </footprint>
+    }
+  />
+)
+`
+  fs.writeFileSync(path.join(OUT_DIR, "Usblc62sc6.tsx"), code)
+  console.log(`Generated Usblc62sc6.tsx (${sorted.length} pads)`)
+}
+
+// ---------------------------------------------------------------------------
+// 11. SY6280AAC High-Side Current-Limiting Power Switch (C55136, SOT-23-5)
+// ---------------------------------------------------------------------------
+function genSy6280aac() {
+  const { pads } = loadEasyEda("C55136")
+  const pinNames: Record<string, string> = {
+    "1": "OUT",
+    "2": "GND",
+    "3": "ISET",
+    "4": "EN",
+    "5": "IN",
+  }
+  const sorted = [...pads].sort((a, b) => Number(a.num) - Number(b.num))
+  const pinLabelsEntries = sorted.map((p) => `  pin${p.num}: ["${pinNames[p.num]}"],`)
+  const smtPadLines = sorted.map((p) => {
+    const { width, height } = effectiveDims(p.w, p.h, p.rot)
+    return `        <smtpad portHints={["pin${p.num}"]} pcbX="${fmt(p.x)}" pcbY="${fmt(p.y)}" width="${fmt(width)}" height="${fmt(height)}" shape="rect" />`
+  })
+  const code = `import type { ChipProps } from "tscircuit"
+
+export const SY6280AAC_PIN_LABELS = {
+${pinLabelsEntries.join("\n")}
+} as const
+
+export const Sy6280aac = (props: Omit<ChipProps, "footprint" | "pinLabels">) => (
+  <chip
+    {...props}
+    manufacturerPartNumber="SY6280AAC"
+    supplierPartNumbers={{ jlcpcb: ["C55136"] }}
+    pinLabels={SY6280AAC_PIN_LABELS}
+    footprint={
+      <footprint>
+${smtPadLines.join("\n")}
+        <silkscreenpath
+          route={[
+            { x: -1.6, y: -0.35 },
+            { x: -1.6, y: 0.35 },
+          ]}
+          strokeWidth="0.12mm"
+        />
+        <silkscreenpath
+          route={[
+            { x: 1.6, y: -0.35 },
+            { x: 1.6, y: 0.35 },
+          ]}
+          strokeWidth="0.12mm"
+        />
+        <silkscreencircle pcbX={-1.65} pcbY={-1.15} radius={0.18} />
+      </footprint>
+    }
+  />
+)
+`
+  fs.writeFileSync(path.join(OUT_DIR, "Sy6280aac.tsx"), code)
+  console.log(`Generated Sy6280aac.tsx (${sorted.length} pads)`)
+}
+
 genEsp32()
 genIs31fl3731()
 genUsbC()
@@ -764,3 +918,5 @@ genTs24caSwitch()
 genUsbCVert()
 genJstSh2p()
 genTs1187aSwitch()
+genUsblc62sc6()
+genSy6280aac()

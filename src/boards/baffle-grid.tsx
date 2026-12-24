@@ -4,6 +4,7 @@ import {
   LED_MATRIX,
   MOUNTING_HOLES,
   ROUNDED_BOARD_OUTLINE,
+  USBC_PLACEMENT,
   USBC_SHIELD_RELIEFS,
 } from "../shared/geometry"
 
@@ -43,7 +44,7 @@ export const BaffleGrid = () => (
       />
     ))}
 
-    {/* Relief cutouts for vertical rear-facing USB-C shield pegs */}
+    {/* Relief cutouts for vertical rear-facing USB-C shield pegs + Ø1.0 mm plastic locating peg clearances */}
     {USBC_SHIELD_RELIEFS.map((r) => (
       <cutout
         key={r.name}
@@ -52,6 +53,14 @@ export const BaffleGrid = () => (
         pcbY={`${r.y}mm`}
         width={`${r.width}mm`}
         height={`${r.height}mm`}
+      />
+    ))}
+    {[-3.75, 3.75].map((dx) => (
+      <hole
+        key={`J1_peg_${dx}`}
+        pcbX={`${USBC_PLACEMENT.x + dx}mm`}
+        pcbY={`${USBC_PLACEMENT.y}mm`}
+        diameter="1.0mm"
       />
     ))}
 

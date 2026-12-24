@@ -262,6 +262,11 @@ J1,0.0000mm,-33.5000mm,Bottom,0
 J_BTN,0.0000mm,36.2000mm,Bottom,0
 R_BTN,-5.5000mm,37.0000mm,Bottom,0
 C_BTN,5.5000mm,37.0000mm,Bottom,0
+C_VBUS_IN,-1.6000mm,-28.2000mm,Bottom,90
+U5,-5.6000mm,-28.8000mm,Bottom,180
+R_ILIM,-4.6000mm,-25.4000mm,Bottom,0
+D_ESD1,5.0000mm,-29.2000mm,Bottom,180
+D_ESD2,10.6000mm,-31.8000mm,Bottom,0
 U2,-15.0000mm,-32.5000mm,Bottom,0
 R_CC1,7.8000mm,-35.8000mm,Bottom,0
 R_CC2,-7.8000mm,-35.8000mm,Bottom,0

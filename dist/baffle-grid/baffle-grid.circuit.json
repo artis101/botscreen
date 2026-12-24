@@ -3623,6 +3623,26 @@
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
+    "type": "pcb_hole",
+    "pcb_hole_id": "pcb_hole_4",
+    "hole_shape": "circle",
+    "hole_diameter": 1,
+    "x": -3.75,
+    "y": -33.5,
+    "is_covered_with_solder_mask": false,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_hole",
+    "pcb_hole_id": "pcb_hole_5",
+    "hole_shape": "circle",
+    "hole_diameter": 1,
+    "x": 3.75,
+    "y": -33.5,
+    "is_covered_with_solder_mask": false,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
     "type": "pcb_silkscreen_text",
     "pcb_silkscreen_text_id": "pcb_silkscreen_text_0",
     "anchor_alignment": "center",

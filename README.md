@@ -9,7 +9,7 @@ A tiny rounded-cube 16×16 amber dead-front desk display designed in TypeScript 
 - **Form factor:** `92 × 92 × 74 mm` rounded cube with `5.4 mm` walls and clip-over front bezel
 - **Display:** `16 × 16` (256) 590 nm amber 0603 LEDs behind `2.8 mm` black diffusion acrylic
 - **Brains:** `ESP32-C3-MINI-1` + dual `IS31FL3731` LED drivers (`0x74` / `0x77`)
-- **I/O:** Rear-facing USB-C (`5V`, native USB)
+- **I/O:** Rear-facing USB-C (`5V`, native USB) with 5-line ESD (`2× USBLC6-2SC6`) and `~1.33 A` soft-start eFuse (`SY6280AAC`)
 - **Control:** Single tactile button on the top plane (`IO0`, recessed `RST`/`BOOT` on the back)
 
 ![Botscreen CRT-16 Exploded Assembly](assets/exploded.jpg)
@@ -46,10 +46,11 @@ Start dim, read before raising brightness, and keep re-reading: a source may cha
 
 ```bash
 npm install
-npm run export       # Build & export Gerbers, BOM, CPL, SVGs for all 4 PCBs
-npm run verify       # Run 47 ERC/DRC, LED polarity, power, keepout & alignment checks
-npm run export:case  # Regenerate enclosure STLs into dist/case/
-npm run verify:case  # Check the assembled fit of the case, PCBs, screws and USB-C plug
+npm run export          # Build & export Gerbers, BOM, CPL, SVGs for all 4 PCBs
+npm run verify          # Run 49 ERC/DRC, LED polarity, power, USB protection, keepout & alignment checks
+npm run verify:gerbers  # Extract raw Gerber + Excellon netlists, mask, tenting, NPTH & silkscreen checks
+npm run export:case     # Regenerate enclosure STLs into dist/case/
+npm run verify:case     # Check the assembled fit of the case, PCBs, screws and USB-C plug
 ```
 
 ## Assembly

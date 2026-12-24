@@ -9,6 +9,7 @@ import {
   LED_MATRIX,
   MOUNTING_HOLES,
   SERVICE_SWITCHES,
+  USBC_PLACEMENT,
 } from "../src/shared/geometry"
 
 const MAIN_DIR = path.resolve("dist/main-board")
@@ -47,6 +48,24 @@ function segDistToPoint(x1: number, y1: number, x2: number, y2: number, px: numb
   const len2 = dx * dx + dy * dy
   const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / len2))
   return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+}
+
+function ptInRing(x: number, y: number, verts: { x: number; y: number }[]) {
+  let inside = false
+  for (let i = 0, j = verts.length - 1; i < verts.length; j = i++) {
+    const xi = verts[i].x, yi = verts[i].y, xj = verts[j].x, yj = verts[j].y
+    if (((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / (yj - yi + 1e-15) + xi)) inside = !inside
+  }
+  return inside
+}
+
+function ptInPour(x: number, y: number, pour: any) {
+  const outer = pour.brep_shape?.outer_ring?.vertices || []
+  if (!ptInRing(x, y, outer)) return false
+  for (const h of pour.brep_shape?.inner_rings || []) {
+    if (ptInRing(x, y, h.vertices || [])) return false
+  }
+  return true
 }
 
 async function main() {
@@ -196,6 +215,59 @@ async function main() {
     }
   })
 
+  await check("USB-C 5-pin ESD clamping (D_ESD1/D_ESD2) & active soft-start current limit (U5 SY6280AAC)", () => {
+    for (const pin of ["VBUS_A4", "VBUS_A9", "VBUS_B4", "VBUS_B9"]) {
+      assert.equal(netOfPort("J1", pin), "VBUS_RAW", `J1.${pin} must feed VBUS_RAW`)
+    }
+    const rawCapComps = srcComps.filter((c: any) => {
+      if (typeof c.capacitance !== "number") return false
+      const p1 = netOfPort(c.name, "pin1")
+      const p2 = netOfPort(c.name, "pin2")
+      return (p1 === "VBUS_RAW" && p2 === "GND") || (p2 === "VBUS_RAW" && p1 === "GND")
+    })
+    const rawCapF = rawCapComps.reduce((s: number, c: any) => s + c.capacitance, 0)
+    assert.ok(rawCapF >= 0.99e-6 && rawCapF <= 10.01e-6, `VBUS_RAW cap ${(rawCapF * 1e6).toFixed(2)} uF outside 1-10 uF`)
+
+    assert.equal(netOfPort("U5", "IN"), "VBUS_RAW")
+    assert.equal(netOfPort("U5", "EN"), "VBUS_RAW")
+    assert.equal(netOfPort("U5", "OUT"), "VBUS")
+    assert.equal(netOfPort("U5", "GND"), "GND")
+    assert.equal(netOfPort("U5", "ISET"), "VBUS_ISET")
+    assert.equal(compByName.get("R_ILIM")?.resistance, 5100)
+    assert.equal(netOfPort("R_ILIM", "pin1"), "VBUS_ISET")
+    assert.equal(netOfPort("R_ILIM", "pin2"), "GND")
+
+    const srcById = new Map<string, any>(srcComps.map((c: any) => [c.source_component_id, c]))
+    const j1Pc = mainCj.find((e: any) => e.type === "pcb_component" && srcById.get(e.source_component_id)?.name === "J1")
+    const esd1Pc = mainCj.find((e: any) => e.type === "pcb_component" && srcById.get(e.source_component_id)?.name === "D_ESD1")
+    const esd2Pc = mainCj.find((e: any) => e.type === "pcb_component" && srcById.get(e.source_component_id)?.name === "D_ESD2")
+    assert.ok(Math.hypot(esd1Pc.center.x - j1Pc.center.x, esd1Pc.center.y - j1Pc.center.y) < 10, "D_ESD1 too far from J1")
+    assert.ok(Math.hypot(esd2Pc.center.x - j1Pc.center.x, esd2Pc.center.y - j1Pc.center.y) < 15, "D_ESD2 too far from J1")
+
+    assert.equal(netOfPort("D_ESD1", "IO1_A"), "USB_DP")
+    assert.equal(netOfPort("D_ESD1", "IO1_B"), "USB_DP")
+    assert.equal(netOfPort("D_ESD1", "IO2_A"), "USB_DN")
+    assert.equal(netOfPort("D_ESD1", "IO2_B"), "USB_DN")
+    assert.equal(netOfPort("D_ESD1", "VBUS"), "VBUS_RAW")
+    assert.equal(netOfPort("D_ESD1", "GND"), "GND")
+
+    assert.equal(netOfPort("D_ESD2", "IO1_A"), "USB_CC1")
+    assert.equal(netOfPort("D_ESD2", "IO1_B"), "USB_CC1")
+    assert.equal(netOfPort("D_ESD2", "IO2_A"), "USB_CC2")
+    assert.equal(netOfPort("D_ESD2", "IO2_B"), "USB_CC2")
+    assert.equal(netOfPort("D_ESD2", "GND"), "GND")
+
+    const esd2 = compByName.get("D_ESD2")
+    const esd2VbusPort = srcPorts.find(
+      (p: any) =>
+        p.source_component_id === esd2.source_component_id &&
+        (p.name === "VBUS" || (p.port_hints || []).includes("VBUS"))
+    )
+    assert.ok(esd2VbusPort, "D_ESD2.VBUS port not found")
+    const esd2VbusTraces = srcTraces.filter((t: any) => (t.connected_source_port_ids || []).includes(esd2VbusPort.source_port_id))
+    assert.equal(esd2VbusTraces.length, 0, "D_ESD2.VBUS must stay floating to avoid cold-plug CC clamping")
+  })
+
   await check("U3 AD->GND (0x74) and U4 AD->VBUS (0x77) on shared I2C bus", () => {
     assert.equal(netOfPort("U3", "AD"), "GND")
     assert.equal(netOfPort("U4", "AD"), "VBUS")
@@ -276,9 +348,13 @@ async function main() {
       for (const s of tr.route) assert.ok(s.route_type !== "wire" || s.layer !== "inner1", "trace cuts the GND plane")
   })
 
-  await check("VBUS / V3V3 use full supply width on outer layers (necks >= 0.3 mm wide, <= 3 mm long)", () => {
+  await check("VBUS_RAW / VBUS / V3V3 use full supply width on outer layers (necks >= 0.3 mm wide, <= 3 mm long)", () => {
     const stById = new Map<string, any>(srcTraces.map((t: any) => [t.source_trace_id, t]))
-    for (const [net, w] of [["VBUS", DESIGN_RULES.vbusTraceWidth], ["V3V3", DESIGN_RULES.v3v3TraceWidth]] as const) {
+    for (const [net, w] of [
+      ["VBUS_RAW", DESIGN_RULES.vbusTraceWidth],
+      ["VBUS", DESIGN_RULES.vbusTraceWidth],
+      ["V3V3", DESIGN_RULES.v3v3TraceWidth],
+    ] as const) {
       let count = 0
       for (const tr of traces) {
         const nets = (stById.get(tr.source_trace_id)?.connected_source_net_ids ?? []).map((id: string) => netById.get(id)?.name)
@@ -379,6 +455,30 @@ async function main() {
     }
   })
 
+  await check("Copper pours respect antenna keepout & >= 0.30 mm NPTH mounting-hole clearance", () => {
+    const pours = mainCj.filter((e: any) => e.type === "pcb_copper_pour")
+    assert.ok(pours.length >= 2, "expected GND pours on inner1 and bottom")
+    for (const p of pours) {
+      for (let x = ANTENNA_KEEPOUT.xMin + 0.1; x <= ANTENNA_KEEPOUT.xMax - 0.1; x += 0.4) {
+        for (let y = ANTENNA_KEEPOUT.yMin + 0.1; y <= ANTENNA_KEEPOUT.yMax - 0.1; y += 0.4) {
+          assert.ok(!ptInPour(x, y, p), `Pour ${p.pcb_copper_pour_id} (${p.layer}) enters antenna keepout at (${x.toFixed(1)}, ${y.toFixed(1)})`)
+        }
+      }
+      const rings = [p.brep_shape?.outer_ring, ...(p.brep_shape?.inner_rings || [])].filter(Boolean)
+      for (const r of rings) {
+        for (const v of r.vertices || []) {
+          for (const mh of MOUNTING_HOLES) {
+            const dCenter = Math.hypot(v.x - mh.x, v.y - mh.y)
+            if (dCenter < 4.0) {
+              const dEdge = dCenter - mh.drillDiameter / 2
+              assert.ok(dEdge >= 0.3, `Pour ${p.pcb_copper_pour_id} (${p.layer}) only ${dEdge.toFixed(3)} mm from ${mh.name} edge`)
+            }
+          }
+        }
+      }
+    }
+  })
+
   console.log("\n=== 7. 3-PCB Sandwich Alignment (baffle-grid & backplate) + BOM/CPL ===")
   await check("baffle-grid & backplate have 0 errors, 0 BOM components, exact 80x80mm outline", () => {
     for (const [label, cj] of [["baffle-grid", baffleCj], ["backplate", backplateCj]] as const) {
@@ -416,6 +516,14 @@ async function main() {
     for (const led of leds) {
       const match = cutouts.find((co: any) => Math.hypot(co.center.x - led.x, co.center.y - led.y) < 0.001)
       assert.ok(match, `No matching cutout for ${led.name} at (${led.x},${led.y})`)
+    }
+    const pegReliefs = baffleCj.filter((e: any) => e.type === "pcb_hole" && Math.abs(e.hole_diameter - 1.0) < 0.01)
+    assert.equal(pegReliefs.length, 2, `Expected 2 J1 peg relief holes (1.0 mm), got ${pegReliefs.length}`)
+    for (const dx of [-3.75, 3.75]) {
+      assert.ok(
+        pegReliefs.find((h: any) => Math.hypot(h.x - (USBC_PLACEMENT.x + dx), h.y - USBC_PLACEMENT.y) < 0.01),
+        `baffle-grid missing 1.0 mm J1 peg relief at (${USBC_PLACEMENT.x + dx}, ${USBC_PLACEMENT.y})`
+      )
     }
   })
 
@@ -458,11 +566,11 @@ async function main() {
     for (const line of bomLines) assert.match(line.split(",").pop()?.replace(/"/g, "").trim() || "", /^C\d+$/)
   })
 
-  await check("BOM & CPL CSVs contain all 298 assembled parts with valid LCSC IDs", () => {
-    // 256 LEDs + U1 + U2 + U3 + U4 + J1 + SW_ACT + SW_RST + SW_BOOT
+  await check("BOM & CPL CSVs contain all 303 assembled parts with valid LCSC IDs", () => {
+    // 256 LEDs + U1 + U2 + U3 + U4 + U5 + J1 + J_BTN + SW_RST + SW_BOOT + D_ESD1 + D_ESD2
     // + R_BTN + C_BTN + R_CC1/2 (2) + C_LDO (4) + C_LED1 (3) + R_EXT1 + C_FILT1
     // + C_LED2 (3) + R_EXT2 + C_FILT2 + R_I2C/CTRL (4) + C_MCU (3) + R_EN + C_EN + R_STRP2/8 + R_BOOT (3)
-    // = 256 + 8 + 30 + R_ADC1/2 + C_ADC1/2 (4) = 298
+    // + R_ADC1/2 + C_ADC1/2 (4) + C_VBUS_IN + R_ILIM (2) = 303
     const bomText = fs.readFileSync(path.join(MAIN_DIR, "main-board-bom.csv"), "utf8").trim()
     const bomLines = bomText.split("\n").slice(1)
     let bomQty = 0
@@ -473,12 +581,12 @@ async function main() {
       const desList = (m?.[1] || "").replace(/"/g, "").split(",").filter(Boolean)
       bomQty += desList.length
     }
-    assert.equal(bomQty, 298, `Expected 298 BOM parts, got ${bomQty}`)
+    assert.equal(bomQty, 303, `Expected 303 BOM parts, got ${bomQty}`)
 
     const cplLines = fs.readFileSync(path.join(MAIN_DIR, "main-board-cpl.csv"), "utf8").trim().split("\n").slice(1)
-    assert.equal(cplLines.length, 298, `Expected 298 CPL rows, got ${cplLines.length}`)
+    assert.equal(cplLines.length, 303, `Expected 303 CPL rows, got ${cplLines.length}`)
     assert.equal(cplLines.filter((l) => l.includes(",Top,")).length, 256)
-    assert.equal(cplLines.filter((l) => l.includes(",Bottom,")).length, 42)
+    assert.equal(cplLines.filter((l) => l.includes(",Bottom,")).length, 47)
   })
 
   console.log(`\n=== SUMMARY: ${passed} passed, ${failed} failed ===`)

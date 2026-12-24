@@ -21,15 +21,19 @@ export const JstSh2p = (props: Omit<ChipProps, "footprint" | "pinLabels">) => (
         <smtpad portHints={["pin4"]} pcbX="-1.65mm" pcbY="-1.8mm" width="1mm" height="2.3mm" shape="rect" />
         <silkscreenpath
           route={[
-            { x: -2.15, y: -2.2 },
-            { x: 2.15, y: -2.2 },
-            { x: 2.15, y: 2.15 },
-            { x: -2.15, y: 2.15 },
-            { x: -2.15, y: -2.2 },
+            { x: -2.35, y: -0.3 },
+            { x: -2.35, y: 0.9 },
           ]}
           strokeWidth="0.12mm"
         />
-        <silkscreencircle pcbX={-1.15} pcbY={2.5} radius={0.18} />
+        <silkscreenpath
+          route={[
+            { x: 2.35, y: -0.3 },
+            { x: 2.35, y: 0.9 },
+          ]}
+          strokeWidth="0.12mm"
+        />
+        <silkscreencircle pcbX={-1.55} pcbY={2.05} radius={0.18} />
       </footprint>
     }
   />

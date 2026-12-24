@@ -6,6 +6,7 @@
   "scripts": {
     "build:footprints": "tsx scripts/fetch-footprints.ts",
     "verify": "tsx scripts/verify.ts",
+    "verify:gerbers": "tsx scripts/verify-gerbers.ts",
     "export": "tsx scripts/export.ts",
     "export:3d": "tsx scripts/export-3d.ts",
     "export:case": "tsx scripts/export-case.ts",
@@ -13,11 +14,13 @@
     "dev": "tsci dev"
   },
   "dependencies": {
+    "@jscad/modeling": "^2.13.0",
     "@tscircuit/checks": "latest",
     "@tscircuit/cli": "latest",
     "@tscircuit/core": "latest",
     "circuit-json-to-bom-csv": "latest",
     "circuit-json-to-gerber": "latest",
+    "circuit-json-to-gltf": "^0.0.169",
     "circuit-json-to-pnp-csv": "latest",
     "circuit-to-svg": "latest",
     "easyeda": "latest",

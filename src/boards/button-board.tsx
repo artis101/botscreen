@@ -56,13 +56,11 @@ export const ButtonBoard = () => (
       connections={{
         SIG: "net.NET_BTN",
         GND: "net.GND",
-        SHIELD1: "net.GND",
-        SHIELD2: "net.GND",
       }}
     />
 
     <silkscreentext text="BOTSCREEN TOP BTN" pcbX={0} pcbY={7.5} fontSize="1.1mm" layer="bottom" />
-    <silkscreentext text="PIN1:BTN  PIN2:GND" pcbX={0} pcbY={-10.2} fontSize="0.9mm" layer="bottom" />
+    <silkscreentext text="PIN1:BTN  PIN2:GND" pcbX={0} pcbY={4.5} fontSize="0.9mm" layer="bottom" />
   </board>
 )
 

@@ -23,15 +23,19 @@ export const Ap2112k33 = (props: Omit<ChipProps, "footprint" | "pinLabels">) => 
         <smtpad portHints={["pin5"]} pcbX="-1.1002mm" pcbY="-0.9501mm" width="1mm" height="0.6mm" shape="rect" />
         <silkscreenpath
           route={[
-            { x: -0.8, y: -1.45 },
-            { x: 0.8, y: -1.45 },
-            { x: 0.8, y: 1.45 },
-            { x: -0.8, y: 1.45 },
-            { x: -0.8, y: -1.45 },
+            { x: -0.4, y: -1.65 },
+            { x: 0.4, y: -1.65 },
           ]}
           strokeWidth="0.12mm"
         />
-        <silkscreencircle pcbX={1.6} pcbY={-1.5} radius={0.2} />
+        <silkscreenpath
+          route={[
+            { x: -0.4, y: 1.65 },
+            { x: 0.4, y: 1.65 },
+          ]}
+          strokeWidth="0.12mm"
+        />
+        <silkscreencircle pcbX={1.1} pcbY={-1.85} radius={0.18} />
       </footprint>
     }
   />
