@@ -2,6 +2,8 @@
 
 A tiny rounded-cube 16×16 amber dead-front desk display designed in TypeScript with [`tscircuit`](https://tscircuit.com/) and [`@jscad/modeling`](https://openjscad.xyz/).
 
+![Botscreen CRT-16](assets/hero.jpg)
+
 ## Specs
 
 - **Form factor:** `92 × 92 × 74 mm` rounded cube with `5.4 mm` walls and clip-over front bezel
@@ -9,6 +11,8 @@ A tiny rounded-cube 16×16 amber dead-front desk display designed in TypeScript 
 - **Brains:** `ESP32-C3-MINI-1` + dual `IS31FL3731` LED drivers (`0x74` / `0x77`)
 - **I/O:** Rear-facing USB-C (`5V`, native USB)
 - **Control:** Single tactile button on the top plane (`IO0`, recessed `RST`/`BOOT` on the back)
+
+![Botscreen CRT-16 Exploded Assembly](assets/exploded.jpg)
 
 ## Manufacturing Files
 
