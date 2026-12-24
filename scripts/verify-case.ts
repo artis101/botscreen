@@ -47,19 +47,37 @@ const printed: Record<string, any> = {
   acrylic: C.buildAcrylicPanel(),
 }
 
-// --- PCBs and component envelopes in case coordinates ---------------------------------------
-const slabBoard = (z0: number, z1: number) =>
-  translate(
+// --- Actual PCB outlines parsed straight from exported Edge_Cuts.gbr files -----------------
+function loadGerberOutlineSolid(gerberPath: string, z0: number, h: number) {
+  const lines = fs.readFileSync(gerberPath, "utf8").split("\n")
+  const polys: [number, number][][] = []
+  let cur: [number, number][] = []
+  for (const l of lines) {
+    const m = l.trim().match(/^X(-?\d+)Y(-?\d+)(D0[12])\*$/)
+    if (!m) continue
+    const pt: [number, number] = [Number(m[1]) / 1e6, Number(m[2]) / 1e6]
+    if (m[3] === "D02") {
+      if (cur.length >= 3) polys.push(cur)
+      cur = [pt]
+    } else cur.push(pt)
+  }
+  if (cur.length >= 3) polys.push(cur)
+  const outer = polys[0]
+  if (Math.hypot(outer[0][0] - outer[outer.length - 1][0], outer[0][1] - outer[outer.length - 1][1]) < 1e-4) {
+    outer.pop()
+  }
+  return translate(
     [0, 0, z0],
-    (jscad as any).extrusions.extrudeLinear(
-      { height: z1 - z0 },
-      primitives.roundedRectangle({ size: [BOARD.width, BOARD.height], roundRadius: BOARD.borderRadius, segments: 32 })
-    )
+    (jscad as any).extrusions.extrudeLinear({ height: h }, (jscad as any).geometries.geom2.fromPoints(outer))
   )
+}
 const zMain = CASE.zPostTop
 const zBaffle = zMain + BOARD.thickness
 const zStack = zBaffle + BOARD.thickness
-const boards: Record<string, any> = { mainBoard: slabBoard(zMain, zBaffle), baffle: slabBoard(zBaffle, zStack) }
+const boards: Record<string, any> = {
+  mainBoard: loadGerberOutlineSolid("dist/main-board/gerbers/Edge_Cuts.gbr", zMain, BOARD.thickness),
+  baffle: loadGerberOutlineSolid("dist/baffle-grid/gerbers/Edge_Cuts.gbr", zBaffle, BOARD.thickness),
+}
 
 // Heights above the PCB: J1 and switches from their part names (H10.0, H2.0), the rest rounded up
 const HEIGHT: Record<string, number> = { J1: 10, SW_RST: 2, SW_BOOT: 2, U1: 2.6, U3: 2.2, U4: 2.2, U2: 1.5, J_BTN: 4 }
@@ -77,14 +95,9 @@ for (const c of components("dist/main-board/main-board.circuit.json")) {
 }
 const bz = CASE.topBtnZ
 const yBtn = TOP_BUTTON.bracketBottom
-const btnBoardShape = primitives.roundedRectangle({
-  size: [BUTTON_BOARD.width, BUTTON_BOARD.height],
-  roundRadius: BUTTON_BOARD.borderRadius,
-  segments: 24,
-})
 boards.buttonBoard = translate(
   [0, yBtn - BUTTON_BOARD.thickness, bz],
-  rotateX(-Math.PI / 2, (jscad as any).extrusions.extrudeLinear({ height: BUTTON_BOARD.thickness }, btnBoardShape))
+  rotateX(-Math.PI / 2, loadGerberOutlineSolid("dist/button-board/gerbers/Edge_Cuts.gbr", 0, BUTTON_BOARD.thickness))
 )
 boards.buttonHotswap = box(-8.0, 8.0, yBtn - BUTTON_BOARD.thickness - 2.2, yBtn - BUTTON_BOARD.thickness, bz + 0.8, bz + 6.8)
 boards.buttonHeader = box(-2.5, 2.5, yBtn - BUTTON_BOARD.thickness - 4, yBtn - BUTTON_BOARD.thickness, bz - 10, bz - 4)
@@ -190,6 +203,57 @@ check("Button bracket and board screws line up", () => {
   for (const mh of BUTTON_BOARD.mountingHoles) {
     clear("board screw", rodY(mh.x, bz, yBtn - 1.6, yBtn + 4.4, 1.25), printed)
   }
+})
+check("Full 3D assembly-insertion sweeps clear along every installation vector (rounded vs sharp control)", () => {
+  // Negative control: a sharp 80 x 80 mm square PCB physically crashes into the rounded front pocket
+  const sharpSquare = box(-40, 40, -40, 40, zMain, zMain + BOARD.thickness)
+  const sharpHit = overlap(sharpSquare, printed.body)
+  assert.ok(sharpHit > 40, `Expected sharp square PCB control to collide (>40 mm3), got ${sharpHit.toFixed(2)} mm3`)
+
+  const backParts = Object.fromEntries(
+    Object.entries(boards).filter(([n]) => !["mainBoard", "baffle", "buttonBoard", "buttonHotswap", "buttonHeader", "mxSwitchLower", "mxSwitchFlange", "mxSwitchUpper"].includes(n))
+  )
+  // Front insertion sweep for main-board + all 47 back components
+  for (const dz of [25, 18, 12, 6, 4, 2, 1, 0]) {
+    for (const [label, g] of [["mainBoard", boards.mainBoard], ...Object.entries(backParts)] as [string, any][]) {
+      clear(`${label} at front dz=+${dz}`, translate([0, 0, dz], g), {
+        body: printed.body,
+        bracket: printed.bracket,
+        cap: printed.cap,
+        buttonBoard: boards.buttonBoard,
+      })
+    }
+    clear(`baffle at front dz=+${dz}`, translate([0, 0, dz], boards.baffle), { body: printed.body })
+    const screwHeads: Record<string, any> = {}
+    for (const mh of MOUNTING_HOLES) screwHeads[mh.name] = rodZ(mh.x, mh.y, zStack, zStack + 2.5, 2.25)
+    clear(`acrylic at front dz=+${dz}`, translate([0, 0, dz], printed.acrylic), { body: printed.body, ...screwHeads })
+  }
+  // Rear insertion sweep for rear cover
+  for (const dz of [-65, -45, -25, -10, -4, -1, 0]) {
+    clear(`rear cover at dz=${dz}`, translate([0, 0, dz], printed.rear), {
+      body: printed.body,
+      mainBoard: boards.mainBoard,
+      bracket: printed.bracket,
+      buttonBoard: boards.buttonBoard,
+      ...backParts,
+    })
+  }
+})
+check("Front entry throat & cavity keep >= 0.35 mm/side real STL slip-fit margin around Gerber PCBs", () => {
+  const m = 0.35
+  const inflated = translate(
+    [0, 0, CASE.zPostTop],
+    (jscad as any).extrusions.extrudeLinear(
+      { height: CASE.zCollar - CASE.zPostTop },
+      primitives.roundedRectangle({
+        size: [BOARD.width + 2 * m, BOARD.height + 2 * m],
+        roundRadius: BOARD.borderRadius + m,
+        segments: 64,
+      })
+    )
+  )
+  const v = overlap(inflated, printed.body)
+  assert.ok(v < 0.01, `Inflated PCB (+${m} mm/side) hits body by ${v.toFixed(3)} mm3`)
 })
 function viewport() {
   return booleans.subtract(box(-40, 40, -40, 40, CASE.zCollar + 0.01, CASE.zCollar + 0.05) /* narrowest section */, printed.bezel)

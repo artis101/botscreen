@@ -49,9 +49,9 @@ export const CASE = {
   crtOuterW: 69.2,
   crtOuterH: 69.2,
   crtOuterR: 11.2,
-  screenRecessW: 80.4,
-  screenRecessH: 80.4,
-  screenRecessR: 8.2,
+  screenRecessW: 80.8,
+  screenRecessH: 80.8,
+  screenRecessR: 8.4,
   cavityW: 81.2,
   cavityH: 81.2,
   cavityR: 8.4,
@@ -114,7 +114,7 @@ export const TOP_BUTTON = {
   roofBossR: 3.6,
 } as const
 
-function roundedSlabZ(w: number, h: number, r: number, z0: number, z1: number, segments = 24) {
+function roundedSlabZ(w: number, h: number, r: number, z0: number, z1: number, segments = 32) {
   const safeR = Math.max(0.5, Math.min(r, w / 2 - 0.1, h / 2 - 0.1))
   const shape = roundedRectangle({ size: [w, h], roundRadius: safeR, segments })
   return translate([0, 0, z0], extrudeLinear({ height: z1 - z0 }, shape))
@@ -164,7 +164,7 @@ export function buildCaseBody() {
     CASE.clipCollarR,
     CASE.zSeam - 0.1,
     CASE.zCollar,
-    24
+    32
   )
 
   let body = union(outerShell, clipCollar)
@@ -176,17 +176,17 @@ export function buildCaseBody() {
     CASE.cavityR,
     CASE.zBack + CASE.rearCoverT,
     CASE.zAcrylicBack + 0.05,
-    24
+    32
   )
 
-  // Recessed front acrylic seat pocket (80.4 x 80.4 mm, R=8.2, z in [2.65, 5.75])
+  // Recessed front acrylic seat pocket (80.8 x 80.8 mm, R=8.4, z in [2.65, 5.75])
   const acrylicPocket = roundedSlabZ(
     CASE.screenRecessW,
     CASE.screenRecessH,
     CASE.screenRecessR,
     CASE.zAcrylicBack,
     CASE.zCollar + 0.75,
-    24
+    32
   )
 
   // Rear cover rabbet step (81.6 x 81.6 mm, R=8.4, 2.6 mm deep)
@@ -196,7 +196,7 @@ export function buildCaseBody() {
     CASE.rearRabbetR,
     CASE.zBack - 1.0,
     CASE.zBack + CASE.rearRabbetDepth,
-    24
+    32
   )
 
   // 4x snap-catch detent notches on the clip collar flanks (z = 4.4)
@@ -503,7 +503,7 @@ export function buildButtonBracket() {
  * with four Ø5.2 mm corner holes for the PCB screw heads (hidden behind the bezel).
  */
 export function buildAcrylicPanel() {
-  const panel = roundedSlabZ(BOARD.width, BOARD.height, BOARD.borderRadius, CASE.zAcrylicBack, CASE.zAcrylicFront, 24)
+  const panel = roundedSlabZ(BOARD.width, BOARD.height, BOARD.borderRadius, CASE.zAcrylicBack, CASE.zAcrylicFront, 32)
   const holes = MOUNTING_HOLES.map((mh) =>
     translate([mh.x, mh.y, 4], cylinder({ radius: CASE.screwHeadHoleD / 2, height: 6, segments: 32 }))
   )

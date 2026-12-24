@@ -11,7 +11,7 @@ A 92 × 92 × 74 mm desk display: 16 × 16 amber LEDs, ESP32-C3-MINI-1, two IS31
 | `src/boards/` | main board (4-layer, 303 parts), baffle grid, backplate, button board (2-layer, `32 × 24 mm R=4`, 2 parts) |
 | `src/routing/plane-router.ts` | custom router for the main board (reserves `inner1` as unbroken GND plane) |
 | `src/case/botscreen-case.ts` | all 5 printed parts and the 2.8 mm acrylic |
-| `scripts/verify.ts`, `verify-gerbers.ts`, `verify-case.ts` | 49 board checks, 6 raw-Gerber CAM checks, 10 case fit checks |
+| `scripts/verify.ts`, `verify-gerbers.ts`, `verify-case.ts` | 49 board checks, 6 raw-Gerber CAM checks, 12 case fit & Gerber sweep checks |
 | `dist/` | generated manufacturing files; never edit by hand |
 
 ## What changed since `b7acc25` / `d383bce`
@@ -61,7 +61,7 @@ A 92 × 92 × 74 mm desk display: 16 × 16 amber LEDs, ESP32-C3-MINI-1, two IS31
   - **0 copper pixels** in `ANTENNA_KEEPOUT` on all 4 layers, **0 trace draws** in `In1_Cu.gbr`.
   - `drill_npth.drl` has **6 NPTH holes** (`4× 2.70 mm` + `2× 0.65 mm` at `±3.75, -33.50`) with `≥ 0.24 mm` copper clearance (`≥ 0.325 mm` actual).
   - All `463` vias tented on both sides; **0 silkscreen-over-pad mask collisions** on `main-board` and `button-board`.
-- `npm run verify:case` — **10/10 passed** (includes `≥ 0.95 mm` bay clearances and `0.55 mm` paperclip guide gap); all 6 binary STLs watertight (`0` unmatched edges).
+- `npm run verify:case` — **12/12 passed** (includes real `Edge_Cuts.gbr` 3D insertion sweeps with sharp-square negative control, `>= 0.35 mm/side` front-pocket slip-fit margin via `80.8 × 80.8 mm, R = 8.4 mm`, `>= 0.95 mm` bay clearances, and `0.55 mm` paperclip guide gap); all 6 binary STLs watertight (`0` unmatched edges).
 - Key post-reroute metrics: `VBUS_RAW` = `31.24 mm`, `VBUS` = `131.57 mm` (100% `bottom`), `V3V3` = `167.21 mm`, `USB_DP` = `54.52 mm`, `USB_DN` = `60.08 mm` (`5.56 mm` skew).
 
 ## Not verified (must check before ordering / on hardware)
@@ -89,7 +89,7 @@ A 92 × 92 × 74 mm desk display: 16 × 16 amber LEDs, ESP32-C3-MINI-1, two IS31
 
 ```bash
 npm ci
-npm run verify && npm run verify:gerbers && npm run verify:case   # baseline: 49 / 6 / 10
+npm run verify && npm run verify:gerbers && npm run verify:case   # baseline: 49 / 6 / 12
 # edit src/
 npm run export           # ~1 min; writes dist/
 npm run export:3d
