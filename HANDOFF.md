@@ -81,7 +81,7 @@ A 92 × 92 × 74 mm desk display: 16 × 16 amber LEDs, ESP32-C3-MINI-1, two IS31
 3. **USB D+/D− not impedance-controlled** (`0.18 mm`, `54.5`/`60.1 mm`, `USB_DN` partly on `inner2`/`top`; fine for `12 Mbit/s` FS, untested).
 4. **Small isolated slivers in the `bottom` GND fill** (electrically connected via GND vias; harmless, fab may query).
 5. **`backplate` PCB is unused with the printed case** (kept for bare-stack builds).
-6. **README hero/exploded images show the pre-bay/pre-bracket case.**
+6. **README renderings refreshed** (`assets/{hero,desk,exploded,rear-bay}.jpg`) to showcase the rounded bezel, 4-hole acrylic, button bracket, webbed corner posts, and recessed rear USB-C cable bay. *(Note: studio illustrations, not CAD screenshots.)*
 7. **Other dependencies in `package.json` still use `latest`** (`npm ci` with the lockfile reproduces the tested versions).
 8. **TypeScript `tsc` has pre-existing prop/geometry type errors** (`tsx` executes scripts cleanly).
 
