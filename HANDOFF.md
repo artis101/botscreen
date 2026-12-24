@@ -23,7 +23,7 @@ A 92 × 92 × 74 mm desk display: 16 × 16 amber LEDs, ESP32-C3-MINI-1, two IS31
 | `J1` (`C3151749`) missing 2× plastic locating peg NPTH holes (`±3.75, 0`) | Added `Ø0.65 mm` NPTH holes to `TypeC16pVert.tsx`, `r = 0.65 mm` 4-layer keepouts on `main-board`, and `Ø1.0 mm` peg relief holes on `baffle-grid`. |
 | NPTH mounting-hole pours at `0.20 mm` clearance (below JLCPCB's `0.25 mm` 4-layer inner rule) | Added 4× `r = 1.7 mm` circular keepouts on all 4 layers (`0.35 mm` drill-to-pour clearance). |
 | 42 silkscreen-over-pad mask collisions across `main-board` (34) and `button-board` (8) | Replaced closed pad-crossing silkscreen boxes with clear end/side bars in `generate-components.ts` and moved `button-board`'s `PIN1:BTN PIN2:GND` label to `y = 4.5 mm`. |
-| Rattle-prone loose cap resting `0.1 mm` above SMD `TS-1187A` tactile switch | Upgraded `button-board` (`32 × 24 mm, R = 4 mm`) to a single-sided bottom-mounted **Kailh `CPG151101S11-16` (`C41430893`)** MX hot-swap socket + 5-pin NPTH holes (`Ø4.05` + `2× Ø1.75 mm`). Rounded `botscreen-button-bracket.stl` (`50 × 5 × 24 mm, R = 4 mm`) now integrates a `14 × 14 × 1.5 mm` Cherry MX snap-in plate, and `botscreen-top-button-cap.stl` press-fits onto the Cherry MX Green `+` cross-stem (built-in `80 cN` steel spring, `4.0 mm` travel, zero rattle). |
+| Rattle-prone loose cap resting `0.1 mm` above SMD `TS-1187A` tactile switch | Upgraded `button-board` (`32 × 24 mm, R = 4 mm`) to a single-sided bottom-mounted **Kailh `CPG151101S11-16` (`C41430893`)** MX hot-swap socket + 5-pin NPTH holes (`Ø4.05` + `2× Ø1.75 mm`). Rounded `botscreen-button-bracket.stl` (`50 × 5 × 24 mm, R = 4 mm`) integrates a `14 × 14 × 1.5 mm` Cherry MX snap-in plate with `3 mm` full-height front/back stiffening rails, and `botscreen-top-button-cap.stl` seats on Cherry's datasheet `3.6 mm` (`+15.2 mm` above PCB) `+` cross-stem with an `Ø15.2 mm` underside housing recess (`80 cN` steel spring, `4.0 mm` travel, zero rattle). |
 | Bottom silkscreen version stale | Updated to `BOTSCREEN CRT-16 v2.2 \| 0x74 / 0x77`. |
 
 ### Case & repo
@@ -61,7 +61,7 @@ A 92 × 92 × 74 mm desk display: 16 × 16 amber LEDs, ESP32-C3-MINI-1, two IS31
   - **0 copper pixels** in `ANTENNA_KEEPOUT` on all 4 layers, **0 trace draws** in `In1_Cu.gbr`.
   - `drill_npth.drl` has **6 NPTH holes** (`4× 2.70 mm` + `2× 0.65 mm` at `±3.75, -33.50`) with `≥ 0.24 mm` copper clearance (`≥ 0.325 mm` actual).
   - All `463` vias tented on both sides; **0 silkscreen-over-pad mask collisions** on `main-board` and `button-board`.
-- `npm run verify:case` — **12/12 passed** (includes real `Edge_Cuts.gbr` 3D insertion sweeps with sharp-square negative control, `>= 0.35 mm/side` front-pocket slip-fit margin via `80.8 × 80.8 mm, R = 8.4 mm`, `>= 0.95 mm` bay clearances, and `0.55 mm` paperclip guide gap); all 6 binary STLs watertight (`0` unmatched edges).
+- `npm run verify:case` — **12/12 passed** (includes real `Edge_Cuts.gbr` 3D insertion sweeps with sharp-square negative control, `>= 0.35 mm/side` front-pocket slip-fit margin via `80.8 × 80.8 mm, R = 8.4 mm`, datasheet MX stem/stroke clearance and bracket stiffening-rail checks, `>= 0.95 mm` bay clearances, and `0.55 mm` paperclip guide gap); all 6 binary STLs watertight (`0` unmatched edges).
 - Key post-reroute metrics: `VBUS_RAW` = `31.24 mm`, `VBUS` = `131.57 mm` (100% `bottom`), `V3V3` = `167.21 mm`, `USB_DP` = `54.52 mm`, `USB_DN` = `60.08 mm` (`5.56 mm` skew).
 
 ## Not verified (must check before ordering / on hardware)
@@ -70,9 +70,10 @@ A 92 × 92 × 74 mm desk display: 16 × 16 amber LEDs, ESP32-C3-MINI-1, two IS31
   - `U1` (`ESP32-C3-MINI-1-N4`, `C2838502`): exported `Bottom, 270°`; EasyEDA 3D origin is shifted `+2.715 mm` toward the antenna.
   - `U2` (`AP2112K-3.3`, `C23380830`), `U5` (`SY6280AAC`, `C55136`), `D_ESD1`/`D_ESD2` (`USBLC6-2SC6`, `C7519`): EasyEDA 3D models carry `90°` rotations and origin offsets (check pin-1 dots against copper/silkscreen).
   - `U3`/`U4` (`C2940545`), `J1` (`C3151749`), `J_BTN` (`C7430444`), and the `0603`/`0805` passives.
+  - On `button-board`: `HS_SW1` (`CPG151101S11-16`, `C41430893`, `Bottom, 0°`) and `J_BTN` (`C7430444`, `Bottom, 0°`) — confirm hot-swap socket barrel alignment over the `Ø3.0 mm` NPTH holes.
 - **Physical hardware:** LED brightness/color, heat, Wi-Fi range, USB enumeration, CC readings, ESD/short-circuit trips.
-- **Component heights in `verify-case.ts`:** `J1` (`10.0 mm`), switches (`2.0 mm`), button (`1.5 mm`) from part names; others rounded-up estimates.
-- **Printed fits:** bezel snaps, `0.2 mm` button clearance per side, foam compression, rear bay supports (bridge `56 mm` up inside bay when printed rear-face-down).
+- **Component heights in `verify-case.ts`:** `J1` (`10.0 mm`) and service switches (`2.0 mm`) from part names; Cherry MX stem/shoulder/travel (`15.2 / 11.6 / 4.06 mm`) from Cherry's MX datasheet; `HS_SW1` (`2.2 mm`), `J_BTN` (`4.0 mm`), and remaining passives/ICs are rounded-up estimates.
+- **Printed fits:** bezel snaps, `0.2 mm` button cap bore clearance per side, Cherry MX `+` stem press-fit (`4.2 × 1.3 mm` socket on nominal `4.10 × 1.17 mm` stem) and `14.0 × 14.0 mm` switch-plate snap fit (printer-dependent — test-print cap & bracket first), foam compression, rear bay supports (bridge `56 mm` up inside bay when printed rear-face-down).
 
 ## Known gaps
 
