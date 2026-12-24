@@ -1,0 +1,3640 @@
+[
+  {
+    "type": "source_project_metadata",
+    "source_project_metadata_id": "source_project_metadata_0",
+    "software_used_string": "@tscircuit/core@0.0.2559"
+  },
+  {
+    "type": "source_group",
+    "source_group_id": "source_group_0",
+    "is_subcircuit": true,
+    "was_automatically_named": true,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "source_board",
+    "source_board_id": "source_board_0",
+    "source_group_id": "source_group_0"
+  },
+  {
+    "type": "schematic_group",
+    "schematic_group_id": "schematic_group_0",
+    "is_subcircuit": true,
+    "subcircuit_id": "subcircuit_source_group_0",
+    "name": "unnamed_board1",
+    "center": {
+      "x": 0,
+      "y": 0
+    },
+    "width": 0,
+    "height": 0,
+    "schematic_component_ids": [],
+    "source_group_id": "source_group_0",
+    "show_as_schematic_box": false
+  },
+  {
+    "type": "pcb_board",
+    "pcb_board_id": "pcb_board_0",
+    "source_board_id": "source_board_0",
+    "subcircuit_id": "subcircuit_source_group_0",
+    "center": {
+      "x": 0,
+      "y": 0
+    },
+    "thickness": 1.6,
+    "num_layers": 2,
+    "width": 80,
+    "height": 80,
+    "outline": [
+      {
+        "x": 32,
+        "y": -40
+      },
+      {
+        "x": 33.5607,
+        "y": -39.8463
+      },
+      {
+        "x": 35.0615,
+        "y": -39.391
+      },
+      {
+        "x": 36.4446,
+        "y": -38.6518
+      },
+      {
+        "x": 37.6569,
+        "y": -37.6569
+      },
+      {
+        "x": 38.6518,
+        "y": -36.4446
+      },
+      {
+        "x": 39.391,
+        "y": -35.0615
+      },
+      {
+        "x": 39.8463,
+        "y": -33.5607
+      },
+      {
+        "x": 40,
+        "y": -32
+      },
+      {
+        "x": 40,
+        "y": 32
+      },
+      {
+        "x": 39.8463,
+        "y": 33.5607
+      },
+      {
+        "x": 39.391,
+        "y": 35.0615
+      },
+      {
+        "x": 38.6518,
+        "y": 36.4446
+      },
+      {
+        "x": 37.6569,
+        "y": 37.6569
+      },
+      {
+        "x": 36.4446,
+        "y": 38.6518
+      },
+      {
+        "x": 35.0615,
+        "y": 39.391
+      },
+      {
+        "x": 33.5607,
+        "y": 39.8463
+      },
+      {
+        "x": 32,
+        "y": 40
+      },
+      {
+        "x": -32,
+        "y": 40
+      },
+      {
+        "x": -33.5607,
+        "y": 39.8463
+      },
+      {
+        "x": -35.0615,
+        "y": 39.391
+      },
+      {
+        "x": -36.4446,
+        "y": 38.6518
+      },
+      {
+        "x": -37.6569,
+        "y": 37.6569
+      },
+      {
+        "x": -38.6518,
+        "y": 36.4446
+      },
+      {
+        "x": -39.391,
+        "y": 35.0615
+      },
+      {
+        "x": -39.8463,
+        "y": 33.5607
+      },
+      {
+        "x": -40,
+        "y": 32
+      },
+      {
+        "x": -40,
+        "y": -32
+      },
+      {
+        "x": -39.8463,
+        "y": -33.5607
+      },
+      {
+        "x": -39.391,
+        "y": -35.0615
+      },
+      {
+        "x": -38.6518,
+        "y": -36.4446
+      },
+      {
+        "x": -37.6569,
+        "y": -37.6569
+      },
+      {
+        "x": -36.4446,
+        "y": -38.6518
+      },
+      {
+        "x": -35.0615,
+        "y": -39.391
+      },
+      {
+        "x": -33.5607,
+        "y": -39.8463
+      },
+      {
+        "x": -32,
+        "y": -40
+      }
+    ],
+    "material": "fr4",
+    "min_trace_width": 0.1,
+    "min_via_hole_diameter": 0.2,
+    "min_via_pad_diameter": 0.3,
+    "min_via_hole_edge_to_via_hole_edge_clearance": 0.1,
+    "min_trace_to_hole_edge_clearance": 0.2,
+    "min_trace_to_pad_edge_clearance": 0.1,
+    "min_pad_edge_to_pad_edge_clearance": 0.1,
+    "min_plated_hole_drill_edge_to_drill_edge_clearance": 0.15,
+    "min_board_edge_clearance": 0.2
+  },
+  {
+    "type": "pcb_hole",
+    "pcb_hole_id": "pcb_hole_0",
+    "hole_shape": "circle",
+    "hole_diameter": 2.7,
+    "x": -32.5,
+    "y": 32.5,
+    "is_covered_with_solder_mask": false,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_hole",
+    "pcb_hole_id": "pcb_hole_1",
+    "hole_shape": "circle",
+    "hole_diameter": 2.7,
+    "x": 32.5,
+    "y": 32.5,
+    "is_covered_with_solder_mask": false,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_hole",
+    "pcb_hole_id": "pcb_hole_2",
+    "hole_shape": "circle",
+    "hole_diameter": 2.7,
+    "x": -32.5,
+    "y": -32.5,
+    "is_covered_with_solder_mask": false,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_hole",
+    "pcb_hole_id": "pcb_hole_3",
+    "hole_shape": "circle",
+    "hole_diameter": 2.7,
+    "x": 32.5,
+    "y": -32.5,
+    "is_covered_with_solder_mask": false,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_0",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_1",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_2",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_3",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_4",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_5",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_6",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_7",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_8",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_9",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_10",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_11",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_12",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_13",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_14",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_15",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": 29.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_16",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_17",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_18",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_19",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_20",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_21",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_22",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_23",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_24",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_25",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_26",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_27",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_28",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_29",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_30",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_31",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": 25.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_32",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_33",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_34",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_35",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_36",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_37",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_38",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_39",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_40",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_41",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_42",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_43",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_44",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_45",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_46",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_47",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": 21.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_48",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_49",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_50",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_51",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_52",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_53",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_54",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_55",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_56",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_57",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_58",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_59",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_60",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_61",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_62",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_63",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": 18.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_64",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_65",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_66",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_67",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_68",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_69",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_70",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_71",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_72",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_73",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_74",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_75",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_76",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_77",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_78",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_79",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": 14.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_80",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_81",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_82",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_83",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_84",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_85",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_86",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_87",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_88",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_89",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_90",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_91",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_92",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_93",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_94",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_95",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": 10.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_96",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_97",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_98",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_99",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_100",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_101",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_102",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_103",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_104",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_105",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_106",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_107",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_108",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_109",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_110",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_111",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": 7.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_112",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_113",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_114",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_115",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_116",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_117",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_118",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_119",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_120",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_121",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_122",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_123",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_124",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_125",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_126",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_127",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": 3.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_128",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_129",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_130",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_131",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_132",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_133",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_134",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_135",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_136",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_137",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_138",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_139",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_140",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_141",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_142",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_143",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": -0.35
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_144",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_145",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_146",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_147",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_148",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_149",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_150",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_151",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_152",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_153",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_154",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_155",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_156",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_157",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_158",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_159",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": -4.05
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_160",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_161",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_162",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_163",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_164",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_165",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_166",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_167",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_168",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_169",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_170",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_171",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_172",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_173",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_174",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_175",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": -7.75
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_176",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_177",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_178",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_179",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_180",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_181",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_182",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_183",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_184",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_185",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_186",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_187",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_188",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_189",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_190",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_191",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": -11.45
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_192",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_193",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_194",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_195",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_196",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_197",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_198",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_199",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_200",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_201",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_202",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_203",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_204",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_205",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_206",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_207",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": -15.15
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_208",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_209",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_210",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_211",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_212",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_213",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_214",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_215",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_216",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_217",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_218",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_219",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_220",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_221",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_222",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_223",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": -18.85
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_224",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_225",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_226",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_227",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_228",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_229",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_230",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_231",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_232",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_233",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_234",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_235",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_236",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_237",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_238",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_239",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": -22.55
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_240",
+    "shape": "rect",
+    "center": {
+      "x": -27.75,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_241",
+    "shape": "rect",
+    "center": {
+      "x": -24.05,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_242",
+    "shape": "rect",
+    "center": {
+      "x": -20.35,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_243",
+    "shape": "rect",
+    "center": {
+      "x": -16.65,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_244",
+    "shape": "rect",
+    "center": {
+      "x": -12.95,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_245",
+    "shape": "rect",
+    "center": {
+      "x": -9.25,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_246",
+    "shape": "rect",
+    "center": {
+      "x": -5.55,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_247",
+    "shape": "rect",
+    "center": {
+      "x": -1.85,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_248",
+    "shape": "rect",
+    "center": {
+      "x": 1.85,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_249",
+    "shape": "rect",
+    "center": {
+      "x": 5.55,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_250",
+    "shape": "rect",
+    "center": {
+      "x": 9.25,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_251",
+    "shape": "rect",
+    "center": {
+      "x": 12.95,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_252",
+    "shape": "rect",
+    "center": {
+      "x": 16.65,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_253",
+    "shape": "rect",
+    "center": {
+      "x": 20.35,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_254",
+    "shape": "rect",
+    "center": {
+      "x": 24.05,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_255",
+    "shape": "rect",
+    "center": {
+      "x": 27.75,
+      "y": -26.25
+    },
+    "width": 2.7,
+    "height": 2.7,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_256",
+    "shape": "rect",
+    "center": {
+      "x": -2.4,
+      "y": -35.65
+    },
+    "width": 1.6,
+    "height": 1.4,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_257",
+    "shape": "rect",
+    "center": {
+      "x": 2.4,
+      "y": -35.65
+    },
+    "width": 1.6,
+    "height": 1.4,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_258",
+    "shape": "rect",
+    "center": {
+      "x": -2.4,
+      "y": -31.35
+    },
+    "width": 1.6,
+    "height": 1.4,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_cutout",
+    "pcb_cutout_id": "pcb_cutout_259",
+    "shape": "rect",
+    "center": {
+      "x": 2.4,
+      "y": -31.35
+    },
+    "width": 1.6,
+    "height": 1.4,
+    "rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_silkscreen_text",
+    "pcb_silkscreen_text_id": "pcb_silkscreen_text_0",
+    "anchor_alignment": "center",
+    "anchor_position": {
+      "x": 0,
+      "y": 34.2
+    },
+    "font": "tscircuit2024",
+    "font_size": 1.5,
+    "layer": "bottom",
+    "text": "BOTSCREEN CRT-16 BAFFLE v2.1",
+    "ccw_rotation": 0,
+    "subcircuit_id": "subcircuit_source_group_0"
+  }
+]

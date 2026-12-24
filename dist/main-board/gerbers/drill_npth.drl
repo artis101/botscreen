@@ -1,0 +1,19 @@
+M48
+; DRILL file {tscircuit} date 2026-12-24T16:06:53.800Z
+; FORMAT={-:-/ absolute / metric / decimal}
+; #@! TF.CreationDate,2026-12-24T16:06:53.800Z
+; #@! TF.GenerationSoftware,tscircuit
+; #@! TF.FileFunction,NonPlated,1,4,NPTH
+FMAT,2
+METRIC
+; #@! TA.AperFunction,NonPlated,NPTH,ComponentDrill
+T10C2.700000
+%
+G90
+G05
+T10
+X-32.5000Y32.5000
+X32.5000Y32.5000
+X-32.5000Y-32.5000
+X32.5000Y-32.5000
+M30

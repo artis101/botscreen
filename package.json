@@ -1,0 +1,31 @@
+{
+  "name": "botscreen",
+  "version": "1.0.0",
+  "description": "Dead-Front 16x9 LED Matrix Display (ESP32-C3 + IS31FL3731) designed in tscircuit",
+  "type": "module",
+  "scripts": {
+    "build:footprints": "tsx scripts/fetch-footprints.ts",
+    "verify": "tsx scripts/verify.ts",
+    "export": "tsx scripts/export.ts",
+    "export:3d": "tsx scripts/export-3d.ts",
+    "export:case": "tsx scripts/export-case.ts",
+    "dev": "tsci dev"
+  },
+  "dependencies": {
+    "@tscircuit/checks": "latest",
+    "@tscircuit/cli": "latest",
+    "@tscircuit/core": "latest",
+    "circuit-json-to-bom-csv": "latest",
+    "circuit-json-to-gerber": "latest",
+    "circuit-json-to-pnp-csv": "latest",
+    "circuit-to-svg": "latest",
+    "easyeda": "latest",
+    "jszip": "latest",
+    "tscircuit": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}
