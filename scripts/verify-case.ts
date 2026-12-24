@@ -104,10 +104,12 @@ boards.buttonHeader = box(-2.5, 2.5, yBtn - BUTTON_BOARD.thickness - 4, yBtn - B
 // Cherry MX Green switch envelopes seated in the 14 x 14 x 1.5 mm bracket plate (yBtn = 23.8)
 boards.mxSwitchLower = box(-6.95, 6.95, yBtn, yBtn + 5.0, bz - 6.95, bz + 6.95)
 boards.mxSwitchFlange = box(-7.8, 7.8, yBtn + 5.0, yBtn + 6.8, bz - 7.8, bz + 7.8)
-// Hollow upper housing clearing the MX sliding stem & cap post aperture (5.80 x 7.32 mm)
+// Heights above the PCB from Cherry's MX datasheet, kept separate from TOP_BUTTON on purpose
+const MX = { shoulder: yBtn + 11.6, stemTop: yBtn + 15.2, travel: 4.06 }
+// Hollow upper housing (at most as tall as the stem shoulder) around the 5.80 x 7.32 mm stem aperture
 boards.mxSwitchUpper = booleans.subtract(
-  box(-5.2, 5.2, yBtn + 6.8, yBtn + 11.2, bz - 5.2, bz + 5.2),
-  box(-2.9, 2.9, yBtn + 6.7, yBtn + 11.3, bz - 3.66, bz + 3.66)
+  box(-5.2, 5.2, yBtn + 6.8, MX.shoulder, bz - 5.2, bz + 5.2),
+  box(-2.9, 2.9, yBtn + 6.7, MX.shoulder + 0.1, bz - 3.66, bz + 3.66)
 )
 
 console.log("=== Case fit ===")
@@ -179,15 +181,16 @@ check("Button cap goes in from inside, is captive, mates MX cross-stem, and clea
   const { body, cap, bracket } = printed
   for (let d = 0; d <= 24; d += 2) clear(`cap ${d} mm below its seat`, translate([0, -d, 0], cap), { body })
   assert.ok(overlap(translate([0, 0.6, 0], cap), body) > 0.5, "cap can fall out of the top")
-  // Standard Cherry MX '+' cross-stem (4.10 x 4.00 x 1.17 mm) at y = [35.5, 39.5]
+  // Cherry MX '+' cross-stem (4.10 x 3.60 x 1.17 mm) on its 7.2 x 5.4 mm sliding shoulder
   const mxStem = booleans.union(
-    box(-2.05, 2.05, 35.5, 39.5, bz - 0.585, bz + 0.585),
-    box(-0.585, 0.585, 35.5, 39.5, bz - 2.05, bz + 2.05)
+    box(-2.05, 2.05, MX.shoulder, MX.stemTop, bz - 0.585, bz + 0.585),
+    box(-0.585, 0.585, MX.shoulder, MX.stemTop, bz - 2.05, bz + 2.05),
+    box(-2.7, 2.7, MX.shoulder - 1, MX.shoulder, bz - 3.6, bz + 3.6)
   )
   assert.ok(overlap(cap, mxStem) < 0.01, "MX cross-stem interferes with cap socket at rest")
-  assert.ok(overlap(translate([0, -0.2, 0], cap), mxStem) > 0.5, "cap does not seat on MX cross-stem roof")
-  // Full 4.0 mm Cherry MX keystroke must clear body, bracket, PCB, and stationary switch housing
-  clear("fully pressed cap (-4 mm)", translate([0, -4.0, 0], cap), {
+  assert.ok(overlap(translate([0, -0.1, 0], cap), mxStem) > 0.5, "cap sits more than 0.1 mm above the MX stem")
+  // Full stroke plus 0.25 mm must clear body, bracket, PCB, and the stationary switch housing
+  clear("fully pressed cap", translate([0, -(MX.travel + 0.25), 0], cap), {
     body,
     bracket,
     buttonBoard: boards.buttonBoard,
@@ -196,7 +199,14 @@ check("Button cap goes in from inside, is captive, mates MX cross-stem, and clea
     mxSwitchUpper: boards.mxSwitchUpper,
   })
 })
-check("Button bracket and board screws line up", () => {
+check("Button bracket is stiff beside the switch, and its screws line up", () => {
+  for (const s of [-1, 1]) {
+    const z0 = bz + s * 9.05
+    const z1 = bz + s * 11.95
+    const rail = box(-8.5, 8.5, yBtn + 0.05, yBtn + 4.95, Math.min(z0, z1), Math.max(z0, z1))
+    const missing = measurements.measureVolume(rail) - overlap(rail, printed.bracket)
+    assert.ok(missing < 0.1, `bracket rail is missing ${missing.toFixed(1)} mm3 beside the switch`)
+  }
   for (const s of [-1, 1]) {
     clear("roof screw", rodY(s * TOP_BUTTON.roofScrewX, bz, yBtn + 2.2, yBtn + 10.2, 1.25), printed)
   }

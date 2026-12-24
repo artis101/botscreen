@@ -91,23 +91,27 @@ export const USB_BAY = {
 /**
  * Top button stack, as heights on +Y (mm), sized for a Cherry MX Green switch
  * (80 cN clicky, 4.0 mm travel, built-in steel return spring).
- * y_pcb_top = 23.80 -> 1.5 mm MX switch plate at [27.3, 28.8] -> MX housing top 35.0 ->
- * MX cross-stem [35.5, 39.5]. The cap press-fits directly onto the '+' stem (zero rattle).
+ * Cherry's MX datasheet puts the stem shoulder 11.6 mm and the stem top 15.2 mm above the PCB, so
+ * y_pcb_top = 23.80 -> 1.5 mm MX switch plate at [27.3, 28.8] -> '+' cross-stem [35.4, 39.0].
+ * The datasheet gives no housing height, so the cap clears it as if it reached the shoulder.
  */
 export const TOP_BUTTON = {
   capTop: 47.0, // 1.0 mm proud of the case (+46.0) at rest
   skirtTop: 40.25, // 0.35 mm below the ceiling (+40.6) at rest, captive against pull-out
-  skirtBottom: 39.25, // 0.25 mm above the stationary MX upper housing (+35.0) at full -4 mm stroke
+  skirtBottom: 39.25, // rim only; it passes outside the MX upper housing
+  recessR: 7.6, // underside recess over the MX upper housing
+  recessTop: 39.8, // 0.34 mm above the housing (+35.4 at most) at the full 4.06 mm stroke
   stemPostR: 2.7, // Ø5.40 mm post enters the MX housing's 5.80 x 7.32 mm top aperture
-  stemPostBottom: 35.7, // 0.20 mm above the MX sliding stem shoulder (+35.5)
-  stemSlotTop: 39.5, // 3.80 mm deep cruciform '+' socket mating the [35.5, 39.5] MX cross-stem
-  stemCrossSpan: 4.2, // press-fit onto 4.10 mm standard MX cross-stem
-  stemCrossThick: 1.3, // press-fit onto 1.17 mm standard MX cross-stem
+  stemPostBottom: 35.6, // 0.20 mm above the MX sliding stem shoulder (+35.4)
+  stemSlotTop: 39.0, // 3.40 mm deep cruciform '+' socket; its roof rests on the MX stem top
+  stemCrossSpan: 4.2, // for the nominal 4.10 mm MX cross; grip depends on the printer, test first
+  stemCrossThick: 1.3, // for the nominal 1.17 mm MX cross; grip depends on the printer, test first
   bracketTop: 28.8, // +5.0 mm above button-board top (top surface of 1.5 mm MX plate)
   plateBottom: 27.3, // +3.5 mm above button-board top (underside of 1.5 mm MX plate)
   bracketBottom: 23.8, // button-board top face
   bracketHalfX: 25.0, // 50 mm wide rounded bar (clears ±29.4 corner posts by 4.4 mm)
-  bracketHalfZ: 9.0, // 18 mm deep rounded bar
+  bracketHalfZ: 12.0, // 24 mm deep rounded bar, flush with the button-board edges
+  pocketHalfZ: 9.0, // clip room under the plate, leaving 3 mm full-height rails front and back
   bracketR: 4.0,
   mxPlateCut: 14.0, // standard 14.0 x 14.0 mm Cherry MX snap-in plate cutout
   roofScrewX: 20.5,
@@ -439,14 +443,15 @@ export function buildCaseRear() {
 /**
  * Sculpted top-plane keycap (Ø17.2 mm, concave dish, captive Ø19.2 mm skirt, Ø5.4 mm MX post
  * with cruciform '+' cross-stem socket), in its assembled position. Goes in from inside the case
- * and press-fits directly onto the Cherry MX Green switch's cross-stem (zero rattle, 4 mm travel).
+ * and pushes directly onto the Cherry MX Green switch's cross-stem (4 mm travel).
  */
 export function buildTopButtonCap() {
   const b = TOP_BUTTON
   const z = CASE.topBtnZ
   const cap = cylY(0, z, b.skirtBottom, b.capTop, CASE.topBtnCapD / 2)
   const skirt = cylY(0, z, b.skirtBottom, b.skirtTop, CASE.topBtnSkirtD / 2)
-  const post = cylY(0, z, b.stemPostBottom, b.skirtBottom + 0.5, b.stemPostR)
+  const recess = cylY(0, z, b.skirtBottom - 0.5, b.recessTop, b.recessR)
+  const post = cylY(0, z, b.stemPostBottom, b.recessTop + 0.5, b.stemPostR)
   // Subtle concave spherical finger dish on top surface
   const dish = translate([0, b.capTop + 12.4, z], sphere({ radius: 13.0, segments: 28 }))
   // Cruciform '+' press-fit socket for the standard 4.10 x 1.17 mm Cherry MX stem
@@ -456,12 +461,12 @@ export function buildTopButtonCap() {
   const slotYMid = (slotY0 + slotY1) / 2
   const slotX = cuboid({ size: [b.stemCrossSpan, slotH, b.stemCrossThick], center: [0, slotYMid, z] })
   const slotZ = cuboid({ size: [b.stemCrossThick, slotH, b.stemCrossSpan], center: [0, slotYMid, z] })
-  return subtract(union(cap, skirt, post), dish, slotX, slotZ)
+  return subtract(union(subtract(union(cap, skirt), recess), post), dish, slotX, slotZ)
 }
 
 /**
- * Rounded-corner switch-plate bracket (50 x 5 x 18 mm, R=4 mm) with an integral 14 x 14 x 1.5 mm
- * Cherry MX snap-in cutout, underside clearance pocket for the lower switch housing, two M2.5x8
+ * Rounded-corner switch-plate bracket (50 x 5 x 24 mm, R=4 mm) with an integral 14 x 14 x 1.5 mm
+ * Cherry MX snap-in cutout, underside pocket for the switch clips between two full-height rails, two M2.5x8
  * counterbored holes into the ceiling bosses (±20.5 mm), and two M2.5x4 brass insert pockets
  * (±12.0 mm) holding the 32 x 24 mm button-board underneath.
  */
@@ -480,9 +485,9 @@ export function buildButtonBracket() {
   const y0 = b.bracketBottom - 1
   const y1 = b.bracketTop + 1
   const cuts: any[] = [
-    // Underside clearance pocket leaving the 1.5 mm MX plate deck [27.3, 28.8] and ±12 mm pillars
+    // Underside pocket leaving the 1.5 mm MX plate deck [27.3, 28.8], ±12 mm pillars and side rails
     cuboid({
-      size: [17.2, b.plateBottom - (b.bracketBottom - 0.5), 2 * b.bracketHalfZ + 1.0],
+      size: [17.2, b.plateBottom - (b.bracketBottom - 0.5), 2 * b.pocketHalfZ],
       center: [0, (b.plateBottom + (b.bracketBottom - 0.5)) / 2, z],
     }),
     // Standard 14.0 x 14.0 mm Cherry MX snap-in square cutout through the 1.5 mm plate deck
